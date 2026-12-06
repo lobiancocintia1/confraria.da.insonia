@@ -315,8 +315,8 @@
     }
 
     .history-left {
-      flex: 0 0 300px;
-      width: 300px;
+      flex: 0 0 304px;
+      width: 304px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -324,8 +324,8 @@
     }
 
     .history-owl-box {
-      width: 300px;
-      height: 250px;
+      width: 304px;
+      height: 252px;
       padding: 16px;
       border-radius: 12px;
       border: 1px solid #d7b56d44;
@@ -335,11 +335,11 @@
       justify-content: center;
     }
 
-    .history-owl-img {
-      width: 265px;
-      height: 218px;
-      object-fit: contain;
+    .history-owl-svg {
+      width: 270px;
+      height: 220px;
       display: block;
+      flex-shrink: 0;
     }
 
     .intro-copy {
@@ -585,15 +585,15 @@
         gap: 24px;
       }
       .history-left {
-        flex: 0 0 260px;
-        width: 260px;
+        flex: 0 0 264px;
+        width: 264px;
       }
       .history-owl-box {
-        width: 260px;
+        width: 264px;
         height: 220px;
       }
-      .history-owl-img {
-        width: 230px;
+      .history-owl-svg {
+        width: 232px;
         height: 190px;
       }
       .admins-grid { grid-template-columns: repeat(2, 1fr); }
@@ -705,13 +705,13 @@
       }
 
       .history-owl-box {
-        width: 250px;
-        height: 210px;
+        width: 256px;
+        height: 214px;
       }
 
-      .history-owl-img {
-        width: 220px;
-        height: 182px;
+      .history-owl-svg {
+        width: 224px;
+        height: 184px;
       }
 
       .cards { grid-template-columns: 1fr; }
@@ -844,96 +844,17 @@
         <div class="history-left">
           <p class="eyebrow">01 / Nossa história</p>
           <div class="history-owl-box">
-            <img class="history-owl-img" id="corujaHistoriaImg" width="265" height="218" alt="Coruja da Confraria da Insônia">
-          </div>
-        </div>
-        <div class="intro-copy">
-          <h2 class="section-title">Uma mensagem virou grupo.<br><span>O grupo virou amizade.</span></h2>
-          <p>A Confraria da Insônia nasceu entre amigos no WhatsApp: papo que atravessa a noite, piadas que só a gente entende e aquela presença que faz diferença mesmo à distância.</p>
-          <p>Criamos este espaço para dar mais visibilidade à nossa turma e compartilhar um pouco do que nos conecta. Porque amizade boa merece ser celebrada — de dia, de noite e em qualquer lugar.</p>
-          <div class="actions">
-            <button type="button" class="button" data-target="essencia">Próxima: Nossa Essência →</button>
-          </div>
-        </div>
-      </div>
-    </section>
+            <svg class="history-owl-svg" width="270" height="220" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão da Confraria da Insônia">
+              <defs>
+                <linearGradient id="owlGradHistoria" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#ffffff"/>
+                  <stop offset="55%" stop-color="#e9e1cf"/>
+                  <stop offset="100%" stop-color="#c9b07a"/>
+                </linearGradient>
+              </defs>
 
-    <section class="page-view" id="page-essencia">
-      <p class="eyebrow">02 / Nossa essência</p>
-      <h2 class="section-title">Mais que noites em claro. <span>Uma turma de verdade.</span></h2>
-      <div class="cards">
-        <article class="card">
-          <span class="card-num">01</span>
-          <h3>Amizade sem relógio</h3>
-          <p>Tem conversa que não olha a hora. E amizade que está ali quando importa.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">02</span>
-          <h3>Humor de madrugada</h3>
-          <p>Memes, histórias e referências que fazem sentido até quando ninguém mais entende.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">03</span>
-          <h3>Presença, mesmo longe</h3>
-          <p>Cada pessoa traz seu jeito. Juntas, fazemos da Confraria um lugar nosso.</p>
-        </article>
-      </div>
-      <div class="actions">
-        <button type="button" class="button" data-target="administradores">Conhecer os Administradores →</button>
-      </div>
-    </section>
+              <g>
+                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
 
-    <section class="page-view" id="page-administradores">
-      <p class="eyebrow">Quem cuida da Confraria</p>
-      <h2 class="section-title">Os 4 Administradores das <em>madrugadas.</em></h2>
-      <div class="admins-grid">
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 1</span>
-            </div>
-          </div>
-          <div class="details">
-            <span class="role">Administrador(a) 01</span>
-            <h3 class="name">Nome do Admin 1</h3>
-            <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
-          </div>
-        </article>
-
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 2</span>
-            </div>
-          </div>
-          <div class="details">
-            <span class="role">Administrador(a) 02</span>
-            <h3 class="name">Nome do Admin 2</h3>
-            <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
-          </div>
-        </article>
-
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 3</span>
-            </div>
-          </div>
-          <div class="details">
-            <span class="role">Administrador(a) 03</span>
-            <h3 class="name">Nome do Admin 3</h3>
-            <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
-          </div>
-        </article>
-
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 4</span>
-            </div>
-          </div>
-          <div class="
+                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
