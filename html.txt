@@ -49,6 +49,13 @@
       cursor: pointer;
     }
 
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
     .wrap {
       width: min(1240px, 93%);
       margin: 0 auto;
@@ -71,7 +78,6 @@
       display: flex;
       align-items: center;
       gap: 11px;
-      margin-top: 6px;
       font: 700 clamp(17px, 2vw, 26px) var(--serif);
       letter-spacing: 0.05em;
       color: var(--cream);
@@ -99,6 +105,7 @@
       flex-direction: row;
       align-items: center;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .nav-boxes {
@@ -124,13 +131,14 @@
       font: 700 11.5px var(--sans);
       letter-spacing: 0.02em;
       white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
     .box-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
       background: #18365c;
+      transform: translateY(-1px);
     }
 
     .box-btn.active {
@@ -210,6 +218,12 @@
       font-weight: bold;
       letter-spacing: 0.04em;
       border: none;
+      transition: filter 0.2s ease, transform 0.15s ease;
+    }
+
+    .button:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
 
     .button-outline {
@@ -220,6 +234,11 @@
       color: var(--gold);
       font-size: 12px;
       background: transparent;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .button-outline:hover {
+      background: #d7b56d18;
     }
 
     .hero-art {
@@ -345,6 +364,7 @@
       height: 220px;
       max-width: 100%;
       display: block;
+      overflow: visible;
     }
 
     .section-title {
@@ -502,16 +522,16 @@
     .member-name { font: 600 15px var(--serif); margin: 4px 0; color: var(--cream); }
     .member-caption { font: 12px/1.5 var(--serif); color: var(--muted); margin: 0; }
 
-    /* Duas corujinhas soltas (sem caixa) em Fale com a gente */
+    /* Tela Fale com a gente: corujas soltas, sem caixa, uma à esquerda e outra à direita */
     .join-box {
       display: grid;
-      grid-template-columns: 170px minmax(0, 1fr) 170px;
+      grid-template-columns: 185px minmax(0, 1fr) 185px;
       align-items: center;
       gap: 24px;
       text-align: center;
       background: var(--gold);
       color: #111a28;
-      padding: 40px 28px;
+      padding: 40px 24px;
       border-radius: 12px;
       overflow: visible;
     }
@@ -521,11 +541,11 @@
     }
 
     .join-owl {
-      width: 170px;
-      height: 140px;
+      width: 185px;
+      height: 155px;
       padding: 0;
       margin: 0 auto;
-      background: none;
+      background: transparent;
       border: none;
       border-radius: 0;
       box-shadow: none;
@@ -537,16 +557,16 @@
     }
 
     .join-owl-esq {
-      animation: corujaEsqAnim 3.2s ease-in-out infinite;
+      animation: corujaEsqAnim 3.4s ease-in-out infinite;
     }
 
     .join-owl-dir {
-      animation: corujaDirAnim 3.2s ease-in-out infinite;
+      animation: corujaDirAnim 3.4s ease-in-out infinite;
     }
 
     .join-owl-svg {
-      width: 158px;
-      height: 130px;
+      width: 172px;
+      height: 142px;
       display: block;
       flex-shrink: 0;
       overflow: visible;
@@ -554,16 +574,16 @@
 
     .asa-esq {
       transform-box: fill-box;
-      transform-origin: 95% 75%;
+      transform-origin: 96% 78%;
       will-change: transform;
-      animation: asaEsqAnim 2.4s ease-in-out infinite;
+      animation: asaEsqAnim 2.2s ease-in-out infinite;
     }
 
     .asa-dir {
       transform-box: fill-box;
-      transform-origin: 5% 75%;
+      transform-origin: 4% 78%;
       will-change: transform;
-      animation: asaDirAnim 2.4s ease-in-out infinite;
+      animation: asaDirAnim 2.2s ease-in-out infinite;
     }
 
     @keyframes corujaHeroAnim {
@@ -586,10 +606,10 @@
 
     @keyframes corujaDirAnim {
       0%, 100% {
-        transform: translateY(-5px) rotate(3deg);
+        transform: translateY(-6px) rotate(3deg);
       }
       50% {
-        transform: translateY(2px) rotate(-3.5deg);
+        transform: translateY(1px) rotate(-3.5deg);
       }
     }
 
@@ -598,7 +618,7 @@
         transform: rotate(0deg);
       }
       50% {
-        transform: rotate(-7deg);
+        transform: rotate(-10deg);
       }
     }
 
@@ -607,7 +627,7 @@
         transform: rotate(0deg);
       }
       50% {
-        transform: rotate(7deg);
+        transform: rotate(10deg);
       }
     }
 
@@ -699,17 +719,17 @@
         gap: 24px;
       }
       .join-box {
-        grid-template-columns: 145px minmax(0, 1fr) 145px;
+        grid-template-columns: 150px minmax(0, 1fr) 150px;
         gap: 16px;
-        padding: 36px 20px;
+        padding: 36px 18px;
       }
       .join-owl {
-        width: 145px;
-        height: 120px;
+        width: 150px;
+        height: 125px;
       }
       .join-owl-svg {
-        width: 132px;
-        height: 108px;
+        width: 138px;
+        height: 114px;
       }
       .admins-grid { grid-template-columns: repeat(2, 1fr); }
       .members-grid { grid-template-columns: repeat(3, 1fr); }
@@ -820,8 +840,8 @@
 
       .join-box {
         grid-template-columns: repeat(2, 1fr);
-        padding: 28px 18px;
-        gap: 18px;
+        padding: 28px 16px;
+        gap: 16px;
       }
 
       .join-center {
@@ -880,6 +900,7 @@
   </header>
 
   <main class="wrap">
+    <!-- INÍCIO -->
     <section class="page-view active" id="page-inicio">
       <div class="hero">
         <div class="hero-copy">
@@ -967,6 +988,7 @@
       </div>
     </section>
 
+    <!-- NOSSA HISTÓRIA -->
     <section class="page-view" id="page-historia">
       <div class="intro-box">
         <div class="history-left">
@@ -982,11 +1004,15 @@
               </defs>
 
               <g>
-                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+                <g class="asa-esq">
+                  <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+                </g>
 
-                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+                <g class="asa-dir">
+                  <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+                  <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+                </g>
 
                 <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
                 <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
@@ -1041,6 +1067,7 @@
       </div>
     </section>
 
+    <!-- NOSSA ESSÊNCIA -->
     <section class="page-view" id="page-essencia">
       <p class="eyebrow">02 / Nossa essência</p>
       <h2 class="section-title">Mais que noites em claro. <span>Uma turma de verdade.</span></h2>
@@ -1066,6 +1093,7 @@
       </div>
     </section>
 
+    <!-- ADMINISTRADORES -->
     <section class="page-view" id="page-administradores">
       <p class="eyebrow">Quem cuida da Confraria</p>
       <h2 class="section-title">Os 4 Administradores das <em>madrugadas.</em></h2>
@@ -1128,6 +1156,7 @@
       </div>
     </section>
 
+    <!-- MEMBROS (50) -->
     <section class="page-view" id="page-membros">
       <div class="members-header">
         <div>
@@ -1139,11 +1168,13 @@
       <div class="members-grid" id="listaMembros"></div>
     </section>
 
+    <!-- FALE COM A GENTE -->
     <section class="page-view" id="page-contato">
       <div class="join-box">
-        <div class="join-owl join-owl-esq" aria-label="Coruja animada da Confraria da Insônia à esquerda">
-          <svg class="join-owl-svg" width="158" height="130" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão da Confraria da Insônia">
+        <div class="join-owl join-owl-esq" aria-hidden="true">
+          <svg class="join-owl-svg" width="172" height="142" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coruja da Confraria da Insônia à esquerda">
             <defs>
               <linearGradient id="owlGradContatoEsq" x1="0%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="55%" stop-color
+                <stop offset="55%" stop-color="#e9e1cf"/>
+                <stop offset="100%" stop-color="#c9b07a"/>
