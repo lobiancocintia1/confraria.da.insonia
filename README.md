@@ -151,21 +151,26 @@
 
     main {
       flex: 1;
-      display: flex;
-      align-items: center;
-      padding: 20px 0 28px;
-      min-height: 0;
+      display: block;
+      padding: 28px 0 36px;
       position: relative;
       z-index: 10;
     }
 
+    /* Garante que a página inicial apareça mesmo sem JS */
     .page-view {
       display: none;
       width: 100%;
     }
 
+    #page-inicio,
     .page-view.active {
       display: block;
+    }
+
+    /* Quando outra aba estiver ativa, esconde a inicial */
+    body.has-active-page #page-inicio:not(.active) {
+      display: none;
     }
 
     .hero {
@@ -173,6 +178,7 @@
       grid-template-columns: 0.92fr 1.08fr;
       align-items: center;
       gap: 32px;
+      min-height: 410px;
     }
 
     .eyebrow {
@@ -187,6 +193,7 @@
       font: 400 clamp(38px, 5.2vw, 72px)/0.98 var(--serif);
       letter-spacing: -0.03em;
       margin: 14px 0;
+      color: var(--cream);
     }
 
     .hero h1 em {
@@ -431,13 +438,6 @@
       border-radius: 6px;
     }
 
-    .portrait img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
     .portrait-placeholder {
       text-align: center;
       color: #e3d6b7;
@@ -512,12 +512,6 @@
       color: #d7b56dcc;
       font-size: 11px;
       overflow: hidden;
-    }
-
-    .member-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
     }
 
     .member-info { padding-top: 10px; }
@@ -740,7 +734,6 @@
 
     @media (max-width: 760px) {
       main {
-        align-items: flex-start;
         padding: 20px 0 32px;
       }
 
@@ -781,6 +774,7 @@
       .hero {
         grid-template-columns: 1fr;
         gap: 24px;
+        min-height: auto;
       }
 
       .actions .button,
@@ -953,46 +947,4 @@
                 <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
                 <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
                 <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-                <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
-
-                <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178 392,150 C374,162 356,164 340,164 C324,164 306,162 288,150 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5"/>
-                <path d="M294,172 L334,190 L340,184 L346,190 L386,172 L378,162 L340,178 L302,162 Z" fill="#09111e"/>
-                <ellipse cx="317" cy="192" rx="13" ry="9" fill="#09111e"/>
-                <circle cx="319" cy="191" r="4.5" fill="#ffffff"/>
-                <ellipse cx="363" cy="192" rx="13" ry="9" fill="#09111e"/>
-                <circle cx="361" cy="191" r="4.5" fill="#ffffff"/>
-                <polygon points="331,196 349,196 340,224" fill="#d7b56d" stroke="#09111e" stroke-width="3.5" stroke-linejoin="round"/>
-
-                <path d="M286,222 C270,255 276,300 302,322 L378,322 C404,300 410,255 394,222 C370,236 310,236 286,222 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5"/>
-                <path d="M302,248 Q320,262 340,248 Q360,262 378,248 M296,270 Q318,286 340,270 Q362,286 384,270 M304,292 Q322,306 340,292 Q358,306 376,292" fill="none" stroke="#09111e" stroke-width="4" stroke-linecap="round"/>
-
-                <path d="M306,308 C300,316 300,328 308,332 C314,328 314,316 312,308 M318,308 C314,318 314,330 322,334 C328,330 328,318 325,308 M362,308 C358,318 358,330 364,334 C372,330 372,318 368,308 M374,308 C370,316 370,328 376,332 C384,328 384,316 378,308" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-
-                <path d="M104,348 C62,340 34,354 12,376 C44,374 66,382 82,394 C50,396 30,408 16,424 C54,418 82,422 104,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M576,348 C618,340 646,354 668,376 C636,374 614,382 598,394 C630,396 650,408 664,424 C626,418 598,422 576,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-
-                <path d="M90,332 Q340,360 590,332 L580,424 Q340,450 100,424 Z" fill="#fbf7ee" stroke="#09111e" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M102,343 Q340,369 578,343 L569,413 Q340,437 111,413 Z" fill="none" stroke="#b58d3d" stroke-width="2.5"/>
-
-                <text x="340" y="397" text-anchor="middle" fill="#09111e" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="31">
-                  Confraria da Insônia
-                </text>
-              </g>
-            </svg>
-          </div>
-
-          <span class="star s1">✦</span>
-          <span class="star s2">✧</span>
-          <span class="star s3">✧</span>
-          <span class="star s4">✦</span>
-          <span class="art-note">sob a lua, a Confraria vigia a noite</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-historia">
-      <div class="intro-box">
-        <div class="history-left">
-          <p class="eyebrow">01 / Nossa história</p>
-          <div class="history-owl-box">
-            <svg class="history-owl-svg" width="276" height="220" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria
+                <line x1="340" y1="398" x2="340"
