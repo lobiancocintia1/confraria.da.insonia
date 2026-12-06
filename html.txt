@@ -270,9 +270,10 @@
       width: min(370px, 78%);
       max-height: 92%;
       z-index: 2;
-      transform: rotate(-5deg);
       transform-origin: bottom center;
       pointer-events: none;
+      will-change: transform;
+      animation: corujaPrincipalAnim 3.6s ease-in-out infinite;
     }
 
     .coruja-svg {
@@ -280,6 +281,7 @@
       height: auto;
       max-height: 390px;
       display: block;
+      overflow: visible;
     }
 
     .star { position: absolute; color: var(--gold); font-size: 18px; z-index: 1; pointer-events: none; }
@@ -492,9 +494,10 @@
     .member-name { font: 600 15px var(--serif); margin: 4px 0; color: var(--cream); }
     .member-caption { font: 12px/1.5 var(--serif); color: var(--muted); margin: 0; }
 
+    /* Fale com a gente — Corujinhas livres fora dos quadrados */
     .join-box {
       display: grid;
-      grid-template-columns: 170px minmax(0, 1fr) 170px;
+      grid-template-columns: 190px minmax(0, 1fr) 190px;
       align-items: center;
       gap: 24px;
       text-align: center;
@@ -509,17 +512,17 @@
     }
 
     .join-owl {
-      width: 170px;
-      height: 140px;
-      padding: 10px;
-      border-radius: 12px;
-      background: radial-gradient(circle at 50% 25%, #1d406b 0%, #0f2340 68%, #071426 100%);
-      border: 1.5px solid #07142655;
+      width: 190px;
+      height: 156px;
+      background: transparent;
+      border: none;
+      padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: 0 auto;
       will-change: transform;
+      filter: drop-shadow(0 8px 14px rgba(7, 20, 38, 0.25));
     }
 
     .join-owl-esq {
@@ -531,13 +534,14 @@
     }
 
     .join-owl-svg {
-      width: 148px;
-      height: 120px;
+      width: 185px;
+      height: 152px;
       display: block;
       flex-shrink: 0;
       overflow: visible;
     }
 
+    /* Animações das asas e dos corpos das corujas */
     .asa-esq {
       transform-box: fill-box;
       transform-origin: 95% 75%;
@@ -548,6 +552,15 @@
       transform-box: fill-box;
       transform-origin: 5% 75%;
       animation: asaDirAnim 2.4s ease-in-out infinite;
+    }
+
+    @keyframes corujaPrincipalAnim {
+      0%, 100% {
+        transform: translateY(0px) rotate(-5deg);
+      }
+      50% {
+        transform: translateY(-9px) rotate(-2.5deg);
+      }
     }
 
     @keyframes corujaEsqAnim {
@@ -587,6 +600,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+      .coruja-container,
       .join-owl-esq,
       .join-owl-dir,
       .asa-esq,
@@ -671,17 +685,17 @@
         gap: 24px;
       }
       .join-box {
-        grid-template-columns: 145px minmax(0, 1fr) 145px;
+        grid-template-columns: 155px minmax(0, 1fr) 155px;
         gap: 16px;
         padding: 36px 20px;
       }
       .join-owl {
-        width: 145px;
-        height: 120px;
+        width: 155px;
+        height: 128px;
       }
       .join-owl-svg {
-        width: 125px;
-        height: 102px;
+        width: 150px;
+        height: 124px;
       }
       .admins-grid { grid-template-columns: repeat(2, 1fr); }
       .members-grid { grid-template-columns: repeat(3, 1fr); }
@@ -743,591 +757,4 @@
       }
 
       .coruja-container {
-        width: min(300px, 82%);
-        max-height: 85%;
-        left: 3%;
-        bottom: 22px;
-      }
-
-      .coruja-svg {
-        max-height: 290px;
-      }
-
-      .moon {
-        width: 100px;
-        height: 100px;
-        right: 7%;
-        top: 7%;
-      }
-
-      .moon:after {
-        width: 94px;
-        height: 94px;
-        left: 20px;
-        top: -10px;
-      }
-
-      .orbit {
-        width: 196px;
-        height: 68px;
-        right: 0;
-        top: 11%;
-      }
-
-      .art-note {
-        right: 12px;
-        bottom: 8px;
-        font-size: 11px;
-      }
-
-      .intro-box {
-        grid-template-columns: 1fr;
-        padding: 22px;
-        gap: 18px;
-      }
-
-      .history-owl-box {
-        max-width: 260px;
-      }
-
-      .join-box {
-        grid-template-columns: repeat(2, 1fr);
-        padding: 28px 18px;
-        gap: 18px;
-      }
-
-      .join-center {
-        grid-column: 1 / -1;
-      }
-
-      .join-owl {
-        width: 136px;
-        height: 114px;
-      }
-
-      .join-owl-svg {
-        width: 116px;
-        height: 96px;
-      }
-
-      .cards { grid-template-columns: 1fr; }
-      .admins-grid { grid-template-columns: 1fr; }
-      .members-grid {
-        grid-template-columns: repeat(2, 1fr);
-        max-height: none;
-        overflow-y: visible;
-      }
-
-      .whatsapp-box {
-        padding: 32px 20px;
-      }
-
-      .foot {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-    }
-  </style>
-</head>
-<body>
-  <header class="wrap topbar">
-    <button type="button" class="brand" data-target="inicio">
-      <span class="sigil">☾</span>
-      <span>CONFRARIA DA INSÔNIA</span>
-    </button>
-
-    <nav class="nav-wrapper" aria-label="Navegação por caixas">
-      <div class="nav-boxes">
-        <button type="button" class="box-btn active" data-target="inicio">Início</button>
-        <button type="button" class="box-btn" data-target="historia">Nossa História</button>
-        <button type="button" class="box-btn" data-target="essencia">Nossa Essência</button>
-        <button type="button" class="box-btn" data-target="administradores">Administradores</button>
-        <button type="button" class="box-btn" data-target="membros">Membros (50)</button>
-        <button type="button" class="box-btn" data-target="contato">Fale com a gente</button>
-      </div>
-      <div class="nav-extra-row">
-        <button type="button" class="box-btn" data-target="whatsapp">Grupo WhatsApp</button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <section class="page-view active" id="page-inicio">
-      <div class="hero">
-        <div class="hero-copy">
-          <p class="eyebrow">Amizade que não tem hora</p>
-          <h1>A noite é<br>nossa, <em>juntos.</em></h1>
-          <p>Uma turma que começou numa conversa de WhatsApp e descobriu que algumas amizades deixam qualquer madrugada mais leve.</p>
-          <div class="actions">
-            <button type="button" class="button" data-target="historia">Conheça a Confraria →</button>
-            <button type="button" class="button-outline" data-target="membros">Ver os 50 Membros</button>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="Coruja coroada de asas abertas com espada e faixa Confraria da Insônia apreciando a lua dourada">
-          <div class="orbit"></div>
-          <div class="moon"></div>
-
-          <div class="coruja-container" id="corujaSlot">
-            <svg class="coruja-svg" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão da Confraria da Insônia">
-              <defs>
-                <linearGradient id="owlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="55%" stop-color="#e9e1cf"/>
-                  <stop offset="100%" stop-color="#c9b07a"/>
-                </linearGradient>
-              </defs>
-
-              <g>
-                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-
-                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-
-                <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-                <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-                <circle cx="340" cy="68" r="7" fill="#d7b56d" stroke="#09111e" stroke-width="3"/>
-                <circle cx="270" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-                <circle cx="410" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-                <polygon points="340,104 348,118 340,132 332,118" fill="#09111e"/>
-
-                <rect x="331" y="268" width="18" height="44" rx="3" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-                <line x1="331" y1="278" x2="349" y2="278" stroke="#09111e" stroke-width="3"/>
-                <line x1="331" y1="288" x2="349" y2="288" stroke="#09111e" stroke-width="3"/>
-                <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
-                <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
-                <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-                <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
-
-                <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178 392,150 C374,162 356,164 340,164 C324,164 306,162 288,150 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5"/>
-                <path d="M294,172 L334,190 L340,184 L346,190 L386,172 L378,162 L340,178 L302,162 Z" fill="#09111e"/>
-                <ellipse cx="317" cy="192" rx="13" ry="9" fill="#09111e"/>
-                <circle cx="319" cy="191" r="4.5" fill="#ffffff"/>
-                <ellipse cx="363" cy="192" rx="13" ry="9" fill="#09111e"/>
-                <circle cx="361" cy="191" r="4.5" fill="#ffffff"/>
-                <polygon points="331,196 349,196 340,224" fill="#d7b56d" stroke="#09111e" stroke-width="3.5" stroke-linejoin="round"/>
-
-                <path d="M286,222 C270,255 276,300 302,322 L378,322 C404,300 410,255 394,222 C370,236 310,236 286,222 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5"/>
-                <path d="M302,248 Q320,262 340,248 Q360,262 378,248 M296,270 Q318,286 340,270 Q362,286 384,270 M304,292 Q322,306 340,292 Q358,306 376,292" fill="none" stroke="#09111e" stroke-width="4" stroke-linecap="round"/>
-
-                <path d="M306,308 C300,316 300,328 308,332 C314,328 314,316 312,308 M318,308 C314,318 314,330 322,334 C328,330 328,318 325,308 M362,308 C358,318 358,330 364,334 C372,330 372,318 368,308 M374,308 C370,316 370,328 376,332 C384,328 384,316 378,308" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-
-                <path d="M104,348 C62,340 34,354 12,376 C44,374 66,382 82,394 C50,396 30,408 16,424 C54,418 82,422 104,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M576,348 C618,340 646,354 668,376 C636,374 614,382 598,394 C630,396 650,408 664,424 C626,418 598,422 576,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-
-                <path d="M90,332 Q340,360 590,332 L580,424 Q340,450 100,424 Z" fill="#fbf7ee" stroke="#09111e" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M102,343 Q340,369 578,343 L569,413 Q340,437 111,413 Z" fill="none" stroke="#b58d3d" stroke-width="2.5"/>
-
-                <text x="340" y="397" text-anchor="middle" fill="#09111e" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="31" textLength="410" lengthAdjust="spacingAndGlyphs">
-                  Confraria da Insônia
-                </text>
-              </g>
-            </svg>
-          </div>
-
-          <span class="star s1">✦</span>
-          <span class="star s2">✧</span>
-          <span class="star s3">✧</span>
-          <span class="star s4">✦</span>
-          <span class="art-note">sob a lua, a Confraria vigia a noite</span>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-historia">
-      <div class="intro-box">
-        <div class="history-left">
-          <p class="eyebrow">01 / Nossa história</p>
-          <div class="history-owl-box">
-            <svg class="history-owl-svg" width="276" height="220" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão da Confraria da Insônia">
-              <defs>
-                <linearGradient id="owlGradHistoria" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="55%" stop-color="#e9e1cf"/>
-                  <stop offset="100%" stop-color="#c9b07a"/>
-                </linearGradient>
-              </defs>
-
-              <g>
-                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-
-                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-
-                <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-                <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-                <circle cx="340" cy="68" r="7" fill="#d7b56d" stroke="#09111e" stroke-width="3"/>
-                <circle cx="270" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-                <circle cx="410" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-                <polygon points="340,104 348,118 340,132 332,118" fill="#09111e"/>
-
-                <rect x="331" y="268" width="18" height="44" rx="3" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-                <line x1="331" y1="278" x2="349" y2="278" stroke="#09111e" stroke-width="3"/>
-                <line x1="331" y1="288" x2="349" y2="288" stroke="#09111e" stroke-width="3"/>
-                <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
-                <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
-                <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-                <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
-
-                <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178 392,150 C374,162 356,164 340,164 C324,164 306,162 288,150 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4.5"/>
-                <path d="M294,172 L334,190 L340,184 L346,190 L386,172 L378,162 L340,178 L302,162 Z" fill="#09111e"/>
-                <ellipse cx="317" cy="192" rx="13" ry="9" fill="#09111e"/>
-                <circle cx="319" cy="191" r="4.5" fill="#ffffff"/>
-                <ellipse cx="363" cy="192" rx="13" ry="9" fill="#09111e"/>
-                <circle cx="361" cy="191" r="4.5" fill="#ffffff"/>
-                <polygon points="331,196 349,196 340,224" fill="#d7b56d" stroke="#09111e" stroke-width="3.5" stroke-linejoin="round"/>
-
-                <path d="M286,222 C270,255 276,300 302,322 L378,322 C404,300 410,255 394,222 C370,236 310,236 286,222 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4.5"/>
-                <path d="M302,248 Q320,262 340,248 Q360,262 378,248 M296,270 Q318,286 340,270 Q362,286 384,270 M304,292 Q322,306 340,292 Q358,306 376,292" fill="none" stroke="#09111e" stroke-width="4" stroke-linecap="round"/>
-
-                <path d="M306,308 C300,316 300,328 308,332 C314,328 314,316 312,308 M318,308 C314,318 314,330 322,334 C328,330 328,318 325,308 M362,308 C358,318 358,330 364,334 C372,330 372,318 368,308 M374,308 C370,316 370,328 376,332 C384,328 384,316 378,308" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-
-                <path d="M104,348 C62,340 34,354 12,376 C44,374 66,382 82,394 C50,396 30,408 16,424 C54,418 82,422 104,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M576,348 C618,340 646,354 668,376 C636,374 614,382 598,394 C630,396 650,408 664,424 C626,418 598,422 576,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-
-                <path d="M90,332 Q340,360 590,332 L580,424 Q340,450 100,424 Z" fill="#fbf7ee" stroke="#09111e" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M102,343 Q340,369 578,343 L569,413 Q340,437 111,413 Z" fill="none" stroke="#b58d3d" stroke-width="2.5"/>
-
-                <text x="340" y="397" text-anchor="middle" fill="#09111e" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="31" textLength="410" lengthAdjust="spacingAndGlyphs">
-                  Confraria da Insônia
-                </text>
-              </g>
-            </svg>
-          </div>
-        </div>
-
-        <div class="intro-copy">
-          <h2 class="section-title">Uma mensagem virou grupo.<br><span>O grupo virou amizade.</span></h2>
-          <p>A Confraria da Insônia nasceu entre amigos no WhatsApp: papo que atravessa a noite, piadas que só a gente entende e aquela presença que faz diferença mesmo à distância.</p>
-          <p>Criamos este espaço para dar mais visibilidade à nossa turma e compartilhar um pouco do que nos conecta. Porque amizade boa merece ser celebrada — de dia, de noite e em qualquer lugar.</p>
-          <div class="actions">
-            <button type="button" class="button" data-target="essencia">Próxima: Nossa Essência →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-essencia">
-      <p class="eyebrow">02 / Nossa essência</p>
-      <h2 class="section-title">Mais que noites em claro. <span>Uma turma de verdade.</span></h2>
-      <div class="cards">
-        <article class="card">
-          <span class="card-num">01</span>
-          <h3>Amizade sem relógio</h3>
-          <p>Tem conversa que não olha a hora. E amizade que está ali quando importa.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">02</span>
-          <h3>Humor de madrugada</h3>
-          <p>Memes, histórias e referências que fazem sentido até quando ninguém mais entende.</p>
-        </article>
-        <article class="card">
-          <span class="card-num">03</span>
-          <h3>Presença, mesmo longe</h3>
-          <p>Cada pessoa traz seu jeito. Juntas, fazemos da Confraria um lugar nosso.</p>
-        </article>
-      </div>
-      <div class="actions">
-        <button type="button" class="button" data-target="administradores">Conhecer os Administradores →</button>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-administradores">
-      <p class="eyebrow">Quem cuida da Confraria</p>
-      <h2 class="section-title">Os 4 Administradores das <em>madrugadas.</em></h2>
-      <div class="admins-grid">
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 1</span>
-            </div>
-          </div>
-          <div class="details">
-            <span class="role">Administrador(a) 01</span>
-            <h3 class="name">Nome do Admin 1</h3>
-            <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
-          </div>
-        </article>
-
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 2</span>
-            </div>
-          </div>
-          <div class="details">
-            <span class="role">Administrador(a) 02</span>
-            <h3 class="name">Nome do Admin 2</h3>
-            <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
-          </div>
-        </article>
-
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 3</span>
-            </div>
-          </div>
-          <div class="details">
-            <span class="role">Administrador(a) 03</span>
-            <h3 class="name">Nome do Admin 3</h3>
-            <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
-          </div>
-        </article>
-
-        <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 4</span>
-            </div>
-          </div>
-          <div class="details">
-            <span class="role">Administrador(a) 04</span>
-            <h3 class="name">Nome do Admin 4</h3>
-            <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-membros">
-      <div class="members-header">
-        <div>
-          <p class="eyebrow">Nossa Turma</p>
-          <h2 class="section-title" style="margin-bottom:0">Membros da <em>Confraria</em> (50)</h2>
-        </div>
-        <input class="search-box" type="text" id="buscaMembro" placeholder="Buscar membro por número ou nome...">
-      </div>
-      <div class="members-grid" id="listaMembros"></div>
-    </section>
-
-    <section class="page-view" id="page-contato">
-      <div class="join-box">
-        <div class="join-owl join-owl-esq" aria-label="Coruja animada da Confraria da Insônia à esquerda">
-          <svg class="join-owl-svg" width="148" height="120" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão da Confraria da Insônia">
-            <defs>
-              <linearGradient id="owlGradContatoEsq" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="55%" stop-color="#e9e1cf"/>
-                <stop offset="100%" stop-color="#c9b07a"/>
-              </linearGradient>
-            </defs>
-            <g>
-              <g class="asa-esq">
-                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-              </g>
-              <g class="asa-dir">
-                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-              </g>
-              <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-              <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-              <circle cx="340" cy="68" r="7" fill="#d7b56d" stroke="#09111e" stroke-width="3"/>
-              <circle cx="270" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-              <circle cx="410" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-              <polygon points="340,104 348,118 340,132 332,118" fill="#09111e"/>
-              <rect x="331" y="268" width="18" height="44" rx="3" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-              <line x1="331" y1="278" x2="349" y2="278" stroke="#09111e" stroke-width="3"/>
-              <line x1="331" y1="288" x2="349" y2="288" stroke="#09111e" stroke-width="3"/>
-              <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
-              <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
-              <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-              <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
-              <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178 392,150 C374,162 356,164 340,164 C324,164 306,162 288,150 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5"/>
-              <path d="M294,172 L334,190 L340,184 L346,190 L386,172 L378,162 L340,178 L302,162 Z" fill="#09111e"/>
-              <ellipse cx="317" cy="192" rx="13" ry="9" fill="#09111e"/>
-              <circle cx="319" cy="191" r="4.5" fill="#ffffff"/>
-              <ellipse cx="363" cy="192" rx="13" ry="9" fill="#09111e"/>
-              <circle cx="361" cy="191" r="4.5" fill="#ffffff"/>
-              <polygon points="331,196 349,196 340,224" fill="#d7b56d" stroke="#09111e" stroke-width="3.5" stroke-linejoin="round"/>
-              <path d="M286,222 C270,255 276,300 302,322 L378,322 C404,300 410,255 394,222 C370,236 310,236 286,222 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5"/>
-              <path d="M302,248 Q320,262 340,248 Q360,262 378,248 M296,270 Q318,286 340,270 Q362,286 384,270 M304,292 Q322,306 340,292 Q358,306 376,292" fill="none" stroke="#09111e" stroke-width="4" stroke-linecap="round"/>
-              <path d="M306,308 C300,316 300,328 308,332 C314,328 314,316 312,308 M318,308 C314,318 314,330 322,334 C328,330 328,318 325,308 M362,308 C358,318 358,330 364,334 C372,330 372,318 368,308 M374,308 C370,316 370,328 376,332 C384,328 384,316 378,308" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-              <path d="M104,348 C62,340 34,354 12,376 C44,374 66,382 82,394 C50,396 30,408 16,424 C54,418 82,422 104,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M576,348 C618,340 646,354 668,376 C636,374 614,382 598,394 C630,396 650,408 664,424 C626,418 598,422 576,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M90,332 Q340,360 590,332 L580,424 Q340,450 100,424 Z" fill="#fbf7ee" stroke="#09111e" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M102,343 Q340,369 578,343 L569,413 Q340,437 111,413 Z" fill="none" stroke="#b58d3d" stroke-width="2.5"/>
-              <text x="340" y="397" text-anchor="middle" fill="#09111e" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="31" textLength="410" lengthAdjust="spacingAndGlyphs">
-                Confraria da Insônia
-              </text>
-            </g>
-          </svg>
-        </div>
-
-        <div class="join-center">
-          <p class="eyebrow" style="color:#4d3c16">Chegue mais</p>
-          <h2>Gostou da nossa vibe?</h2>
-          <p>Este site é a nossa janela para o mundo. Quer conhecer melhor a Confraria ou falar com o grupo? Em breve colocaremos aqui o link oficial de convite.</p>
-          <a class="button" href="mailto:confrariadainsomnia@email.com?subject=Oi%2C%20Confraria%20da%20Ins%C3%B4nia">Escreva para a Confraria ↗</a>
-        </div>
-
-        <div class="join-owl join-owl-dir" aria-label="Coruja animada da Confraria da Insônia à direita">
-          <svg class="join-owl-svg" width="148" height="120" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão da Confraria da Insônia">
-            <defs>
-              <linearGradient id="owlGradContatoDir" x1="0%" y1="0%" x2="0%" y2="100%">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="55%" stop-color="#e9e1cf"/>
-                <stop offset="100%" stop-color="#c9b07a"/>
-              </linearGradient>
-            </defs>
-            <g>
-              <g class="asa-esq">
-                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-              </g>
-              <g class="asa-dir">
-                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-              </g>
-              <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-              <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-              <circle cx="340" cy="68" r="7" fill="#d7b56d" stroke="#09111e" stroke-width="3"/>
-              <circle cx="270" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-              <circle cx="410" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-              <polygon points="340,104 348,118 340,132 332,118" fill="#09111e"/>
-              <rect x="331" y="268" width="18" height="44" rx="3" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-              <line x1="331" y1="278" x2="349" y2="278" stroke="#09111e" stroke-width="3"/>
-              <line x1="331" y1="288" x2="349" y2="288" stroke="#09111e" stroke-width="3"/>
-              <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
-              <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
-              <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-              <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
-              <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178 392,150 C374,162 356,164 340,164 C324,164 306,162 288,150 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5"/>
-              <path d="M294,172 L334,190 L340,184 L346,190 L386,172 L378,162 L340,178 L302,162 Z" fill="#09111e"/>
-              <ellipse cx="317" cy="192" rx="13" ry="9" fill="#09111e"/>
-              <circle cx="319" cy="191" r="4.5" fill="#ffffff"/>
-              <ellipse cx="363" cy="192" rx="13" ry="9" fill="#09111e"/>
-              <circle cx="361" cy="191" r="4.5" fill="#ffffff"/>
-              <polygon points="331,196 349,196 340,224" fill="#d7b56d" stroke="#09111e" stroke-width="3.5" stroke-linejoin="round"/>
-              <path d="M286,222 C270,255 276,300 302,322 L378,322 C404,300 410,255 394,222 C370,236 310,236 286,222 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5"/>
-              <path d="M302,248 Q320,262 340,248 Q360,262 378,248 M296,270 Q318,286 340,270 Q362,286 384,270 M304,292 Q322,306 340,292 Q358,306 376,292" fill="none" stroke="#09111e" stroke-width="4" stroke-linecap="round"/>
-              <path d="M306,308 C300,316 300,328 308,332 C314,328 314,316 312,308 M318,308 C314,318 314,330 322,334 C328,330 328,318 325,308 M362,308 C358,318 358,330 364,334 C372,330 372,318 368,308 M374,308 C370,316 370,328 376,332 C384,328 384,316 378,308" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-              <path d="M104,348 C62,340 34,354 12,376 C44,374 66,382 82,394 C50,396 30,408 16,424 C54,418 82,422 104,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M576,348 C618,340 646,354 668,376 C636,374 614,382 598,394 C630,396 650,408 664,424 C626,418 598,422 576,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-              <path d="M90,332 Q340,360 590,332 L580,424 Q340,450 100,424 Z" fill="#fbf7ee" stroke="#09111e" stroke-width="5" stroke-linejoin="round"/>
-              <path d="M102,343 Q340,369 578,343 L569,413 Q340,437 111,413 Z" fill="none" stroke="#b58d3d" stroke-width="2.5"/>
-              <text x="340" y="397" text-anchor="middle" fill="#09111e" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="31" textLength="410" lengthAdjust="spacingAndGlyphs">
-                Confraria da Insônia
-              </text>
-            </g>
-          </svg>
-        </div>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-whatsapp">
-      <div class="whatsapp-box">
-        <p class="eyebrow">Comunidade no WhatsApp</p>
-        <h2>Grupo <em>Confraria da Insônia</em></h2>
-        <p>O grupo Confraria da Insônia no WhatsApp é o nosso ponto de encontro para boas conversas, risadas na madrugada e amizades que não têm hora. Convidamos pessoas de todo o Brasil — e até de fora do Brasil — que curtem essa vibe a virem fazer parte da nossa turma!</p>
-        <a class="button" href="https://chat.whatsapp.com/SEU_LINK_DO_GRUPO" target="_blank" rel="noopener noreferrer">Entrar no Grupo Confraria da Insônia ↗</a>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot">
-      <span>☾ CONFRARIA DA INSÔNIA</span>
-      <span>Projeto criado por Cíntia Lo Bianco</span>
-      <span>© 2026 Confraria da Insônia</span>
-    </div>
-  </footer>
-
-  <script>
-    (function () {
-      function abrirPagina(nomePagina) {
-        if (!nomePagina) return;
-        try {
-          document.querySelectorAll('.page-view').forEach(function (sec) {
-            sec.classList.remove('active');
-          });
-
-          document.querySelectorAll('.box-btn').forEach(function (btn) {
-            btn.classList.remove('active');
-            if (btn.getAttribute('data-target') === nomePagina) {
-              btn.classList.add('active');
-            }
-          });
-
-          var alvo = document.getElementById('page-' + nomePagina);
-          if (alvo) {
-            alvo.classList.add('active');
-          }
-          window.scrollTo({ top: 0, behavior: 'auto' });
-        } catch (e) {}
-      }
-
-      document.addEventListener('click', function (event) {
-        var gatilho = event.target.closest('[data-target]');
-        if (!gatilho) return;
-        var destino = gatilho.getAttribute('data-target');
-        if (destino) {
-          event.preventDefault();
-          abrirPagina(destino);
-        }
-      });
-
-      try {
-        var membros = Array.from({ length: 50 }, function (_, i) {
-          var num = String(i + 1).padStart(2, '0');
-          return {
-            numero: num,
-            nome: 'Membro ' + num,
-            legenda: 'Legenda do membro ' + num + ' da Confraria.',
-            foto: ''
-          };
-        });
-
-        function renderizarMembros(lista) {
-          var container = document.getElementById('listaMembros');
-          if (!container) return;
-
-          container.innerHTML = lista.map(function (m) {
-            var fotoHtml = m.foto
-              ? '<img src="' + m.foto + '" alt="Foto de ' + m.nome + '">'
-              : '<div>☾<br>Foto Membro ' + m.numero + '</div>';
-
-            return (
-              '<article class="member-card">' +
-                '<div class="member-photo">' + fotoHtml + '</div>' +
-                '<div class="member-info">' +
-                  '<div class="member-num">Membro #' + m.numero + '</div>' +
-                  '<h3 class="member-name">' + m.nome + '</h3>' +
-                  '<p class="member-caption">' + m.legenda + '</p>' +
-                '</div>' +
-              '</article>'
-            );
-          }).join('');
-        }
-
-        function filtrarMembros() {
-          var input = document.getElementById('buscaMembro');
-          var termo = input ? input.value.toLowerCase().trim() : '';
-          var filtrados = membros.filter(function (m) {
-            return (
-              m.nome.toLowerCase().indexOf(termo) !== -1 ||
-              m.numero.indexOf(termo) !== -1 ||
-              m.legenda.toLowerCase().indexOf(termo) !== -1
-            );
-          });
-          renderizarMembros(filtrados);
-        }
-
-        var buscaInput = document.getElementById('buscaMembro');
-        if (buscaInput) {
-          buscaInput.addEventListener('input', filtrarMembros);
-        }
-
-        renderizarMembros(membros);
-      } catch (e) {}
-    })();
-  </script>
-</body>
-</html>
+        width: min(3
