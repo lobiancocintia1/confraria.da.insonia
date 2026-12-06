@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#071426">
-  <meta name="author" content="Cíntia Lo Bianco">
-  <meta name="description" content="Confraria da Insônia: amizades que atravessam a noite e seguem juntas durante o dia.">
-  <title>Confraria da Insônia — A noite é nossa</title>
+  <meta name="author" content="C&#237;ntia Lo Bianco">
+  <meta name="description" content="Confraria da Ins&#244;nia: amizades que atravessam a noite e seguem juntas durante o dia.">
+  <title>Confraria da Ins&#244;nia &#8212; A noite &#233; nossa</title>
   <style>
     :root {
       --night: #071426;
@@ -117,13 +117,18 @@
       letter-spacing: 0.02em;
       cursor: pointer;
       white-space: nowrap;
-      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .box-btn:hover {
       border-color: var(--gold);
       color: var(--gold);
       background: #18365c;
+      transform: translateY(-1px);
+    }
+
+    .box-btn:active {
+      transform: translateY(0);
     }
 
     .box-btn.active {
@@ -204,6 +209,12 @@
       letter-spacing: 0.04em;
       border: none;
       cursor: pointer;
+      transition: transform 0.15s ease, filter 0.2s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.05);
     }
 
     .button-outline {
@@ -215,6 +226,12 @@
       font-size: 12px;
       background: transparent;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .button-outline:hover {
+      background: #d7b56d14;
+      transform: translateY(-1px);
     }
 
     .hero-art {
@@ -368,11 +385,31 @@
       padding: 24px;
       background: #ffffff06;
       border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      text-align: left;
+    }
+
+    .card:hover, .card.selected {
+      border-color: var(--gold);
+      background: #ffffff0d;
+      transform: translateY(-2px);
     }
 
     .card-num { color: var(--gold); font: italic 16px var(--serif); }
     .card h3 { font: 400 22px var(--serif); margin: 14px 0 10px; }
     .card p { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .card-extra {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #d7b56d33;
+      font: italic 13px/1.6 var(--serif);
+      color: var(--cream);
+      display: none;
+    }
+    .card.selected .card-extra {
+      display: block;
+    }
 
     .admins-grid {
       display: grid;
@@ -388,6 +425,14 @@
       border-radius: 8px;
       display: flex;
       flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .profile-card:hover, .profile-card.selected {
+      border-color: var(--gold);
+      background: #ffffff10;
+      transform: translateY(-2px);
     }
 
     .portrait {
@@ -429,6 +474,12 @@
     .role { color: var(--gold); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
     .name { font: 400 20px var(--serif); margin: 6px 0 8px; }
     .caption { font: 13px/1.6 var(--serif); color: var(--muted); margin: 0; }
+    .profile-badge {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--gold);
+      font-weight: bold;
+    }
 
     .members-header {
       display: flex;
@@ -469,6 +520,14 @@
       background: #ffffff06;
       border-radius: 8px;
       padding: 10px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .member-card:hover, .member-card.selected {
+      border-color: var(--gold);
+      background: #ffffff0e;
+      transform: translateY(-2px);
     }
 
     .member-photo {
@@ -493,7 +552,13 @@
     .member-num { color: var(--gold); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
     .member-name { font: 600 15px var(--serif); margin: 4px 0; color: var(--cream); }
     .member-caption { font: 12px/1.5 var(--serif); color: var(--muted); margin: 0; }
+    .member-status {
+      margin-top: 8px;
+      font-size: 10.5px;
+      color: var(--gold);
+    }
 
+    /* Fale com a gente: duas corujinhas soltas fora das caixinhas */
     .join-box {
       display: grid;
       grid-template-columns: 195px minmax(0, 1fr) 195px;
@@ -700,15 +765,15 @@
 <body>
   <header class="wrap topbar">
     <button type="button" class="brand" data-target="inicio">
-      <span class="sigil">☾</span>
-      <span>CONFRARIA DA INSÔNIA</span>
+      <span class="sigil">&#9789;</span>
+      <span>CONFRARIA DA INS&#212;NIA</span>
     </button>
 
-    <nav class="nav-wrapper" aria-label="Navegação por caixas">
+    <nav class="nav-wrapper" aria-label="Navega&#231;&#227;o por caixas">
       <div class="nav-boxes">
-        <button type="button" class="box-btn active" data-target="inicio">Início</button>
-        <button type="button" class="box-btn" data-target="historia">Nossa História</button>
-        <button type="button" class="box-btn" data-target="essencia">Nossa Essência</button>
+        <button type="button" class="box-btn active" data-target="inicio">In&#237;cio</button>
+        <button type="button" class="box-btn" data-target="historia">Nossa Hist&#243;ria</button>
+        <button type="button" class="box-btn" data-target="essencia">Nossa Ess&#234;ncia</button>
         <button type="button" class="box-btn" data-target="administradores">Administradores</button>
         <button type="button" class="box-btn" data-target="membros">Membros (50)</button>
         <button type="button" class="box-btn" data-target="contato">Fale com a gente</button>
@@ -723,53 +788,9 @@
     <section class="page-view active" id="page-inicio">
       <div class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">Amizade que não tem hora</p>
-          <h1>A noite é<br>nossa, <em>juntos.</em></h1>
-          <p>Uma turma que começou numa conversa de WhatsApp e descobriu que algumas amizades deixam qualquer madrugada mais leve.</p>
+          <p class="eyebrow">Amizade que n&#227;o tem hora</p>
+          <h1>A noite &#233;<br>nossa, <em>juntos.</em></h1>
+          <p>Uma turma que come&#231;ou numa conversa de WhatsApp e descobriu que algumas amizades deixam qualquer madrugada mais leve.</p>
           <div class="actions">
-            <button type="button" class="button" data-target="historia">Conheça a Confraria →</button>
-            <button type="button" class="button-outline" data-target="membros">Ver os 50 Membros</button>
-          </div>
-        </div>
-
-        <div class="hero-art" aria-label="Coruja coroada de asas abertas com espada e faixa Confraria da Insônia apreciando a lua dourada">
-          <div class="orbit"></div>
-          <div class="moon"></div>
-
-          <div class="coruja-container" id="corujaSlot">
-            <svg class="coruja-svg" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Brasão da Confraria da Insônia">
-              <defs>
-                <linearGradient id="owlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                  <stop offset="0%" stop-color="#ffffff"/>
-                  <stop offset="55%" stop-color="#e9e1cf"/>
-                  <stop offset="100%" stop-color="#c9b07a"/>
-                </linearGradient>
-              </defs>
-
-              <g>
-                <g class="asa-esq">
-                  <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-                </g>
-
-                <g class="asa-dir">
-                  <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
-                  <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
-                </g>
-
-                <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-                <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-                <circle cx="340" cy="68" r="7" fill="#d7b56d" stroke="#09111e" stroke-width="3"/>
-                <circle cx="270" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-                <circle cx="410" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
-                <polygon points="340,104 348,118 340,132 332,118" fill="#09111e"/>
-
-                <rect x="331" y="268" width="18" height="44" rx="3" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
-                <line x1="331" y1="278" x2="349" y2="278" stroke="#09111e" stroke-width="3"/>
-                <line x1="331" y1="288" x2="349" y2="288" stroke="#09111e" stroke-width="3"/>
-                <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
-                <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
-                <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
-                <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
-
-                <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178
+            <button type="button" class="button" data-target="historia">Conhe&#231;a a Confraria &#8594;</button>
+            <button type="button" class
