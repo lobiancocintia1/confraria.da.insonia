@@ -672,6 +672,11 @@
       .members-grid { grid-template-columns: repeat(2, 1fr); max-height: none; overflow-y: visible; }
       .whatsapp-box { padding: 32px 20px; }
       .foot { flex-direction: column; align-items: flex-start; }
+       @media (max-width: 760px) {
+  .contato-coruja-dir {
+    display: none;
+  }
+}
     }
   </style>
 </head>
