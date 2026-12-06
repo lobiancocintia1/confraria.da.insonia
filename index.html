@@ -21,78 +21,89 @@
 
     * { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
+      padding: 0;
+      overflow-x: hidden;
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
       background: var(--night);
       color: var(--cream);
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.home-locked {
+      height: 100vh;
+      overflow: hidden;
     }
 
     a { color: inherit; text-decoration: none; }
 
     .wrap {
-      width: min(1220px, 90%);
+      width: min(1220px, 92%);
       margin: 0 auto;
     }
 
     .topbar {
-      min-height: 98px;
-      padding: 16px 0;
+      min-height: 76px;
+      padding: 12px 0;
       border-bottom: 1px solid #ffffff22;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
-      font: 700 clamp(24px, 3vw, 36px) var(--serif);
-      letter-spacing: 0.06em;
+      gap: 11px;
+      font: 700 clamp(18px, 2.5vw, 30px) var(--serif);
+      letter-spacing: 0.05em;
       color: var(--cream);
       cursor: pointer;
+      text-align: left;
     }
 
     .sigil {
-      width: 48px;
-      height: 48px;
+      width: 38px;
+      height: 38px;
       display: grid;
       place-items: center;
       border: 1.5px solid var(--gold);
       border-radius: 50%;
       color: var(--gold);
-      font: 28px var(--serif);
+      font: 22px var(--serif);
       flex-shrink: 0;
     }
 
     .nav-boxes {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
     }
 
     .box-btn {
       background: #102544;
-      border: 1.5px solid #d7b56d88;
+      border: 1.5px solid #d7b56d99;
       color: var(--cream);
-      padding: 11px 16px;
+      padding: 9px 13px;
       border-radius: 8px;
       font: 700 12px var(--sans);
-      letter-spacing: 0.04em;
+      letter-spacing: 0.03em;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
     }
 
     .box-btn:hover {
-      transform: translateY(-2px);
       border-color: var(--gold);
       color: var(--gold);
       background: #18365c;
@@ -102,14 +113,18 @@
       background: var(--gold);
       color: #091526;
       border-color: var(--gold);
-      transform: translateY(-1px);
     }
 
     main {
       flex: 1;
       display: flex;
       align-items: center;
-      padding: 34px 0 44px;
+      padding: 18px 0 24px;
+      min-height: 0;
+    }
+
+    body.home-locked main {
+      padding: 12px 0;
     }
 
     .page-view {
@@ -123,47 +138,49 @@
 
     .hero {
       display: grid;
-      grid-template-columns: 0.95fr 1.05fr;
+      grid-template-columns: 0.92fr 1.08fr;
       align-items: center;
-      gap: 4%;
+      gap: 32px;
     }
 
     .eyebrow {
       color: var(--gold);
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       margin: 0;
     }
 
     .hero h1 {
-      font: 400 clamp(46px, 6vw, 80px)/0.95 var(--serif);
-      letter-spacing: -0.04em;
-      margin: 20px 0;
+      font: 400 clamp(38px, 5.2vw, 72px)/0.98 var(--serif);
+      letter-spacing: -0.03em;
+      margin: 14px 0;
     }
 
     .hero h1 em {
       font-weight: 400;
+      font-style: italic;
       color: var(--gold);
     }
 
     .hero-copy > p:not(.eyebrow) {
-      max-width: 450px;
+      max-width: 460px;
       color: #c0c5cd;
-      font: 16px/1.75 var(--serif);
+      font: 15px/1.65 var(--serif);
+      margin: 0;
     }
 
     .actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
       align-items: center;
-      margin-top: 26px;
+      margin-top: 20px;
     }
 
     .button {
       display: inline-block;
-      padding: 13px 20px;
+      padding: 12px 18px;
       border-radius: 6px;
       background: var(--gold);
       color: #111a28;
@@ -176,7 +193,7 @@
 
     .button-outline {
       display: inline-block;
-      padding: 12px 18px;
+      padding: 11px 16px;
       border-radius: 6px;
       border: 1px solid #d7b56d88;
       color: var(--gold);
@@ -185,19 +202,21 @@
       cursor: pointer;
     }
 
-    /* PALCO DA LUA E DA CORUJA EM PÉ APRECIANDO A LUA */
+    /* PALCO DA LUA E DA CORUJA ESTÁTICA */
     .hero-art {
-      height: 490px;
+      height: min(430px, calc(100vh - 165px));
+      min-height: 310px;
       position: relative;
       overflow: hidden;
       border-radius: 14px;
       border: 1px solid #ffffff14;
       background: radial-gradient(circle at 76% 22%, #1d406b 0%, #0f2340 44%, #071426 84%);
+      transform: translateZ(0);
     }
 
     .moon {
-      width: 138px;
-      height: 138px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       position: absolute;
       right: 10%;
@@ -205,23 +224,24 @@
       background: radial-gradient(circle at 35% 30%, #fff6d9, #d7b56d 58%, #ad8642);
       box-shadow: 0 0 55px #d7b56d88, 0 0 140px #d7b56d33;
       z-index: 1;
+      pointer-events: none;
     }
 
     .moon:after {
       content: '';
       position: absolute;
-      width: 130px;
-      height: 130px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
-      left: 28px;
-      top: -12px;
+      left: 25px;
+      top: -11px;
       background: #122a4b;
     }
 
     .orbit {
       position: absolute;
-      width: 265px;
-      height: 92px;
+      width: 240px;
+      height: 82px;
       right: 1%;
       top: 13%;
       border: 1px solid #d7b56d55;
@@ -233,21 +253,24 @@
     .coruja-container {
       position: absolute;
       left: 2%;
-      bottom: 14px;
-      width: min(410px, 82%);
+      bottom: 12px;
+      width: min(370px, 78%);
+      max-height: 92%;
       z-index: 2;
-      transform: rotate(-5deg);
+      transform: rotate(-5deg) translateZ(0);
       transform-origin: bottom center;
-      filter: drop-shadow(0 6px 22px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+      will-change: auto;
     }
 
     .coruja-svg {
       width: 100%;
       height: auto;
+      max-height: 390px;
       display: block;
     }
 
-    .star { position: absolute; color: var(--gold); font-size: 18px; z-index: 1; }
+    .star { position: absolute; color: var(--gold); font-size: 18px; z-index: 1; pointer-events: none; }
     .s1 { left: 14%; top: 12%; }
     .s2 { left: 46%; top: 9%; font-size: 13px; }
     .s3 { right: 8%; top: 46%; font-size: 14px; }
@@ -256,25 +279,26 @@
     .art-note {
       position: absolute;
       right: 16px;
-      bottom: 12px;
+      bottom: 10px;
       font: italic 12px var(--serif);
       color: #e1d2ae;
       z-index: 3;
+      pointer-events: none;
     }
 
     .intro-box {
       display: grid;
       grid-template-columns: 0.55fr 1.45fr;
-      gap: 6%;
+      gap: 32px;
       align-items: start;
       background: #ffffff05;
       border: 1px solid #ffffff1a;
-      padding: 40px;
+      padding: 36px;
       border-radius: 10px;
     }
 
     .section-title {
-      font: 400 clamp(32px, 4.5vw, 50px)/1.1 var(--serif);
+      font: 400 clamp(30px, 4.5vw, 50px)/1.12 var(--serif);
       letter-spacing: -0.02em;
       margin: 12px 0 18px;
     }
@@ -299,14 +323,14 @@
 
     .card {
       border: 1px solid #ffffff22;
-      padding: 26px;
+      padding: 24px;
       background: #ffffff06;
       border-radius: 8px;
     }
 
     .card-num { color: var(--gold); font: italic 16px var(--serif); }
-    .card h3 { font: 400 22px var(--serif); margin: 16px 0 10px; }
-    .card p { font-size: 13px; line-height: 1.7; color: var(--muted); margin: 0; }
+    .card h3 { font: 400 22px var(--serif); margin: 14px 0 10px; }
+    .card p { font-size: 14px; line-height: 1.7; color: var(--muted); margin: 0; }
 
     .admins-grid {
       display: grid;
@@ -374,13 +398,13 @@
     }
 
     .search-box {
-      padding: 11px 15px;
+      padding: 12px 15px;
       border-radius: 6px;
       border: 1px solid #d7b56d66;
       background: #0d1f38;
       color: var(--cream);
-      font-size: 13px;
-      width: min(300px, 100%);
+      font-size: 14px;
+      width: min(320px, 100%);
       outline: none;
     }
 
@@ -392,9 +416,10 @@
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       gap: 14px;
-      max-height: 60vh;
+      max-height: 62vh;
       overflow-y: auto;
-      padding-right: 6px;
+      padding-right: 4px;
+      -webkit-overflow-scrolling: touch;
     }
 
     .member-card {
@@ -431,12 +456,12 @@
       text-align: center;
       background: var(--gold);
       color: #111a28;
-      padding: 54px 8%;
+      padding: 48px 24px;
       border-radius: 12px;
     }
 
     .join-box h2 {
-      font: 400 clamp(34px, 5vw, 56px)/1.05 var(--serif);
+      font: 400 clamp(32px, 5vw, 56px)/1.08 var(--serif);
       margin: 14px 0;
     }
 
@@ -453,9 +478,9 @@
 
     footer {
       border-top: 1px solid #ffffff1c;
-      padding: 18px 0;
+      padding: 14px 0;
       color: #929ba7;
-      font-size: 11px;
+      font-size: 12px;
     }
 
     .foot {
@@ -463,28 +488,125 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 12px;
     }
 
     @media (max-width: 1024px) {
+      body.home-locked {
+        height: auto;
+        overflow: visible;
+      }
+      .hero-art {
+        height: 380px;
+      }
       .admins-grid { grid-template-columns: repeat(2, 1fr); }
       .members-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 760px) {
-      .hero { grid-template-columns: 1fr; }
-      .hero-art { height: 390px; }
-      .coruja-container { width: 300px; }
-      .moon { width: 105px; height: 105px; }
-      .moon:after { width: 99px; height: 99px; left: 20px; top: -10px; }
-      .intro-box { grid-template-columns: 1fr; padding: 24px; }
+      body.home-locked {
+        height: auto;
+        overflow: visible;
+      }
+
+      main {
+        align-items: flex-start;
+        padding: 20px 0 32px;
+      }
+
+      .topbar {
+        min-height: auto;
+        padding: 14px 0;
+      }
+
+      .nav-boxes {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        width: 100%;
+        gap: 8px;
+      }
+
+      .box-btn {
+        width: 100%;
+        padding: 11px 10px;
+        text-align: center;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .actions .button,
+      .actions .button-outline {
+        flex: 1 1 auto;
+        text-align: center;
+      }
+
+      .hero-art {
+        height: 350px;
+      }
+
+      .coruja-container {
+        width: min(300px, 82%);
+        max-height: 85%;
+        left: 3%;
+        bottom: 22px;
+      }
+
+      .coruja-svg {
+        max-height: 290px;
+      }
+
+      .moon {
+        width: 100px;
+        height: 100px;
+        right: 7%;
+        top: 7%;
+      }
+
+      .moon:after {
+        width: 94px;
+        height: 94px;
+        left: 20px;
+        top: -10px;
+      }
+
+      .orbit {
+        width: 196px;
+        height: 68px;
+        right: 0;
+        top: 11%;
+      }
+
+      .art-note {
+        right: 12px;
+        bottom: 8px;
+        font-size: 11px;
+      }
+
+      .intro-box {
+        grid-template-columns: 1fr;
+        padding: 22px;
+        gap: 12px;
+      }
+
       .cards { grid-template-columns: 1fr; }
       .admins-grid { grid-template-columns: 1fr; }
-      .members-grid { grid-template-columns: repeat(2, 1fr); max-height: none; }
+      .members-grid {
+        grid-template-columns: repeat(2, 1fr);
+        max-height: none;
+        overflow-y: visible;
+      }
+
+      .foot {
+        flex-direction: column;
+        align-items: flex-start;
+      }
     }
   </style>
 </head>
-<body>
+<body class="home-locked">
   <header class="wrap topbar">
     <button type="button" class="brand" style="background:none;border:none;padding:0" data-target="inicio">
       <span class="sigil">☾</span>
@@ -526,12 +648,9 @@
                   <stop offset="55%" stop-color="#e9e1cf"/>
                   <stop offset="100%" stop-color="#c9b07a"/>
                 </linearGradient>
-                <filter id="glow" x="-15%" y="-15%" width="130%" height="130%">
-                  <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.8"/>
-                </filter>
               </defs>
 
-              <g filter="url(#glow)">
+              <g>
                 <!-- ASAS ABERTAS ESTILIZADAS -->
                 <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGrad)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
                 <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
@@ -780,6 +899,8 @@
       function abrirPagina(nomePagina) {
         if (!nomePagina) return;
 
+        document.body.classList.toggle('home-locked', nomePagina === 'inicio');
+
         document.querySelectorAll('.page-view').forEach(function (sec) {
           sec.classList.remove('active');
         });
@@ -795,7 +916,7 @@
         if (alvo) {
           alvo.classList.add('active');
         }
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        window.scrollTo({ top: 0, behavior: 'auto' });
       }
 
       document.querySelectorAll('[data-target]').forEach(function (el) {
