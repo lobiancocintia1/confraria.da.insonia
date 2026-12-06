@@ -38,11 +38,6 @@
       flex-direction: column;
     }
 
-    body.home-locked {
-      height: 100vh;
-      overflow: hidden;
-    }
-
     a { color: inherit; text-decoration: none; }
 
     .wrap {
@@ -134,14 +129,9 @@
 
     main {
       flex: 1;
-      display: flex;
-      align-items: center;
-      padding: 18px 0 24px;
+      display: block;
+      padding: 20px 0 32px;
       min-height: 0;
-    }
-
-    body.home-locked main {
-      padding: 12px 0;
     }
 
     .page-view {
@@ -158,6 +148,7 @@
       grid-template-columns: 0.92fr 1.08fr;
       align-items: center;
       gap: 32px;
+      min-height: calc(100vh - 150px);
     }
 
     .eyebrow {
@@ -220,25 +211,25 @@
     }
 
     .hero-art {
-      height: min(410px, calc(100vh - 190px));
-      min-height: 295px;
+      height: 430px;
+      min-height: 320px;
       position: relative;
       overflow: hidden;
       border-radius: 14px;
       border: 1px solid #ffffff14;
-      background: radial-gradient(circle at 76% 22%, #1d406b 0%, #0f2340 44%, #071426 84%);
+      background: radial-gradient(circle at 84% 18%, #1d406b 0%, #0f2340 46%, #071426 86%);
       transform: translateZ(0);
     }
 
     .moon {
-      width: 124px;
-      height: 124px;
+      width: 108px;
+      height: 108px;
       border-radius: 50%;
       position: absolute;
-      right: 10%;
-      top: 8%;
+      right: 6%;
+      top: 6%;
       background: radial-gradient(circle at 35% 30%, #fff6d9, #d7b56d 58%, #ad8642);
-      box-shadow: 0 0 55px #d7b56d88, 0 0 140px #d7b56d33;
+      box-shadow: 0 0 48px #d7b56d88, 0 0 120px #d7b56d33;
       z-index: 1;
       pointer-events: none;
     }
@@ -246,20 +237,20 @@
     .moon:after {
       content: '';
       position: absolute;
-      width: 116px;
-      height: 116px;
+      width: 100px;
+      height: 100px;
       border-radius: 50%;
-      left: 25px;
-      top: -11px;
+      left: 22px;
+      top: -10px;
       background: #122a4b;
     }
 
     .orbit {
       position: absolute;
-      width: 240px;
-      height: 82px;
-      right: 1%;
-      top: 13%;
+      width: 210px;
+      height: 70px;
+      right: 2%;
+      top: 10%;
       border: 1px solid #d7b56d55;
       border-radius: 50%;
       transform: rotate(-22deg);
@@ -268,10 +259,10 @@
 
     .coruja-container {
       position: absolute;
-      left: 2%;
-      bottom: 12px;
-      width: min(370px, 78%);
-      max-height: 92%;
+      left: 3%;
+      bottom: 18px;
+      width: min(315px, 68%);
+      max-height: 74%;
       z-index: 2;
       transform-origin: bottom center;
       pointer-events: none;
@@ -282,7 +273,7 @@
     .coruja-svg {
       width: 100%;
       height: auto;
-      max-height: 390px;
+      max-height: 310px;
       display: block;
       overflow: visible;
     }
@@ -302,8 +293,8 @@
     }
 
     @keyframes corujaHeroSutil {
-      0%, 100% { transform: translateY(0px) rotate(-5deg); }
-      50% { transform: translateY(-5px) rotate(-3.2deg); }
+      0%, 100% { transform: translateY(0px) rotate(-2.5deg); }
+      50% { transform: translateY(-4px) rotate(-1.2deg); }
     }
 
     @keyframes corujaSoltaEsq {
@@ -318,12 +309,12 @@
 
     @keyframes asaEsquerdaSuave {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(-8deg); }
+      50% { transform: rotate(-6deg); }
     }
 
     @keyframes asaDireitaSuave {
       0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(8deg); }
+      50% { transform: rotate(6deg); }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -334,10 +325,10 @@
     }
 
     .star { position: absolute; color: var(--gold); font-size: 18px; z-index: 1; pointer-events: none; }
-    .s1 { left: 14%; top: 12%; }
-    .s2 { left: 46%; top: 9%; font-size: 13px; }
-    .s3 { right: 8%; top: 46%; font-size: 14px; }
-    .s4 { left: 28%; top: 22%; font-size: 11px; }
+    .s1 { left: 10%; top: 10%; }
+    .s2 { left: 42%; top: 12%; font-size: 13px; }
+    .s3 { right: 6%; top: 44%; font-size: 14px; }
+    .s4 { left: 24%; top: 18%; font-size: 11px; }
 
     .art-note {
       position: absolute;
@@ -632,30 +623,29 @@
     }
 
     @media (max-width: 1024px) {
-      body.home-locked { height: auto; overflow: visible; }
-      .hero-art { height: 380px; }
+      .hero { min-height: auto; }
+      .hero-art { height: 390px; }
       .contato-coruja-solta { width: clamp(96px, 14vw, 150px); }
       .admins-grid { grid-template-columns: repeat(2, 1fr); }
       .members-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 760px) {
-      body.home-locked { height: auto; overflow: visible; }
-      main { align-items: flex-start; padding: 20px 0 32px; }
+      main { padding: 20px 0 32px; }
       .topbar { min-height: auto; padding: 14px 0; }
       .nav-wrapper { width: 100%; flex-direction: column; }
       .nav-boxes { display: grid; grid-template-columns: repeat(2, 1fr); width: 100%; gap: 8px; }
       .nav-extra-row { width: 100%; justify-content: center; }
       .nav-extra-row .box-btn { width: min(260px, 100%); margin: 0 auto; }
       .box-btn { width: 100%; padding: 11px 10px; text-align: center; white-space: normal; }
-      .hero { grid-template-columns: 1fr; gap: 24px; }
+      .hero { grid-template-columns: 1fr; gap: 24px; min-height: auto; }
       .actions .button, .actions .button-outline { flex: 1 1 auto; text-align: center; }
-      .hero-art { height: 350px; }
-      .coruja-container { width: min(300px, 82%); max-height: 85%; left: 3%; bottom: 22px; }
-      .coruja-svg { max-height: 290px; }
-      .moon { width: 100px; height: 100px; right: 7%; top: 7%; }
-      .moon:after { width: 94px; height: 94px; left: 20px; top: -10px; }
-      .orbit { width: 196px; height: 68px; right: 0; top: 11%; }
+      .hero-art { height: 360px; }
+      .coruja-container { width: min(265px, 68%); max-height: 72%; left: 3%; bottom: 26px; }
+      .coruja-svg { max-height: 255px; }
+      .moon { width: 88px; height: 88px; right: 5%; top: 5%; }
+      .moon:after { width: 82px; height: 82px; left: 18px; top: -8px; }
+      .orbit { width: 170px; height: 58px; right: 0; top: 8%; }
       .art-note { right: 12px; bottom: 8px; font-size: 11px; }
       .intro-box { grid-template-columns: 1fr; padding: 22px; gap: 18px; }
       .history-owl-box { max-width: 240px; }
@@ -670,7 +660,7 @@
     }
   </style>
 </head>
-<body class="home-locked">
+<body>
   <header class="wrap topbar">
     <button type="button" class="brand" style="background:none;border:none;padding:0" data-target="inicio">
       <span class="sigil">☾</span>
@@ -798,7 +788,8 @@
                 <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
                 <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
 
-                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/> <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
 
                 <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGradHistoria)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
                 <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
@@ -1151,8 +1142,6 @@
 
       function abrirPagina(nomePagina) {
         if (!nomePagina) return;
-
-        document.body.classList.toggle('home-locked', nomePagina === 'inicio');
 
         document.querySelectorAll('.page-view').forEach(function (sec) {
           sec.classList.remove('active');
