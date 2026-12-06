@@ -47,6 +47,8 @@
 
     button, a {
       cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
     }
 
     button:focus-visible,
@@ -71,7 +73,8 @@
       gap: 14px;
       flex-wrap: wrap;
       position: relative;
-      z-index: 30;
+      z-index: 100;
+      background: var(--night);
     }
 
     .brand {
@@ -106,6 +109,8 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 101;
     }
 
     .nav-boxes {
@@ -131,6 +136,8 @@
       font: 700 11.5px var(--sans);
       letter-spacing: 0.02em;
       white-space: nowrap;
+      position: relative;
+      z-index: 102;
       transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
@@ -154,12 +161,14 @@
       padding: 20px 0 28px;
       min-height: 0;
       position: relative;
-      z-index: 5;
+      z-index: 10;
     }
 
     .page-view {
       display: none;
       width: 100%;
+      position: relative;
+      z-index: 10;
     }
 
     .page-view.active {
@@ -171,6 +180,11 @@
       grid-template-columns: 0.92fr 1.08fr;
       align-items: center;
       gap: 32px;
+    }
+
+    .hero-copy {
+      position: relative;
+      z-index: 20;
     }
 
     .eyebrow {
@@ -206,6 +220,8 @@
       gap: 12px;
       align-items: center;
       margin-top: 22px;
+      position: relative;
+      z-index: 25;
     }
 
     .button {
@@ -250,6 +266,7 @@
       border: 1px solid #ffffff14;
       background: radial-gradient(circle at 76% 22%, #1d406b 0%, #0f2340 44%, #071426 84%);
       pointer-events: none;
+      z-index: 1;
     }
 
     .moon {
@@ -262,6 +279,7 @@
       background: radial-gradient(circle at 35% 30%, #fff6d9, #d7b56d 58%, #ad8642);
       box-shadow: 0 0 55px #d7b56d88, 0 0 140px #d7b56d33;
       z-index: 1;
+      pointer-events: none;
     }
 
     .moon:after {
@@ -284,6 +302,7 @@
       border: 1px solid #d7b56d55;
       border-radius: 50%;
       transform: rotate(-22deg);
+      pointer-events: none;
     }
 
     .coruja-container {
@@ -295,6 +314,7 @@
       z-index: 2;
       transform-origin: bottom center;
       will-change: transform;
+      pointer-events: none;
       animation: corujaHeroAnim 3.8s ease-in-out infinite;
     }
 
@@ -304,6 +324,7 @@
       max-height: 390px;
       display: block;
       overflow: visible;
+      pointer-events: none;
     }
 
     .star {
@@ -311,6 +332,7 @@
       color: var(--gold);
       font-size: 18px;
       z-index: 1;
+      pointer-events: none;
     }
 
     .s1 { left: 14%; top: 12%; }
@@ -325,6 +347,7 @@
       font: italic 12px var(--serif);
       color: #e1d2ae;
       z-index: 3;
+      pointer-events: none;
     }
 
     .intro-box {
@@ -357,6 +380,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
     }
 
     .history-owl-svg {
@@ -538,6 +562,8 @@
 
     .join-center {
       min-width: 0;
+      position: relative;
+      z-index: 15;
     }
 
     .join-owl {
@@ -554,6 +580,8 @@
       justify-content: center;
       pointer-events: none;
       will-change: transform;
+      position: relative;
+      z-index: 5;
     }
 
     .join-owl-esq {
@@ -570,6 +598,7 @@
       display: block;
       flex-shrink: 0;
       overflow: visible;
+      pointer-events: none;
     }
 
     .asa-esq {
@@ -1178,3 +1207,248 @@
                 <stop offset="0%" stop-color="#ffffff"/>
                 <stop offset="55%" stop-color="#e9e1cf"/>
                 <stop offset="100%" stop-color="#c9b07a"/>
+              </linearGradient>
+            </defs>
+
+            <g>
+              <g class="asa-esq">
+                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <g class="asa-dir">
+                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
+              <circle cx="340" cy="68" r="7" fill="#d7b56d" stroke="#09111e" stroke-width="3"/>
+              <circle cx="270" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
+              <circle cx="410" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
+              <polygon points="340,104 348,118 340,132 332,118" fill="#09111e"/>
+
+              <rect x="331" y="268" width="18" height="44" rx="3" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
+              <line x1="331" y1="278" x2="349" y2="278" stroke="#09111e" stroke-width="3"/>
+              <line x1="331" y1="288" x2="349" y2="288" stroke="#09111e" stroke-width="3"/>
+              <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
+              <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
+              <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+              <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
+
+              <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178 392,150 C374,162 356,164 340,164 C324,164 306,162 288,150 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5"/>
+              <path d="M294,172 L334,190 L340,184 L346,190 L386,172 L378,162 L340,178 L302,162 Z" fill="#09111e"/>
+              <ellipse cx="317" cy="192" rx="13" ry="9" fill="#09111e"/>
+              <circle cx="319" cy="191" r="4.5" fill="#ffffff"/>
+              <ellipse cx="363" cy="192" rx="13" ry="9" fill="#09111e"/>
+              <circle cx="361" cy="191" r="4.5" fill="#ffffff"/>
+              <polygon points="331,196 349,196 340,224" fill="#d7b56d" stroke="#09111e" stroke-width="3.5" stroke-linejoin="round"/>
+
+              <path d="M286,222 C270,255 276,300 302,322 L378,322 C404,300 410,255 394,222 C370,236 310,236 286,222 Z" fill="url(#owlGradContatoEsq)" stroke="#09111e" stroke-width="4.5"/>
+              <path d="M302,248 Q320,262 340,248 Q360,262 378,248 M296,270 Q318,286 340,270 Q362,286 384,270 M304,292 Q322,306 340,292 Q358,306 376,292" fill="none" stroke="#09111e" stroke-width="4" stroke-linecap="round"/>
+
+              <path d="M306,308 C300,316 300,328 308,332 C314,328 314,316 312,308 M318,308 C314,318 314,330 322,334 C328,330 328,318 325,308 M362,308 C358,318 358,330 364,334 C372,330 372,318 368,308 M374,308 C370,316 370,328 376,332 C384,328 384,316 378,308" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
+
+              <path d="M104,348 C62,340 34,354 12,376 C44,374 66,382 82,394 C50,396 30,408 16,424 C54,418 82,422 104,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M576,348 C618,340 646,354 668,376 C636,374 614,382 598,394 C630,396 650,408 664,424 C626,418 598,422 576,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+
+              <path d="M90,332 Q340,360 590,332 L580,424 Q340,450 100,424 Z" fill="#fbf7ee" stroke="#09111e" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M102,343 Q340,369 578,343 L569,413 Q340,437 111,413 Z" fill="none" stroke="#b58d3d" stroke-width="2.5"/>
+
+              <text x="340" y="397" text-anchor="middle" fill="#09111e" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="31">
+                Confraria da Insônia
+              </text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="join-center">
+          <p class="eyebrow" style="color:#111a28">Fale com a gente</p>
+          <h2>Participe dessa história.</h2>
+          <p>Quer fazer parte da Confraria da Insônia, mandar um recado ou conhecer melhor nossa turma? Fale com a gente pelo nosso espaço do grupo.</p>
+          <button type="button" class="button" data-target="whatsapp">Ir para o Grupo WhatsApp →</button>
+        </div>
+
+        <div class="join-owl join-owl-dir" aria-hidden="true">
+          <svg class="join-owl-svg" width="172" height="142" viewBox="0 0 680 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coruja da Confraria da Insônia à direita">
+            <defs>
+              <linearGradient id="owlGradContatoDir" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="55%" stop-color="#e9e1cf"/>
+                <stop offset="100%" stop-color="#c9b07a"/>
+              </linearGradient>
+            </defs>
+
+            <g>
+              <g class="asa-esq">
+                <path d="M285,215 C215,165 130,95 56,28 C85,92 122,135 175,168 C120,145 75,120 38,92 C78,145 125,175 182,196 C125,185 82,172 46,156 C92,196 145,216 202,226 C145,228 104,225 68,218 C116,248 172,256 228,255 C180,268 142,272 106,272 C156,292 212,292 266,282 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M275,222 L95,68 M268,236 L78,125 M262,250 L88,180 M260,264 L112,235 M262,276 L148,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <g class="asa-dir">
+                <path d="M395,215 C465,165 550,95 624,28 C595,92 558,135 505,168 C560,145 605,120 642,92 C602,145 555,175 498,196 C555,185 598,172 634,156 C588,196 535,216 478,226 C535,228 576,225 612,218 C564,248 508,256 452,255 C500,268 538,272 574,272 C524,292 468,292 414,282 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+                <path d="M405,222 L585,68 M412,236 L602,125 M418,250 L592,180 M420,264 L568,235 M418,276 L532,274" stroke="#09111e" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <path d="M282,145 L272,92 L304,116 L340,74 L376,116 L408,92 L398,145 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+              <rect x="280" y="136" width="120" height="14" rx="4" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
+              <circle cx="340" cy="68" r="7" fill="#d7b56d" stroke="#09111e" stroke-width="3"/>
+              <circle cx="270" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
+              <circle cx="410" cy="86" r="5.5" fill="#d7b56d" stroke="#09111e" stroke-width="2.5"/>
+              <polygon points="340,104 348,118 340,132 332,118" fill="#09111e"/>
+
+              <rect x="331" y="268" width="18" height="44" rx="3" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
+              <line x1="331" y1="278" x2="349" y2="278" stroke="#09111e" stroke-width="3"/>
+              <line x1="331" y1="288" x2="349" y2="288" stroke="#09111e" stroke-width="3"/>
+              <line x1="331" y1="298" x2="349" y2="298" stroke="#09111e" stroke-width="3"/>
+              <path d="M296,312 L384,312 L374,326 L306,326 Z" fill="#d7b56d" stroke="#09111e" stroke-width="4"/>
+              <polygon points="319,398 361,398 357,502 340,546 323,502" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5" stroke-linejoin="round"/>
+              <line x1="340" y1="398" x2="340" y2="536" stroke="#09111e" stroke-width="4"/>
+
+              <path d="M288,150 C286,178 284,205 296,222 C312,238 368,238 384,222 C396,205 394,178 392,150 C374,162 356,164 340,164 C324,164 306,162 288,150 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5"/>
+              <path d="M294,172 L334,190 L340,184 L346,190 L386,172 L378,162 L340,178 L302,162 Z" fill="#09111e"/>
+              <ellipse cx="317" cy="192" rx="13" ry="9" fill="#09111e"/>
+              <circle cx="319" cy="191" r="4.5" fill="#ffffff"/>
+              <ellipse cx="363" cy="192" rx="13" ry="9" fill="#09111e"/>
+              <circle cx="361" cy="191" r="4.5" fill="#ffffff"/>
+              <polygon points="331,196 349,196 340,224" fill="#d7b56d" stroke="#09111e" stroke-width="3.5" stroke-linejoin="round"/>
+
+              <path d="M286,222 C270,255 276,300 302,322 L378,322 C404,300 410,255 394,222 C370,236 310,236 286,222 Z" fill="url(#owlGradContatoDir)" stroke="#09111e" stroke-width="4.5"/>
+              <path d="M302,248 Q320,262 340,248 Q360,262 378,248 M296,270 Q318,286 340,270 Q362,286 384,270 M304,292 Q322,306 340,292 Q358,306 376,292" fill="none" stroke="#09111e" stroke-width="4" stroke-linecap="round"/>
+
+              <path d="M306,308 C300,316 300,328 308,332 C314,328 314,316 312,308 M318,308 C314,318 314,330 322,334 C328,330 328,318 325,308 M362,308 C358,318 358,330 364,334 C372,330 372,318 368,308 M374,308 C370,316 370,328 376,332 C384,328 384,316 378,308" fill="#d7b56d" stroke="#09111e" stroke-width="3.5"/>
+
+              <path d="M104,348 C62,340 34,354 12,376 C44,374 66,382 82,394 C50,396 30,408 16,424 C54,418 82,422 104,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M576,348 C618,340 646,354 668,376 C636,374 614,382 598,394 C630,396 650,408 664,424 C626,418 598,422 576,432 Z" fill="#dcd3be" stroke="#09111e" stroke-width="4" stroke-linejoin="round"/>
+
+              <path d="M90,332 Q340,360 590,332 L580,424 Q340,450 100,424 Z" fill="#fbf7ee" stroke="#09111e" stroke-width="5" stroke-linejoin="round"/>
+              <path d="M102,343 Q340,369 578,343 L569,413 Q340,437 111,413 Z" fill="none" stroke="#b58d3d" stroke-width="2.5"/>
+
+              <text x="340" y="397" text-anchor="middle" fill="#09111e" font-family="Georgia, 'Times New Roman', serif" font-weight="900" font-size="31">
+                Confraria da Insônia
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRUPO WHATSAPP -->
+    <section class="page-view" id="page-whatsapp">
+      <div class="whatsapp-box">
+        <p class="eyebrow">Comunidade oficial</p>
+        <h2>Grupo <em>WhatsApp</em> da Confraria</h2>
+        <p>É aqui que as conversas ganham vida de dia e de noite. Para entrar ou falar com a administração, solicite o convite atualizado diretamente com quem cuida da turma.</p>
+        <div class="actions" style="justify-content:center; margin-top:0;">
+          <button type="button" class="button" data-target="contato">Voltar para Fale com a gente</button>
+          <button type="button" class="button-outline" data-target="membros">Ver os 50 Membros</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    <span>Confraria da Insônia • Amizade que atravessa a noite</span>
+    <span>Feito com carinho por Cíntia Lo Bianco</span>
+  </footer>
+
+  <script>
+    (function () {
+      function getPageViews() {
+        return Array.from(document.querySelectorAll('.page-view'));
+      }
+
+      function getNavButtons() {
+        return Array.from(document.querySelectorAll('.nav-wrapper .box-btn[data-target]'));
+      }
+
+      function showPage(targetId) {
+        if (!targetId) return;
+        const cleanId = String(targetId).replace(/^page-/, '').trim();
+        const pageId = 'page-' + cleanId;
+        const targetEl = document.getElementById(pageId);
+        if (!targetEl) return;
+
+        getPageViews().forEach((view) => {
+          view.classList.toggle('active', view.id === pageId);
+        });
+
+        getNavButtons().forEach((btn) => {
+          btn.classList.toggle('active', btn.getAttribute('data-target') === cleanId);
+        });
+
+        if (window.scrollY > 0) {
+          window.scrollTo(0, 0);
+        }
+      }
+
+      document.addEventListener('click', (event) => {
+        const trigger = event.target.closest('[data-target]');
+        if (!trigger) return;
+        const target = trigger.getAttribute('data-target');
+        if (!target) return;
+        event.preventDefault();
+        showPage(target);
+      });
+
+      const listaMembros = document.getElementById('listaMembros');
+      const buscaMembro = document.getElementById('buscaMembro');
+
+      const membros = Array.from({ length: 50 }, (_, idx) => {
+        const num = String(idx + 1).padStart(2, '0');
+        return {
+          num,
+          name: `Membro ${num}`,
+          caption: 'Parte da nossa turma nas madrugadas e nos dias.'
+        };
+      });
+
+      function renderMembros(filtro = '') {
+        if (!listaMembros) return;
+        const termo = filtro.trim().toLowerCase();
+
+        const filtrados = membros.filter((m) => {
+          if (!termo) return true;
+          return (
+            m.num.toLowerCase().includes(termo) ||
+            `membro ${m.num}`.includes(termo) ||
+            m.name.toLowerCase().includes(termo) ||
+            m.caption.toLowerCase().includes(termo)
+          );
+        });
+
+        if (filtrados.length === 0) {
+          listaMembros.innerHTML =
+            '<p style="grid-column:1/-1; color:#a8b0bc; font-family:Georgia,serif; text-align:center; padding:24px 0;">Nenhum membro encontrado para essa busca.</p>';
+          return;
+        }
+
+        listaMembros.innerHTML = filtrados
+          .map(
+            (m) => `
+            <article class="member-card">
+              <div class="member-photo">
+                <span>☾<br>Membro ${m.num}</span>
+              </div>
+              <div class="member-info">
+                <span class="member-num">Membro ${m.num}</span>
+                <h3 class="member-name">${m.name}</h3>
+                <p class="member-caption">${m.caption}</p>
+              </div>
+            </article>
+          `
+          )
+          .join('');
+      }
+
+      if (buscaMembro) {
+        buscaMembro.addEventListener('input', (e) => {
+          renderMembros(e.target.value);
+        });
+      }
+
+      renderMembros();
+    })();
+  </script>
+</body>
+</html>
