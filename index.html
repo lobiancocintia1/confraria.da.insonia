@@ -213,27 +213,26 @@
       cursor: pointer;
     }
 
-    /* PALCO DA LUA E DA CORUJA — ASA LONGE DA LUA */
     .hero-art {
-      height: 440px;
-      min-height: 330px;
+      height: 450px;
+      min-height: 340px;
       position: relative;
       overflow: hidden;
       border-radius: 14px;
       border: 1px solid #ffffff14;
-      background: radial-gradient(circle at 86% 16%, #1d406b 0%, #0f2340 46%, #071426 86%);
+      background: radial-gradient(circle at 86% 15%, #1d406b 0%, #0f2340 46%, #071426 86%);
       transform: translateZ(0);
     }
 
     .moon {
-      width: 102px;
-      height: 102px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       position: absolute;
-      right: 5%;
-      top: 5%;
+      right: 4.5%;
+      top: 4.5%;
       background: radial-gradient(circle at 35% 30%, #fff6d9, #d7b56d 58%, #ad8642);
-      box-shadow: 0 0 46px #d7b56d88, 0 0 115px #d7b56d33;
+      box-shadow: 0 0 44px #d7b56d88, 0 0 110px #d7b56d33;
       z-index: 1;
       pointer-events: none;
     }
@@ -241,20 +240,20 @@
     .moon:after {
       content: '';
       position: absolute;
-      width: 94px;
-      height: 94px;
+      width: 88px;
+      height: 88px;
       border-radius: 50%;
-      left: 21px;
-      top: -9px;
+      left: 20px;
+      top: -8px;
       background: #122a4b;
     }
 
     .orbit {
       position: absolute;
-      width: 196px;
-      height: 66px;
-      right: 1%;
-      top: 9%;
+      width: 184px;
+      height: 62px;
+      right: 0.5%;
+      top: 8%;
       border: 1px solid #d7b56d55;
       border-radius: 50%;
       transform: rotate(-22deg);
@@ -263,10 +262,10 @@
 
     .coruja-container {
       position: absolute;
-      left: 2.5%;
-      bottom: 18px;
-      width: min(295px, 63%);
-      max-height: 70%;
+      left: 2%;
+      bottom: 14px;
+      width: min(345px, 68%);
+      max-height: 78%;
       z-index: 2;
       transform-origin: bottom center;
       pointer-events: none;
@@ -277,7 +276,7 @@
     .coruja-svg {
       width: 100%;
       height: auto;
-      max-height: 295px;
+      max-height: 345px;
       display: block;
       overflow: visible;
     }
@@ -296,9 +295,13 @@
       animation: asaDireitaSuave 2.4s ease-in-out infinite;
     }
 
+    .hero-art .asa-dir {
+      animation-name: asaDireitaHeroContida;
+    }
+
     @keyframes corujaHeroSutil {
-      0%, 100% { transform: translateY(0px) rotate(-2deg); }
-      50% { transform: translateY(-4px) rotate(-0.8deg); }
+      0%, 100% { transform: translateY(0px) rotate(-1.5deg); }
+      50% { transform: translateY(-4px) rotate(-0.5deg); }
     }
 
     @keyframes corujaSoltaEsq {
@@ -321,6 +324,11 @@
       50% { transform: rotate(6deg); }
     }
 
+    @keyframes asaDireitaHeroContida {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(4.5deg); }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       .coruja-container,
       .contato-coruja-solta,
@@ -329,10 +337,10 @@
     }
 
     .star { position: absolute; color: var(--gold); font-size: 18px; z-index: 1; pointer-events: none; }
-    .s1 { left: 9%; top: 10%; }
-    .s2 { left: 40%; top: 11%; font-size: 13px; }
-    .s3 { right: 6%; top: 44%; font-size: 14px; }
-    .s4 { left: 23%; top: 18%; font-size: 11px; }
+    .s1 { left: 8%; top: 9%; }
+    .s2 { left: 42%; top: 10%; font-size: 13px; }
+    .s3 { right: 5%; top: 46%; font-size: 14px; }
+    .s4 { left: 22%; top: 16%; font-size: 11px; }
 
     .art-note {
       position: absolute;
@@ -628,7 +636,9 @@
 
     @media (max-width: 1024px) {
       .hero { min-height: auto; }
-      .hero-art { height: 390px; }
+      .hero-art { height: 395px; }
+      .coruja-container { width: min(300px, 66%); max-height: 75%; left: 2%; bottom: 16px; }
+      .coruja-svg { max-height: 295px; }
       .contato-coruja-solta { width: clamp(96px, 14vw, 150px); }
       .admins-grid { grid-template-columns: repeat(2, 1fr); }
       .members-grid { grid-template-columns: repeat(3, 1fr); }
@@ -644,28 +654,33 @@
       .box-btn { width: 100%; padding: 11px 10px; text-align: center; white-space: normal; }
       .hero { grid-template-columns: 1fr; gap: 24px; min-height: auto; }
       .actions .button, .actions .button-outline { flex: 1 1 auto; text-align: center; }
-      .hero-art { height: 360px; }
-      .coruja-container { width: min(245px, 64%); max-height: 68%; left: 2.5%; bottom: 26px; }
-      .coruja-svg { max-height: 240px; }
-      .moon { width: 82px; height: 82px; right: 4%; top: 5%; }
-      .moon:after { width: 76px; height: 76px; left: 17px; top: -7px; }
-      .orbit { width: 160px; height: 54px; right: 0; top: 8%; }
+      .hero-art { height: 365px; }
+      .coruja-container { width: min(275px, 68%); max-height: 74%; left: 2.5%; bottom: 24px; }
+      .coruja-svg { max-height: 265px; }
+      .moon { width: 80px; height: 80px; right: 4%; top: 4.5%; }
+      .moon:after { width: 74px; height: 74px; left: 16px; top: -7px; }
+      .orbit { width: 156px; height: 52px; right: 0; top: 7.5%; }
       .art-note { right: 12px; bottom: 8px; font-size: 11px; }
       .intro-box { grid-template-columns: 1fr; padding: 22px; gap: 18px; }
       .history-owl-box { max-width: 240px; }
-      .contato-stage { flex-wrap: wrap; gap: 14px; }
-      .join-box { order: -1; flex: 1 1 100%; padding: 32px 18px; }
-      .contato-coruja-solta { width: 125px; }
+      .contato-stage { flex-direction: column; align-items: center; gap: 16px; }
+      .join-box { order: -1; width: 100%; padding: 32px 18px; }
+      .contato-coruja-solta { width: 135px; }
+      .contato-coruja-solta.coruja-mobile-ocultar { display: none; }
       .cards { grid-template-columns: 1fr; }
       .admins-grid { grid-template-columns: 1fr; }
       .members-grid { grid-template-columns: repeat(2, 1fr); max-height: none; overflow-y: visible; }
       .whatsapp-box { padding: 32px 20px; }
       .foot { flex-direction: column; align-items: flex-start; }
+       @media (max-width: 760px) {
+  .contato-coruja-dir {
+    display: none;
+  }
+}
     }
   </style>
 </head>
 <body>
-  <!-- DEFINIÇÃO ÚNICA DO BRASÃO DA CORUJA -->
   <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
     <defs>
       <linearGradient id="owlGrad" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -799,8 +814,7 @@
         </div>
       </div>
     </section>
-
-    <section class="page-view" id="page-essencia">
+<section class="page-view" id="page-essencia">
       <p class="eyebrow">02 / Nossa essência</p>
       <h2 class="section-title">Mais que noites em claro. <span>Uma turma de verdade.</span></h2>
       <div class="cards">
@@ -913,7 +927,7 @@
           <a class="button" href="mailto:confrariadainsomnia@email.com?subject=Oi%2C%20Confraria%20da%20Ins%C3%B4nia">Escreva para a Confraria ↗</a>
         </div>
 
-        <div class="contato-coruja-solta contato-coruja-dir" aria-hidden="true">
+        <div class="contato-coruja-solta contato-coruja-dir coruja-mobile-ocultar" aria-hidden="true">
           <svg class="contato-coruja-svg" viewBox="0 0 680 560" role="img" aria-label="Coruja da Confraria da Insônia à direita">
             <use href="#corujaBrasaoAnimada"/>
           </svg>
