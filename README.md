@@ -1,6 +1,3 @@
-Peço desculpa! Aqui está o código HTML completo, do `<!doctype html>` até o `</html>`, sem cortes e com a caixa clicável do WhatsApp configurada na seção **Grupo WhatsApp** (`#page-whatsapp`).
-
-```html
 <!doctype html>
 <html lang="pt-BR">
 <head>
