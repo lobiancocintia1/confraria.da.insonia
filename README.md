@@ -960,7 +960,7 @@
           <p class="eyebrow" style="color:#4d3c16">Chegue mais</p>
           <h2>Gostou da nossa vibe?</h2>
           <p>Este site é a nossa janela para o mundo. Quer conhecer melhor a Confraria ou falar com o grupo? Em breve colocaremos aqui o link oficial de convite.</p>
-          <a class="button" href="confrariadainsonia@gmail.com">Escreva para a Confraria ↗</a>
+          <a class="button" href="mailto:confrariadainsonia@gmail.com?subject=Oi%2C%20Confraria%20da%20Ins%C3%B4nia"Escreva para a Confraria ↗</a>
         </div>
 
         <div class="contato-coruja-solta contato-coruja-dir coruja-mobile-ocultar" aria-hidden="true">
