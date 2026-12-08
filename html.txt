@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -613,6 +614,36 @@
       margin: 0 auto 26px;
     }
 
+    .whatsapp-card-link {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 18px 28px;
+      border-radius: 10px;
+      background: var(--gold);
+      color: #111a28;
+      border: 1.5px solid #f7df9c;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .whatsapp-card-link:hover {
+      transform: translateY(-2px);
+      background: #e3c47e;
+    }
+
+    .whatsapp-card-title {
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.04em;
+    }
+
+    .whatsapp-card-sub {
+      font-size: 12px;
+      color: #2b3545;
+    }
+
     footer {
       border-top: 1px solid #ffffff1c;
       padding: 14px 0;
@@ -667,16 +698,12 @@
       .join-box { order: -1; width: 100%; padding: 32px 18px; }
       .contato-coruja-solta { width: 135px; }
       .contato-coruja-solta.coruja-mobile-ocultar { display: none; }
+      .contato-coruja-dir { display: none; }
       .cards { grid-template-columns: 1fr; }
       .admins-grid { grid-template-columns: 1fr; }
       .members-grid { grid-template-columns: repeat(2, 1fr); max-height: none; overflow-y: visible; }
       .whatsapp-box { padding: 32px 20px; }
       .foot { flex-direction: column; align-items: flex-start; }
-       @media (max-width: 760px) {
-  .contato-coruja-dir {
-    display: none;
-  }
-}
     }
   </style>
 </head>
@@ -814,7 +841,8 @@
         </div>
       </div>
     </section>
-<section class="page-view" id="page-essencia">
+
+    <section class="page-view" id="page-essencia">
       <p class="eyebrow">02 / Nossa essência</p>
       <h2 class="section-title">Mais que noites em claro. <span>Uma turma de verdade.</span></h2>
       <div class="cards">
@@ -940,7 +968,10 @@
         <p class="eyebrow">Comunidade no WhatsApp</p>
         <h2>Grupo <em>Confraria da Insônia</em></h2>
         <p>O grupo Confraria da Insônia no WhatsApp é o nosso ponto de encontro para boas conversas, risadas na madrugada e amizades que não têm hora. Convidamos pessoas de todo o Brasil — e até de fora do Brasil — que curtem essa vibe a virem fazer parte da nossa turma!</p>
-        <a class="button" href="https://chat.whatsapp.com/SEU_LINK_DO_GRUPO" target="_blank" rel="noopener noreferrer">Entrar no Grupo Confraria da Insônia ↗</a>
+        <a class="whatsapp-card-link" href="https://chat.whatsapp.com/BuctCVbQfQw43AZLnlgg28?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
+          <span class="whatsapp-card-title">Entrar no Grupo Confraria da Insônia ↗</span>
+          <span class="whatsapp-card-sub">Clique para abrir o grupo no WhatsApp</span>
+        </a>
       </div>
     </section>
   </main>
