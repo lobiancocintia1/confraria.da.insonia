@@ -961,7 +961,6 @@
           <p>Este site é a nossa janela para o mundo. Quer conhecer melhor a Confraria ou falar com o grupo? Em breve colocaremos aqui o link oficial de convite.</p>
           <a class="button" href="mailto:confrariadainsonia@gmail.com?subject=Oi%2C%20Confraria%20da%20Ins%C3%B4nia">Escreva para a Confraria ↗</a>
         </div>
-
         <div class="contato-coruja-solta contato-coruja-dir coruja-mobile-ocultar" aria-hidden="true">
           <svg class="contato-coruja-svg" viewBox="0 0 680 560" role="img" aria-label="Coruja da Confraria da Insônia à direita">
             <use href="#corujaBrasaoAnimada"/>
