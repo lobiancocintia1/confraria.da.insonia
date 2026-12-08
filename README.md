@@ -1,3 +1,6 @@
+Peço desculpa! Aqui está o código HTML completo, do `<!doctype html>` até o `</html>`, sem cortes e com a caixa clicável do WhatsApp configurada na seção **Grupo WhatsApp** (`#page-whatsapp`).
+
+```html
 <!doctype html>
 <html lang="pt-BR">
 <head>
@@ -618,13 +621,14 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      padding: 18px 28px;
+      padding: 18px 30px;
       border-radius: 10px;
       background: var(--gold);
       color: #111a28;
       border: 1.5px solid #f7df9c;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
       transition: transform 0.2s ease, background 0.2s ease;
+      cursor: pointer;
     }
 
     .whatsapp-card-link:hover {
@@ -641,6 +645,13 @@
     .whatsapp-card-sub {
       font-size: 12px;
       color: #2b3545;
+    }
+
+    .whatsapp-note {
+      margin: 16px auto 0 !important;
+      font-size: 12.5px !important;
+      font-family: var(--sans) !important;
+      color: var(--muted) !important;
     }
 
     footer {
@@ -969,8 +980,9 @@
         <p>O grupo Confraria da Insônia no WhatsApp é o nosso ponto de encontro para boas conversas, risadas na madrugada e amizades que não têm hora. Convidamos pessoas de todo o Brasil — e até de fora do Brasil — que curtem essa vibe a virem fazer parte da nossa turma!</p>
         <a class="whatsapp-card-link" href="https://chat.whatsapp.com/BuctCVbQfQw43AZLnlgg28?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer">
           <span class="whatsapp-card-title">Entrar no Grupo Confraria da Insônia ↗</span>
-          <span class="whatsapp-card-sub">Clique para abrir o grupo no WhatsApp</span>
+          <span class="whatsapp-card-sub">Clique para abrir o convite no WhatsApp</span>
         </a>
+        <p class="whatsapp-note">Ao abrir o link, toque em <strong>Solicitar participação</strong> — um dos administradores aprovará sua entrada.</p>
       </div>
     </section>
   </main>
@@ -1067,3 +1079,5 @@
   </script>
 </body>
 </html>
+
+```
