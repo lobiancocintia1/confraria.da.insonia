@@ -958,7 +958,8 @@
         <div class="join-box">
           <p class="eyebrow" style="color:#4d3c16">Seja bem-vindo(a)!</p>
           <h2>Gostou da nossa vibe?</h2>
-          <p style="line-height: 1.3;">Este site é a nossa janela para o mundo.<br>Quer escrever para a Confraria? Clique no botão abaixo.</p>          
+          <p style="margin-bottom: 6px;">Este site é a nossa janela para o mundo.</p>
+<p>Quer escrever para a Confraria? Clique no botão abaixo.</p>         
          <a class="button" href="https://mail.google.com/mail/?view=cm&fs=1&to=confrariadainsonia@gmail.com&su=Oi%2C%20Confraria%20da%20Ins%C3%B4nia" target="_blank" rel="noopener noreferrer">Escreva para a Confraria ↗</a>
         </div>
         <div class="contato-coruja-solta contato-coruja-dir coruja-mobile-ocultar" aria-hidden="true">
