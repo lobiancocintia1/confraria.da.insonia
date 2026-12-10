@@ -152,7 +152,6 @@
       display: block;
     }
 
-    /* Layout da tela principal idêntico ao print */
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -237,7 +236,6 @@
       text-decoration: none;
     }
 
-    /* Painel azul da Coruja e da Lua */
     .night-scene-box {
       position: relative;
       background: radial-gradient(circle at 72% 38%, #0b63d6 0%, var(--royal) 52%, var(--royal-dark) 100%);
@@ -252,52 +250,64 @@
       width: 100%;
       height: auto;
       display: block;
+      overflow: visible;
     }
 
-    /* Balanço suave das asas da coruja */
-    @keyframes leftWingSwing {
+    /* Balanço suave das asas da coruja com pivô fixo em coordenadas do SVG */
+    @keyframes leftWingFlap {
       0%, 100% {
         transform: rotate(0deg);
       }
       50% {
-        transform: rotate(-7deg);
+        transform: rotate(-12deg);
       }
     }
 
-    @keyframes rightWingSwing {
+    @keyframes rightWingFlap {
       0%, 100% {
         transform: rotate(0deg);
       }
       50% {
-        transform: rotate(7deg);
+        transform: rotate(12deg);
       }
     }
 
-    @keyframes owlGentleBob {
+    @keyframes owlHover {
       0%, 100% {
         transform: translateY(0px);
       }
       50% {
-        transform: translateY(-3px);
+        transform: translateY(-4px);
       }
     }
 
-    .owl-body-group {
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: owlGentleBob 3.8s ease-in-out infinite;
+    @keyframes moonPulse {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-2px);
+      }
     }
 
-    .owl-wing-left {
-      transform-box: fill-box;
-      transform-origin: 92% 28%;
-      animation: leftWingSwing 2.6s ease-in-out infinite;
+    .owl-hover-group {
+      transform-origin: 244px 160px;
+      animation: owlHover 3.4s ease-in-out infinite;
     }
 
-    .owl-wing-right {
-      transform-box: fill-box;
-      transform-origin: 8% 28%;
-      animation: rightWingSwing 2.6s ease-in-out infinite;
+    .owl-wing-left-anim {
+      transform-origin: 214px 142px;
+      animation: leftWingFlap 2.4s ease-in-out infinite;
+    }
+
+    .owl-wing-right-anim {
+      transform-origin: 274px 142px;
+      animation: rightWingFlap 2.4s ease-in-out infinite;
+    }
+
+    .moon-group-anim {
+      transform-origin: 495px 132px;
+      animation: moonPulse 4.2s ease-in-out infinite;
     }
 
     .scene-caption-bottom {
@@ -309,7 +319,6 @@
       padding-right: 4px;
     }
 
-    /* Demais seções */
     .eyebrow {
       color: var(--gold);
       text-transform: uppercase;
@@ -381,7 +390,6 @@
       text-decoration: none;
     }
 
-    /* Seção dos Administradores: coluna vertical à esquerda */
     .admins-grid {
       display: flex;
       flex-direction: column;
@@ -439,7 +447,6 @@
       white-space: pre-line;
     }
 
-    /* Membros (50) com espaço para foto */
     .members-toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -574,51 +581,50 @@
         </div>
 
         <div class="night-scene-box">
-          <svg class="scene-svg" viewBox="0 0 640 340" role="img" aria-label="Coruja coroada de asas abertas com faixa Confraria da Insônia e lua crescente">
+          <svg class="scene-svg" viewBox="0 0 640 340" role="img" aria-label="Coruja coroada de asas abertas balançando suavemente com faixa Confraria da Insônia e lua crescente">
             <!-- Estrelinhas de quatro pontas -->
             <path d="M188 54 L191 61 L198 64 L191 67 L188 74 L185 67 L178 64 L185 61 Z" fill="#ffffff"/>
             <path d="M398 48 L400 52 L404 54 L400 56 L398 60 L396 56 L392 54 L396 52 Z" fill="#ffffff"/>
             <path d="M596 226 L598 230 L602 232 L598 234 L596 238 L594 234 L590 232 L594 230 Z" fill="#ffffff"/>
 
             <!-- Lua crescente com anel orbital -->
-            <g transform="translate(495, 132)">
-              <ellipse cx="0" cy="4" rx="88" ry="26" transform="rotate(-24)" fill="none" stroke="rgba(255,255,255,0.25)" stroke-width="2"/>
-              <path d="M18 -64 A66 66 0 1 0 54 54 A52 52 0 1 1 18 -64 Z" fill="#ffffff"/>
+            <g class="moon-group-anim">
+              <g transform="translate(495, 132)">
+                <ellipse cx="0" cy="4" rx="88" ry="26" transform="rotate(-24)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+                <path d="M18 -64 A66 66 0 1 0 54 54 A52 52 0 1 1 18 -64 Z" fill="#ffffff"/>
+              </g>
             </g>
 
             <!-- Coruja animada -->
-            <g class="owl-body-group">
+            <g class="owl-hover-group">
               <!-- Cauda inferior -->
               <polygon points="234,218 254,218 244,274" fill="#ffffff"/>
 
               <!-- Asa esquerda balançando -->
-              <g class="owl-wing-left">
+              <g class="owl-wing-left-anim">
                 <path d="M214 132 L116 86 L154 134 L108 130 L148 164 L112 172 L156 192 L132 204 L184 206 L216 184 Z" fill="#ffffff"/>
-                <path d="M138 112 L192 142 M132 148 L192 158 M136 180 L194 172" stroke="#0746a6" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M138 112 L192 142 M132 148 L192 158 M136 180 L194 172" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
               </g>
 
               <!-- Asa direita balançando -->
-              <g class="owl-wing-right">
+              <g class="owl-wing-right-anim">
                 <path d="M274 132 L372 86 L334 134 L380 130 L340 164 L376 172 L332 192 L356 204 L304 206 L272 184 Z" fill="#ffffff"/>
-                <path d="M350 112 L296 142 M356 148 L296 158 M352 180 L294 172" stroke="#0746a6" stroke-width="2.2" stroke-linecap="round"/>
+                <path d="M350 112 L296 142 M356 148 L296 158 M352 180 L294 172" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
               </g>
 
               <!-- Corpo branco da coruja -->
               <path d="M212 124 C212 108 276 108 276 124 L272 214 C272 222 216 222 216 214 Z" fill="#ffffff"/>
-              <!-- Detalhes do peito -->
               <path d="M226 162 C233 168 241 168 244 162 C247 168 255 168 262 162" fill="none" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
               <path d="M228 178 C235 183 241 183 244 178 C247 183 253 183 260 178" fill="none" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
               <path d="M232 194 C237 198 242 198 244 194 C246 198 251 198 256 194" fill="none" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
 
               <!-- Cabeça e face -->
               <path d="M214 96 C214 82 274 82 274 96 C278 112 266 128 244 128 C222 128 210 112 214 96 Z" fill="#ffffff"/>
-              <!-- Olhos e sobrancelhas sérias -->
               <circle cx="231" cy="103" r="8" fill="#ffffff" stroke="#0746a6" stroke-width="2.4"/>
               <circle cx="257" cy="103" r="8" fill="#ffffff" stroke="#0746a6" stroke-width="2.4"/>
               <circle cx="232" cy="104" r="3" fill="#0746a6"/>
               <circle cx="256" cy="104" r="3" fill="#0746a6"/>
               <path d="M221 94 L239 100 M267 94 L249 100" stroke="#0746a6" stroke-width="2.8" stroke-linecap="round"/>
-              <!-- Bico -->
               <polygon points="240,108 248,108 244,117" fill="#ffffff" stroke="#0746a6" stroke-width="2"/>
 
               <!-- Coroa no topo da cabeça -->
@@ -757,17 +763,15 @@
       }
 
       buttons.forEach(function (btn) {
-        function handleTrigger(event) {
+        btn.addEventListener('click', function (event) {
           const targetId = btn.getAttribute('data-target');
           if (targetId) {
             event.preventDefault();
             openTab(targetId);
           }
-        }
-        btn.addEventListener('click', handleTrigger);
+        });
       });
 
-      // Configuração dos 50 membros com espaço para foto
       const membersData = Array.from({ length: 50 }, function (_, idx) {
         const num = idx + 1;
         const numStr = String(num).padStart(2, '0');
@@ -776,7 +780,7 @@
           numStr: numStr,
           name: '[Nome Membro ' + numStr + ']',
           caption: '[Texto / legenda do membro ' + numStr + ']',
-          photo: '' // Ex.: 'membro' + numStr + '.jpeg'
+          photo: ''
         };
       });
 
