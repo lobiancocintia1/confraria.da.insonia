@@ -879,24 +879,9 @@
       <h2 class="section-title">Os 4 Administradores das <em>madrugadas.</em></h2>
       <div class="admins-grid">
         <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 1</span>
-            </div>
-          </div>
+                   </div>
           <div class="details">
-          <!doctype html>
-<html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#071426">
-  <meta name="author" content="Cíntia Lo Bianco">
-  <meta name="description" content="Confraria da Insônia: amizades que atravessam a noite e seguem juntas durante o dia.">
-  <title>Confraria da Insônia — A noite é nossa</title>
-  <style>
-    :root {
+              :root {
       --night: #071426;
       --blue: #102544;
       --blue2: #18365c;
@@ -1774,7 +1759,6 @@
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
         </article>
-
         <article class="profile-card" style="width: 100%; max-width: 520px; margin: 0;">
           <div class="details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
             <img src="carolconfraria.jpeg" alt="Foto do Admin 2" style="width: 140px !important; height: 140px !important; display: block !important; margin: 0 0 14px 0 !important; align-self: flex-start !important; float: none !important; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
