@@ -1967,8 +1967,11 @@
     })();
   </script>
 </body>
-</html>           <article class="profile-card">
-          <img src="phconfraria.jpeg" alt="Foto do Admin 1" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
+</html>           
+<article class="profile-card">
+          <div class="portrait">
+            <img src="phconfraria.jpeg" alt="Foto do Admin 1" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
+          </div>
           <div class="details">
             <span class="role">Administrador(a) 01</span>
             <h3 class="name">Nome do Admin 1</h3>
@@ -1977,7 +1980,9 @@
         </article>
 
         <article class="profile-card">
-          <img src="carolconfraria.jpeg" alt="Foto do Admin 2" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
+          <div class="portrait">
+            <img src="carolconfraria.jpeg" alt="Foto do Admin 2" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
+          </div>
           <div class="details">
             <span class="role">Administrador(a) 02</span>
             <h3 class="name">Nome do Admin 2</h3>
@@ -1986,7 +1991,9 @@
         </article>
 
         <article class="profile-card">
-          <img src="theoconfraria.jpeg" alt="Foto do Admin 3" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
+          <div class="portrait">
+            <img src="theoconfraria.jpeg" alt="Foto do Admin 3" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
+          </div>
           <div class="details">
             <span class="role">Administrador(a) 03</span>
             <h3 class="name">Nome do Admin 3</h3>
@@ -1995,14 +2002,15 @@
         </article>
 
         <article class="profile-card">
-          <img src="jessconfraria.jpeg" alt="Foto do Admin 4" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
+          <div class="portrait">
+            <img src="jessconfraria.jpeg" alt="Foto do Admin 4" style="width: 100%; height: 100%; object-fit: cover; object-position: top; display: block;">
+          </div>
           <div class="details">
             <span class="role">Administrador(a) 04</span>
             <h3 class="name">Nome do Admin 4</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
-        </article>
-      </div>
+        </article>      </div>
     </section>      </div>
     </section>
     <section class="page-view" id="page-membros">
