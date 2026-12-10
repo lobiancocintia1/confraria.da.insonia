@@ -426,22 +426,30 @@
 
     .admins-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+      grid-template-columns: 1fr;
+      gap: 18px;
       margin-top: 24px;
+      max-width: 980px;
     }
 
     .profile-card {
       border: 1px solid #ffffff24;
       background: #ffffff07;
-      padding: 12px;
+      padding: 16px;
       border-radius: 8px;
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
+      align-items: center;
+      gap: 26px;
     }
 
+    .profile-card .details { flex: 1; min-width: 0; padding: 6px 8px 6px 0; }
+    .profile-card .caption { font-size: 15px; line-height: 1.75; }
+
     .portrait {
-      height: 210px;
+      flex: 0 0 240px;
+      width: 240px;
+      height: 300px;
       display: grid;
       place-items: center;
       background: radial-gradient(circle at 50% 36%, #24466d, #102544 62%, #0b1b30);
@@ -644,7 +652,6 @@
       .coruja-container { width: min(300px, 66%); max-height: 75%; left: 2%; bottom: 16px; }
       .coruja-svg { max-height: 295px; }
       .contato-coruja-solta { width: clamp(96px, 14vw, 150px); }
-      .admins-grid { grid-template-columns: repeat(2, 1fr); }
       .members-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
@@ -672,7 +679,9 @@
       .contato-coruja-solta { width: 135px; }
       .contato-coruja-solta.coruja-mobile-ocultar { display: none; }
       .cards { grid-template-columns: 1fr; }
-      .admins-grid { grid-template-columns: 1fr; }
+      .profile-card { flex-direction: column; align-items: stretch; gap: 0; padding: 12px; }
+      .profile-card .details { padding: 14px 6px 6px; }
+      .portrait { flex: none; width: 100%; height: 380px; }
       .members-grid { grid-template-columns: repeat(2, 1fr); max-height: none; overflow-y: visible; }
       .whatsapp-box { padding: 32px 20px; }
       .foot { flex-direction: column; align-items: flex-start; }
@@ -699,7 +708,7 @@
       .intro-box { padding: 18px; }
       .intro-copy p { font-size: 15px; line-height: 1.7; }
       .card { padding: 20px; }
-      .portrait { height: 240px; }
+      .portrait { height: 340px; }
       .search-box { width: 100%; font-size: 16px; }
       .members-grid { gap: 10px; }
       .member-photo { height: 110px; }
