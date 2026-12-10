@@ -1967,21 +1967,18 @@
     })();
   </script>
 </body>
-</html>            <span class="role">Administrador(a) 01</span>
+</html>           <article class="profile-card">
+          <img src="phconfraria.jpeg" alt="Foto do Admin 1" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
+          <div class="details">
+            <span class="role">Administrador(a) 01</span>
             <h3 class="name">Nome do Admin 1</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
         </article>
 
         <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 2</span>
-            </div>
-          </div>
+          <img src="carolconfraria.jpeg" alt="Foto do Admin 2" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
           <div class="details">
-          <img src="carolconfraria.jpeg" alt="Foto do Admin 2" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
             <span class="role">Administrador(a) 02</span>
             <h3 class="name">Nome do Admin 2</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
@@ -1989,14 +1986,8 @@
         </article>
 
         <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 3</span>
-            </div>
-          </div>
+          <img src="theoconfraria.jpeg" alt="Foto do Admin 3" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
           <div class="details">
-          <img src="theoconfraria.jpeg" alt="Foto do Admin 3" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
             <span class="role">Administrador(a) 03</span>
             <h3 class="name">Nome do Admin 3</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
@@ -2004,14 +1995,8 @@
         </article>
 
         <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 4</span>
-            </div>
-          </div>
+          <img src="jessconfraria.jpeg" alt="Foto do Admin 4" style="width: 100%; height: 220px; object-fit: cover; object-position: top; border-radius: 12px; margin-bottom: 14px;">
           <div class="details">
-          <img src="jessconfraria.jpeg" alt="Foto do Admin 4" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
             <span class="role">Administrador(a) 04</span>
             <h3 class="name">Nome do Admin 4</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
@@ -2019,7 +2004,6 @@
         </article>
       </div>
     </section>
-
     <section class="page-view" id="page-membros">
       <div class="members-header">
         <div>
