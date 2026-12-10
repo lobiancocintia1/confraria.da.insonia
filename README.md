@@ -241,12 +241,12 @@
       background: #020812;
       border: 1px solid rgba(215, 181, 109, 0.24);
       border-radius: 16px;
-      padding: 14px 14px 12px;
+      padding: 12px 12px 10px;
       overflow: hidden;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
-    .owl-stage {
+    .owl-frame {
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -255,77 +255,32 @@
       background: #020812;
     }
 
-    .owl-layer {
-      position: absolute;
-      inset: 0;
+    .owl-hero-img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      user-select: none;
-      pointer-events: none;
+      transform-origin: 29% 42%;
+      animation: asaBalançoSutil 4.2s ease-in-out infinite;
     }
 
-    /* Camada base: mantém o céu, a lua e o corpo/faixa estáveis */
-    .owl-base {
-      z-index: 1;
-    }
-
-    /* Asa esquerda animada sutilmente */
-    .owl-wing-left {
-      z-index: 2;
-      clip-path: polygon(4% 12%, 28% 12%, 29% 63%, 5% 63%);
-      transform-origin: 25% 32%;
-      animation: flapLeftWing 3.4s ease-in-out infinite;
-    }
-
-    /* Asa direita animada sutilmente */
-    .owl-wing-right {
-      z-index: 3;
-      clip-path: polygon(31% 12%, 55% 12%, 54% 63%, 30% 63%);
-      transform-origin: 33% 32%;
-      animation: flapRightWing 3.4s ease-in-out infinite;
-    }
-
-    /* Leve respiração/flutuação na coruja (sem mover a lua à direita) */
-    .owl-body-hover {
-      z-index: 4;
-      clip-path: polygon(6% 12%, 54% 12%, 52% 98%, 8% 98%);
-      transform-origin: 29% 55%;
-      animation: owlHover 3.4s ease-in-out infinite;
-    }
-
-    @keyframes flapLeftWing {
+    @keyframes asaBalançoSutil {
       0%, 100% {
-        transform: translateY(0px) rotate(0deg);
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        transform: translateY(-2px) rotate(0.45deg) scale(1.005);
       }
       50% {
-        transform: translateY(-2.5px) rotate(2.6deg);
+        transform: translateY(-3px) rotate(0deg) scale(1.01);
       }
-    }
-
-    @keyframes flapRightWing {
-      0%, 100% {
-        transform: translateY(0px) rotate(0deg);
-      }
-      50% {
-        transform: translateY(-2.5px) rotate(-2.6deg);
-      }
-    }
-
-    @keyframes owlHover {
-      0%, 100% {
-        transform: translateY(0px) scale(1);
-      }
-      50% {
-        transform: translateY(-2px) scale(1.008);
+      75% {
+        transform: translateY(-2px) rotate(-0.45deg) scale(1.005);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .owl-wing-left,
-      .owl-wing-right,
-      .owl-body-hover {
+      .owl-hero-img {
         animation: none;
       }
     }
@@ -601,11 +556,8 @@
         </div>
 
         <div class="night-scene-box">
-          <div class="owl-stage" role="img" aria-label="Coruja prateada e dourada coroada com faixa Confraria da Insônia balançando as asas suavemente sob a lua crescente">
-            <img src="coruja1.jpg" alt="Ilustração da Confraria da Insônia com coruja e lua crescente" class="owl-layer owl-base">
-            <img src="coruja1.jpg" alt="" aria-hidden="true" class="owl-layer owl-wing-left">
-            <img src="coruja1.jpg" alt="" aria-hidden="true" class="owl-layer owl-wing-right">
-            <img src="coruja1.jpg" alt="" aria-hidden="true" class="owl-layer owl-body-hover">
+          <div class="owl-frame">
+            <img src="coruja1.jpg" alt="Ilustração da Confraria da Insônia com coruja prateada e dourada coroada, faixa e lua crescente" class="owl-hero-img">
           </div>
           <div class="scene-caption-bottom">sob a lua, a Confraria vigia a noite</div>
         </div>
@@ -795,24 +747,4 @@
 
           const captionP = document.createElement('p');
           captionP.className = 'member-caption';
-          captionP.textContent = member.caption;
-
-          card.appendChild(slot);
-          card.appendChild(numSpan);
-          card.appendChild(nameSpan);
-          card.appendChild(captionP);
-          membersList.appendChild(card);
-        });
-      }
-
-      renderMembers('');
-
-      if (memberSearch) {
-        memberSearch.addEventListener('input', function () {
-          renderMembers(memberSearch.value);
-        });
-      }
-    })();
-  </script>
-</body>
-</html>
+          captionP.textContent = member.caption
