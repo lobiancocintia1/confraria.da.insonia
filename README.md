@@ -1765,40 +1765,37 @@
     <section class="page-view" id="page-administradores">
       <p class="eyebrow">Quem cuida da Confraria</p>
       <h2 class="section-title">Os 4 Administradores das <em>madrugadas.</em></h2>
-      <div class="admins-grid">
-        <article class="profile-card">
-          </div>
-          <div class="details">
-          <img src="phconfraria.jpeg" alt="Foto do Admin 1" width="120" height="120">
+      <div class="admins-grid" style="display: flex; flex-direction: column; align-items: flex-start; gap: 20px;">
+        <article class="profile-card" style="width: 100%; max-width: 520px; margin: 0;">
+          <div class="details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+            <img src="phconfraria.jpeg" alt="Foto do Admin 1" style="width: 140px; height: 140px; display: block; margin: 0 0 14px 0; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
             <span class="role">Administrador(a) 01</span>
             <h3 class="name">Nome do Admin 1</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
         </article>
-        <article class="profile-card">
-          </div>
-          <div class="details">
-          <img src="carolconfraria.jpeg" alt="Foto do Admin 2" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
+
+        <article class="profile-card" style="width: 100%; max-width: 520px; margin: 0;">
+          <div class="details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+            <img src="carolconfraria.jpeg" alt="Foto do Admin 2" style="width: 140px; height: 140px; display: block; margin: 0 0 14px 0; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
             <span class="role">Administrador(a) 02</span>
             <h3 class="name">Nome do Admin 2</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
         </article>
 
-        <article class="profile-card">
-        </div>
-          <div class="details">
-          <img src="theoconfraria.jpeg" alt="Foto do Admin 3" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
+        <article class="profile-card" style="width: 100%; max-width: 520px; margin: 0;">
+          <div class="details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+            <img src="theoconfraria.jpeg" alt="Foto do Admin 3" style="width: 140px; height: 140px; display: block; margin: 0 0 14px 0; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
             <span class="role">Administrador(a) 03</span>
             <h3 class="name">Nome do Admin 3</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
         </article>
 
-        <article class="profile-card">
-        </div>
-          <div class="details">
-          <img src="jessconfraria.jpeg" alt="Foto do Admin 4" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
+        <article class="profile-card" style="width: 100%; max-width: 520px; margin: 0;">
+          <div class="details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+            <img src="jessconfraria.jpeg" alt="Foto do Admin 4" style="width: 140px; height: 140px; display: block; margin: 0 0 14px 0; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
             <span class="role">Administrador(a) 04</span>
             <h3 class="name">Nome do Admin 4</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
@@ -1806,7 +1803,6 @@
         </article>
       </div>
     </section>
-
     <section class="page-view" id="page-membros">
       <div class="members-header">
         <div>
