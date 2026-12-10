@@ -1965,7 +1965,7 @@
 </html>       
 <article class="profile-card">
           <div class="details">
-           <img src="phconfraria.jpeg" alt="Foto do Admin 1" style="width: 140px; height: 140px; display: block; margin: 0 auto 14px auto; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
+           <img src="phconfraria.jpeg" alt="Foto do Admin 1" style="width: 140px; height: 140px; display: block; margin: 0 0 14px 0; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
             <span class="role">Administrador(a) 01</span>
             <h3 class="name">Nome do Admin 1</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
