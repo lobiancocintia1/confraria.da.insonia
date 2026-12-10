@@ -87,6 +87,8 @@
     }
 
     .nav-btn {
+      display: inline-flex;
+      align-items: center;
       background: var(--blue);
       color: var(--cream);
       border: 1px solid rgba(215, 181, 109, 0.28);
@@ -100,6 +102,7 @@
     .nav-btn:hover {
       background: var(--blue2);
       border-color: var(--gold);
+      text-decoration: none;
     }
 
     .nav-btn.is-active {
@@ -301,42 +304,6 @@
       margin-bottom: 2px;
     }
 
-    /* Formulário Fale com a gente */
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 6px;
-      color: var(--cream);
-      font-size: 0.9rem;
-    }
-
-    .form-control {
-      width: 100%;
-      max-width: 540px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      border: 1px solid rgba(215, 181, 109, 0.3);
-      background: var(--night);
-      color: var(--cream);
-      font-family: var(--sans);
-      font-size: 0.95rem;
-    }
-
-    textarea.form-control {
-      min-height: 110px;
-      resize: vertical;
-    }
-
-    .form-feedback {
-      margin-top: 12px;
-      color: var(--gold);
-      font-size: 0.92rem;
-      min-height: 22px;
-    }
-
     .site-footer {
       border-top: 1px solid rgba(215, 181, 109, 0.18);
       padding: 20px 24px;
@@ -367,7 +334,7 @@
         <button type="button" class="nav-btn" data-target="essencia">Nossa Essência</button>
         <button type="button" class="nav-btn" data-target="administradores">Administradores</button>
         <button type="button" class="nav-btn" data-target="membros">Membros (50)</button>
-        <button type="button" class="nav-btn" data-target="contato">Fale com a gente</button>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=confrariadainsonia@gmail.com" target="_blank" rel="noopener noreferrer" class="nav-btn">Fale com a gente</a>
         <button type="button" class="nav-btn" data-target="whatsapp">Grupo WhatsApp</button>
       </nav>
     </div>
@@ -385,6 +352,7 @@
       <div class="actions">
         <button type="button" class="button" data-target="administradores">Conhecer os Administradores →</button>
         <button type="button" class="button secondary" data-target="membros">Ver Membros (50)</button>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=confrariadainsonia@gmail.com" target="_blank" rel="noopener noreferrer" class="button secondary">Fale com a gente</a>
       </div>
     </section>
 
@@ -461,26 +429,6 @@
       <div class="members-grid" id="membersList"></div>
     </section>
 
-    <!-- FALE COM A GENTE -->
-    <section class="page-view" id="page-contato">
-      <p class="eyebrow">Canal direto</p>
-      <h2 class="section-title">Fale com a <em>gente</em></h2>
-      <div class="card-box">
-        <form id="contactForm">
-          <div class="form-group">
-            <label for="contactName">Seu nome ou apelido</label>
-            <input type="text" id="contactName" class="form-control" required placeholder="Como você quer ser chamado?">
-          </div>
-          <div class="form-group">
-            <label for="contactMessage">Sua mensagem</label>
-            <textarea id="contactMessage" class="form-control" required placeholder="Escreva sua dúvida, sugestão ou recado para a administração..."></textarea>
-          </div>
-          <button type="submit" class="button">Enviar mensagem</button>
-          <p class="form-feedback" id="contactFeedback" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
     <!-- GRUPO WHATSAPP -->
     <section class="page-view" id="page-whatsapp">
       <p class="eyebrow">Comunidade no WhatsApp</p>
@@ -489,8 +437,7 @@
         <h3>Participe das conversas ao vivo</h3>
         <p>Antes de entrar, lembre-se de manter o respeito mútuo, evitar spam e seguir os combinados da administração.</p>
         <div class="actions">
-          <!-- Substitua o link abaixo pelo link real de convite do grupo no WhatsApp -->
-          <a href="https://chat.whatsapp.com/" target="_blank" rel="noopener noreferrer" class="button">Acessar Grupo no WhatsApp →</a>
+          <a href="https://chat.whatsapp.com/BuctCVbQfQw43AZLnlgg28?s=cl&p=a&iam=2" target="_blank" rel="noopener noreferrer" class="button">Acessar Grupo no WhatsApp →</a>
         </div>
       </div>
     </section>
@@ -507,7 +454,7 @@
   <script>
     (function () {
       const buttons = document.querySelectorAll('[data-target]');
-      const navButtons = document.querySelectorAll('.nav-btn');
+      const navButtons = document.querySelectorAll('.nav-btn[data-target]');
       const pages = document.querySelectorAll('.page-view');
 
       function openTab(targetId) {
@@ -563,19 +510,6 @@
       if (memberSearch) {
         memberSearch.addEventListener('input', function () {
           renderMembers(memberSearch.value);
-        });
-      }
-
-      // Formulário Fale com a gente
-      const contactForm = document.getElementById('contactForm');
-      const contactFeedback = document.getElementById('contactFeedback');
-
-      if (contactForm && contactFeedback) {
-        contactForm.addEventListener('submit', function (event) {
-          event.preventDefault();
-          const nameVal = document.getElementById('contactName').value.trim();
-          contactFeedback.textContent = 'Mensagem registrada para a administração, ' + (nameVal || 'membro') + '.';
-          contactForm.reset();
         });
       }
     })();
