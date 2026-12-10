@@ -238,18 +238,96 @@
 
     .night-scene-box {
       position: relative;
-      background: radial-gradient(circle at 72% 38%, #0b63d6 0%, var(--royal) 52%, var(--royal-dark) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #020812;
+      border: 1px solid rgba(215, 181, 109, 0.24);
       border-radius: 16px;
-      padding: 20px 22px 18px;
+      padding: 14px 14px 12px;
       overflow: hidden;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
     }
 
-    .scene-svg {
+    .owl-stage {
+      position: relative;
       width: 100%;
-      height: auto;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #020812;
+    }
+
+    .owl-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
+      user-select: none;
+      pointer-events: none;
+    }
+
+    /* Camada base: mantém o céu, a lua e o corpo/faixa estáveis */
+    .owl-base {
+      z-index: 1;
+    }
+
+    /* Asa esquerda animada sutilmente */
+    .owl-wing-left {
+      z-index: 2;
+      clip-path: polygon(4% 12%, 28% 12%, 29% 63%, 5% 63%);
+      transform-origin: 25% 32%;
+      animation: flapLeftWing 3.4s ease-in-out infinite;
+    }
+
+    /* Asa direita animada sutilmente */
+    .owl-wing-right {
+      z-index: 3;
+      clip-path: polygon(31% 12%, 55% 12%, 54% 63%, 30% 63%);
+      transform-origin: 33% 32%;
+      animation: flapRightWing 3.4s ease-in-out infinite;
+    }
+
+    /* Leve respiração/flutuação na coruja (sem mover a lua à direita) */
+    .owl-body-hover {
+      z-index: 4;
+      clip-path: polygon(6% 12%, 54% 12%, 52% 98%, 8% 98%);
+      transform-origin: 29% 55%;
+      animation: owlHover 3.4s ease-in-out infinite;
+    }
+
+    @keyframes flapLeftWing {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-2.5px) rotate(2.6deg);
+      }
+    }
+
+    @keyframes flapRightWing {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-2.5px) rotate(-2.6deg);
+      }
+    }
+
+    @keyframes owlHover {
+      0%, 100% {
+        transform: translateY(0px) scale(1);
+      }
+      50% {
+        transform: translateY(-2px) scale(1.008);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .owl-wing-left,
+      .owl-wing-right,
+      .owl-body-hover {
+        animation: none;
+      }
     }
 
     .scene-caption-bottom {
@@ -257,7 +335,7 @@
       color: rgba(255, 255, 255, 0.92);
       font-style: italic;
       font-size: clamp(0.8rem, 1.3vw, 0.92rem);
-      margin-top: 4px;
+      margin-top: 8px;
       padding-right: 4px;
     }
 
@@ -523,63 +601,12 @@
         </div>
 
         <div class="night-scene-box">
-          <svg class="scene-svg" viewBox="0 0 640 340" role="img" aria-label="Coruja coroada de asas abertas balançando suavemente com faixa Confraria da Insônia e lua crescente">
-            <!-- Estrelinhas de quatro pontas -->
-            <path d="M188 54 L191 61 L198 64 L191 67 L188 74 L185 67 L178 64 L185 61 Z" fill="#ffffff"/>
-            <path d="M398 48 L400 52 L404 54 L400 56 L398 60 L396 56 L392 54 L396 52 Z" fill="#ffffff"/>
-            <path d="M596 226 L598 230 L602 232 L598 234 L596 238 L594 234 L590 232 L594 230 Z" fill="#ffffff"/>
-
-            <!-- Lua crescente com anel orbital -->
-            <g id="luaOrbita" transform="translate(495, 132)">
-              <ellipse cx="0" cy="4" rx="88" ry="26" transform="rotate(-24)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-              <path d="M18 -64 A66 66 0 1 0 54 54 A52 52 0 1 1 18 -64 Z" fill="#ffffff"/>
-            </g>
-
-            <!-- Coruja -->
-            <g id="corujaCompleta">
-              <!-- Cauda inferior -->
-              <polygon points="234,218 254,218 244,274" fill="#ffffff"/>
-
-              <!-- Asa esquerda -->
-              <g id="asaEsquerda">
-                <path d="M214 132 L116 86 L154 134 L108 130 L148 164 L112 172 L156 192 L132 204 L184 206 L216 184 Z" fill="#ffffff"/>
-                <path d="M138 112 L192 142 M132 148 L192 158 M136 180 L194 172" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
-              </g>
-
-              <!-- Asa direita -->
-              <g id="asaDireita">
-                <path d="M274 132 L372 86 L334 134 L380 130 L340 164 L376 172 L332 192 L356 204 L304 206 L272 184 Z" fill="#ffffff"/>
-                <path d="M350 112 L296 142 M356 148 L296 158 M352 180 L294 172" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
-              </g>
-
-              <!-- Corpo branco da coruja -->
-              <path d="M212 124 C212 108 276 108 276 124 L272 214 C272 222 216 222 216 214 Z" fill="#ffffff"/>
-              <path d="M226 162 C233 168 241 168 244 162 C247 168 255 168 262 162" fill="none" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M228 178 C235 183 241 183 244 178 C247 183 253 183 260 178" fill="none" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
-              <path d="M232 194 C237 198 242 198 244 194 C246 198 251 198 256 194" fill="none" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
-
-              <!-- Cabeça e face -->
-              <path d="M214 96 C214 82 274 82 274 96 C278 112 266 128 244 128 C222 128 210 112 214 96 Z" fill="#ffffff"/>
-              <circle cx="231" cy="103" r="8" fill="#ffffff" stroke="#0746a6" stroke-width="2.4"/>
-              <circle cx="257" cy="103" r="8" fill="#ffffff" stroke="#0746a6" stroke-width="2.4"/>
-              <circle cx="232" cy="104" r="3" fill="#0746a6"/>
-              <circle cx="256" cy="104" r="3" fill="#0746a6"/>
-              <path d="M221 94 L239 100 M267 94 L249 100" stroke="#0746a6" stroke-width="2.8" stroke-linecap="round"/>
-              <polygon points="240,108 248,108 244,117" fill="#ffffff" stroke="#0746a6" stroke-width="2"/>
-
-              <!-- Coroa no topo da cabeça -->
-              <path d="M220 84 L216 58 L232 70 L244 52 L256 70 L272 58 L268 84 Z" fill="#ffffff" stroke="#0746a6" stroke-width="2" stroke-linejoin="round"/>
-              <circle cx="244" cy="75" r="3" fill="#0746a6"/>
-
-              <!-- Faixa da Confraria da Insônia -->
-              <g transform="rotate(-3, 244, 212)">
-                <polygon points="94,196 122,208 104,224 126,228" fill="#ffffff"/>
-                <polygon points="394,196 366,208 384,224 362,228" fill="#ffffff"/>
-                <path d="M122 198 Q244 188 366 198 L362 232 Q244 222 126 232 Z" fill="#ffffff" stroke="#0746a6" stroke-width="2.2"/>
-                <text x="244" y="218" text-anchor="middle" fill="#0746a6" font-family="Georgia, 'Times New Roman', serif" font-size="17" font-weight="bold" letter-spacing="0.4">Confraria da Insônia</text>
-              </g>
-            </g>
-          </svg>
+          <div class="owl-stage" role="img" aria-label="Coruja prateada e dourada coroada com faixa Confraria da Insônia balançando as asas suavemente sob a lua crescente">
+            <img src="coruja1.jpg" alt="Ilustração da Confraria da Insônia com coruja e lua crescente" class="owl-layer owl-base">
+            <img src="coruja1.jpg" alt="" aria-hidden="true" class="owl-layer owl-wing-left">
+            <img src="coruja1.jpg" alt="" aria-hidden="true" class="owl-layer owl-wing-right">
+            <img src="coruja1.jpg" alt="" aria-hidden="true" class="owl-layer owl-body-hover">
+          </div>
           <div class="scene-caption-bottom">sob a lua, a Confraria vigia a noite</div>
         </div>
       </div>
@@ -711,35 +738,6 @@
           }
         });
       });
-
-      // Balanço suave das asas da coruja junto à lua via requestAnimationFrame
-      const wingLeft = document.getElementById('asaEsquerda');
-      const wingRight = document.getElementById('asaDireita');
-      const owlGroup = document.getElementById('corujaCompleta');
-      const moonGroup = document.getElementById('luaOrbita');
-
-      function animateNightScene(timestamp) {
-        const t = timestamp * 0.0024;
-        const flapAngle = Math.sin(t) * 11;
-        const hoverY = Math.sin(t * 0.7) * 3.5;
-        const moonY = Math.cos(t * 0.6) * 2.5;
-
-        if (wingLeft) {
-          wingLeft.setAttribute('transform', 'rotate(' + (-flapAngle).toFixed(2) + ' 214 142)');
-        }
-        if (wingRight) {
-          wingRight.setAttribute('transform', 'rotate(' + flapAngle.toFixed(2) + ' 274 142)');
-        }
-        if (owlGroup) {
-          owlGroup.setAttribute('transform', 'translate(0 ' + hoverY.toFixed(2) + ')');
-        }
-        if (moonGroup) {
-          moonGroup.setAttribute('transform', 'translate(495 ' + (132 + moonY).toFixed(2) + ')');
-        }
-
-        requestAnimationFrame(animateNightScene);
-      }
-      requestAnimationFrame(animateNightScene);
 
       // Configuração dos 50 membros com espaço para foto
       const membersData = Array.from({ length: 50 }, function (_, idx) {
