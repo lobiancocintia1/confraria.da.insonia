@@ -885,7 +885,7 @@
               <span>Foto Admin 1</span>
             </div>
           </div>
-          <div class="details"
+          <div class="details">
           <img src="phconfraria.jpeg" alt="Foto do Admin 1" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin-bottom: 12px;">
             <span class="role">Administrador(a) 01</span>
             <h3 class="name">Nome do Admin 1</h3>
