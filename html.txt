@@ -250,64 +250,6 @@
       width: 100%;
       height: auto;
       display: block;
-      overflow: visible;
-    }
-
-    /* Balanço suave das asas da coruja com pivô fixo em coordenadas do SVG */
-    @keyframes leftWingFlap {
-      0%, 100% {
-        transform: rotate(0deg);
-      }
-      50% {
-        transform: rotate(-12deg);
-      }
-    }
-
-    @keyframes rightWingFlap {
-      0%, 100% {
-        transform: rotate(0deg);
-      }
-      50% {
-        transform: rotate(12deg);
-      }
-    }
-
-    @keyframes owlHover {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-4px);
-      }
-    }
-
-    @keyframes moonPulse {
-      0%, 100% {
-        transform: translateY(0px);
-      }
-      50% {
-        transform: translateY(-2px);
-      }
-    }
-
-    .owl-hover-group {
-      transform-origin: 244px 160px;
-      animation: owlHover 3.4s ease-in-out infinite;
-    }
-
-    .owl-wing-left-anim {
-      transform-origin: 214px 142px;
-      animation: leftWingFlap 2.4s ease-in-out infinite;
-    }
-
-    .owl-wing-right-anim {
-      transform-origin: 274px 142px;
-      animation: rightWingFlap 2.4s ease-in-out infinite;
-    }
-
-    .moon-group-anim {
-      transform-origin: 495px 132px;
-      animation: moonPulse 4.2s ease-in-out infinite;
     }
 
     .scene-caption-bottom {
@@ -588,26 +530,24 @@
             <path d="M596 226 L598 230 L602 232 L598 234 L596 238 L594 234 L590 232 L594 230 Z" fill="#ffffff"/>
 
             <!-- Lua crescente com anel orbital -->
-            <g class="moon-group-anim">
-              <g transform="translate(495, 132)">
-                <ellipse cx="0" cy="4" rx="88" ry="26" transform="rotate(-24)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-                <path d="M18 -64 A66 66 0 1 0 54 54 A52 52 0 1 1 18 -64 Z" fill="#ffffff"/>
-              </g>
+            <g id="luaOrbita" transform="translate(495, 132)">
+              <ellipse cx="0" cy="4" rx="88" ry="26" transform="rotate(-24)" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
+              <path d="M18 -64 A66 66 0 1 0 54 54 A52 52 0 1 1 18 -64 Z" fill="#ffffff"/>
             </g>
 
-            <!-- Coruja animada -->
-            <g class="owl-hover-group">
+            <!-- Coruja -->
+            <g id="corujaCompleta">
               <!-- Cauda inferior -->
               <polygon points="234,218 254,218 244,274" fill="#ffffff"/>
 
-              <!-- Asa esquerda balançando -->
-              <g class="owl-wing-left-anim">
+              <!-- Asa esquerda -->
+              <g id="asaEsquerda">
                 <path d="M214 132 L116 86 L154 134 L108 130 L148 164 L112 172 L156 192 L132 204 L184 206 L216 184 Z" fill="#ffffff"/>
                 <path d="M138 112 L192 142 M132 148 L192 158 M136 180 L194 172" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
               </g>
 
-              <!-- Asa direita balançando -->
-              <g class="owl-wing-right-anim">
+              <!-- Asa direita -->
+              <g id="asaDireita">
                 <path d="M274 132 L372 86 L334 134 L380 130 L340 164 L376 172 L332 192 L356 204 L304 206 L272 184 Z" fill="#ffffff"/>
                 <path d="M350 112 L296 142 M356 148 L296 158 M352 180 L294 172" stroke="#0746a6" stroke-width="2.4" stroke-linecap="round"/>
               </g>
@@ -772,6 +712,36 @@
         });
       });
 
+      // Balanço suave das asas da coruja junto à lua via requestAnimationFrame
+      const wingLeft = document.getElementById('asaEsquerda');
+      const wingRight = document.getElementById('asaDireita');
+      const owlGroup = document.getElementById('corujaCompleta');
+      const moonGroup = document.getElementById('luaOrbita');
+
+      function animateNightScene(timestamp) {
+        const t = timestamp * 0.0024;
+        const flapAngle = Math.sin(t) * 11;
+        const hoverY = Math.sin(t * 0.7) * 3.5;
+        const moonY = Math.cos(t * 0.6) * 2.5;
+
+        if (wingLeft) {
+          wingLeft.setAttribute('transform', 'rotate(' + (-flapAngle).toFixed(2) + ' 214 142)');
+        }
+        if (wingRight) {
+          wingRight.setAttribute('transform', 'rotate(' + flapAngle.toFixed(2) + ' 274 142)');
+        }
+        if (owlGroup) {
+          owlGroup.setAttribute('transform', 'translate(0 ' + hoverY.toFixed(2) + ')');
+        }
+        if (moonGroup) {
+          moonGroup.setAttribute('transform', 'translate(495 ' + (132 + moonY).toFixed(2) + ')');
+        }
+
+        requestAnimationFrame(animateNightScene);
+      }
+      requestAnimationFrame(animateNightScene);
+
+      // Configuração dos 50 membros com espaço para foto
       const membersData = Array.from({ length: 50 }, function (_, idx) {
         const num = idx + 1;
         const numStr = String(num).padStart(2, '0');
