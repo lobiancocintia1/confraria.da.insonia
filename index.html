@@ -896,7 +896,7 @@
           <div class="details">
             <span class="role">Administrador(a) 01</span>
             <h3 class="name">Paulo Henrique Nunes “PH”</h3>
-            <p class="caption">Comandante Supremo e Fundador da Confraria da Insônia, tem 30 anos e é de Uberaba/MG. Foi ele quem idealizou e fundou a Confraria da Insônia, uma comunidade criada para conectar pessoas, construir amizades e transformar madrugadas em momentos inesquecíveis. PH acredita na união, no respeito, na lealdade e na força das conexões humanas.</p>
+            <p class="caption">Comandante Supremo e Fundador da Confraria da Insônia, tem 30 anos e é de Uberlândia/MG. Foi ele quem idealizou e fundou a Confraria da Insônia, uma comunidade criada para conectar pessoas, construir amizades e transformar madrugadas em momentos inesquecíveis. PH acredita na união, no respeito, na lealdade e na força das conexões humanas.</p>
           </div>
         </article>
 
