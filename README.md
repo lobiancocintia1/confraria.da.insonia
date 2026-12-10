@@ -1795,14 +1795,14 @@
 
         <article class="profile-card" style="width: 100%; max-width: 520px; margin: 0;">
           <div class="details" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
-            <img src="jessconfraria.jpeg" alt="Foto do Admin 2" style="width: 140px !important; height: 140px !important; display: block !important; margin: 0 0 14px 0 !important; align-self: flex-start !important; float: none !important; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
+            <img src="jessconfraria.jpeg" alt="Foto do Admin 4" style="width: 140px; height: 140px; display: block; margin: 0 0 14px 0; object-fit: cover; object-position: 50% 25%; border-radius: 12px;">
             <span class="role">Administrador(a) 04</span>
             <h3 class="name">Nome do Admin 4</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
         </article>
       </div>
-    </section>
+    </section>    
     <section class="page-view" id="page-membros">
       <div class="members-header">
         <div>
