@@ -31,6 +31,7 @@
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
+      overflow-wrap: break-word;
     }
 
     body {
@@ -39,6 +40,8 @@
     }
 
     a { color: inherit; text-decoration: none; }
+
+    img, svg { max-width: 100%; }
 
     .wrap {
       width: min(1240px, 93%);
@@ -586,6 +589,11 @@
       margin: 0 auto 24px;
     }
 
+    .join-box .linha-extra {
+      display: block;
+      margin-top: 4px;
+    }
+
     .join-box .button {
       background: var(--night);
       color: var(--cream);
@@ -672,11 +680,43 @@
       .members-grid { grid-template-columns: repeat(2, 1fr); max-height: none; overflow-y: visible; }
       .whatsapp-box { padding: 32px 20px; }
       .foot { flex-direction: column; align-items: flex-start; }
-       @media (max-width: 760px) {
-  .contato-coruja-dir {
-    display: none;
-  }
-}
+      .contato-coruja-dir { display: none; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { width: 92%; }
+      main { padding: 16px 0 28px; }
+      .brand { font-size: 17px; gap: 9px; }
+      .sigil { width: 32px; height: 32px; font-size: 18px; }
+      .box-btn { font-size: 12px; padding: 10px 8px; }
+      .hero h1 { font-size: clamp(32px, 10vw, 40px); }
+      .hero-copy > p:not(.eyebrow) { font-size: 15px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .actions .button, .actions .button-outline { width: 100%; padding: 13px 16px; font-size: 13px; }
+      .hero-art { height: 300px; min-height: 0; }
+      .coruja-container { width: min(220px, 64%); bottom: 20px; }
+      .coruja-svg { max-height: 220px; }
+      .moon { width: 64px; height: 64px; }
+      .moon:after { width: 60px; height: 60px; left: 13px; top: -6px; }
+      .orbit { width: 124px; height: 42px; }
+      .section-title { font-size: clamp(26px, 8vw, 34px); }
+      .intro-box { padding: 18px; }
+      .intro-copy p { font-size: 15px; line-height: 1.7; }
+      .card { padding: 20px; }
+      .portrait { height: 240px; }
+      .search-box { width: 100%; font-size: 16px; }
+      .members-grid { gap: 10px; }
+      .member-photo { height: 110px; }
+      .member-name { font-size: 14px; }
+      .join-box { padding: 28px 16px; }
+      .join-box h2 { font-size: clamp(28px, 9vw, 36px); }
+      .join-box p { font-size: 15px; line-height: 1.6; }
+      .join-box .button { display: block; width: 100%; padding: 14px 16px; font-size: 13px; text-align: center; }
+      .contato-coruja-solta { width: 110px; }
+      .whatsapp-box { padding: 28px 16px; }
+      .whatsapp-box p { font-size: 15px; line-height: 1.7; }
+      .whatsapp-box .button { display: block; width: 100%; padding: 14px 16px; font-size: 13px; text-align: center; }
+      .foot { align-items: center; text-align: center; }
     }
   </style>
 </head>
@@ -814,7 +854,8 @@
         </div>
       </div>
     </section>
-<section class="page-view" id="page-essencia">
+
+    <section class="page-view" id="page-essencia">
       <p class="eyebrow">02 / Nossa essência</p>
       <h2 class="section-title">Mais que noites em claro. <span>Uma turma de verdade.</span></h2>
       <div class="cards">
@@ -923,7 +964,7 @@
         <div class="join-box">
           <p class="eyebrow" style="color:#4d3c16">Seja bem-vindo(a)!</p>
           <h2>Gostou da nossa vibe?</h2>
-          <p>Este site é a nossa janela para o mundo. Quer falar com o grupo? Clique no botão abaixo.</p>
+          <p>Este site é a nossa janela para o mundo. Quer falar com o grupo?<span class="linha-extra">Clique no botão abaixo.</span></p>
           <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=confrariadainsonia@gmail.com&amp;su=Oi%2C%20Confraria%20da%20Ins%C3%B4nia" target="_blank" rel="noopener noreferrer">Escreva para a Confraria ↗</a>
         </div>
 
