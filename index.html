@@ -921,9 +921,9 @@
         </div>
 
         <div class="join-box">
-          <p class="eyebrow" style="color:#4d3c16">Chegue mais</p>
+          <p class="eyebrow" style="color:#4d3c16">Seja bem-vindo(a)!</p>
           <h2>Gostou da nossa vibe?</h2>
-          <p>Este site é a nossa janela para o mundo. Quer conhecer melhor a Confraria ou falar com o grupo? Em breve colocaremos aqui o link oficial de convite.</p>
+          <p>Este site é a nossa janela para o mundo. Quer falar com o grupo? Clique no botão abaixo.</p>
           <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=confrariadainsonia@gmail.com&amp;su=Oi%2C%20Confraria%20da%20Ins%C3%B4nia" target="_blank" rel="noopener noreferrer">Escreva para a Confraria ↗</a>
         </div>
 
