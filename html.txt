@@ -924,7 +924,7 @@
           <p class="eyebrow" style="color:#4d3c16">Chegue mais</p>
           <h2>Gostou da nossa vibe?</h2>
           <p>Este site é a nossa janela para o mundo. Quer conhecer melhor a Confraria ou falar com o grupo? Em breve colocaremos aqui o link oficial de convite.</p>
-          <a class="button" href="mailto:confrariadainsomnia@email.com?subject=Oi%2C%20Confraria%20da%20Ins%C3%B4nia">Escreva para a Confraria ↗</a>
+          <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=confrariadainsonia@gmail.com&amp;su=Oi%2C%20Confraria%20da%20Ins%C3%B4nia" target="_blank" rel="noopener noreferrer">Escreva para a Confraria ↗</a>
         </div>
 
         <div class="contato-coruja-solta contato-coruja-dir coruja-mobile-ocultar" aria-hidden="true">
@@ -940,7 +940,7 @@
         <p class="eyebrow">Comunidade no WhatsApp</p>
         <h2>Grupo <em>Confraria da Insônia</em></h2>
         <p>O grupo Confraria da Insônia no WhatsApp é o nosso ponto de encontro para boas conversas, risadas na madrugada e amizades que não têm hora. Convidamos pessoas de todo o Brasil — e até de fora do Brasil — que curtem essa vibe a virem fazer parte da nossa turma!</p>
-        <a class="button" href="https://chat.whatsapp.com/SEU_LINK_DO_GRUPO" target="_blank" rel="noopener noreferrer">Entrar no Grupo Confraria da Insônia ↗</a>
+        <a class="button" href="https://chat.whatsapp.com/BuctCVbQfQw43AZLnlgg28?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Entrar no Grupo Confraria da Insônia ↗</a>
       </div>
     </section>
   </main>
