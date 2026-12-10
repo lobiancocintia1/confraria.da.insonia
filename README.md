@@ -2003,6 +2003,7 @@
           </div>
         </article>
       </div>
+    </section>      </div>
     </section>
     <section class="page-view" id="page-membros">
       <div class="members-header">
