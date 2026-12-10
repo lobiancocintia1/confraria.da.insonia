@@ -886,24 +886,17 @@
       <div class="admins-grid">
         <article class="profile-card">
           <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 1</span>
-            </div>
-          </div>
+  <img src="phconfraria.jpeg" alt="Foto do Administrador 1">
+         </div>
           <div class="details">
             <span class="role">Administrador(a) 01</span>
             <h3 class="name">Nome do Admin 1</h3>
             <p class="caption">Legenda curta sobre este administrador e sua participação na Confraria.</p>
           </div>
         </article>
-
         <article class="profile-card">
           <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 2</span>
-            </div>
+  <img src="carolconfraria.jpeg" alt="Foto do Administrador 2">
           </div>
           <div class="details">
             <span class="role">Administrador(a) 02</span>
@@ -914,10 +907,7 @@
 
         <article class="profile-card">
           <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 3</span>
-            </div>
+  <img src="theoconfraria.jpeg" alt="Foto do Administrador 3">
           </div>
           <div class="details">
             <span class="role">Administrador(a) 03</span>
@@ -928,10 +918,7 @@
 
         <article class="profile-card">
           <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 4</span>
-            </div>
+  <img src="jessconfraria.jpeg" alt="Foto do Administrador 4">
           </div>
           <div class="details">
             <span class="role">Administrador(a) 04</span>
