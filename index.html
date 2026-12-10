@@ -1767,11 +1767,6 @@
       <h2 class="section-title">Os 4 Administradores das <em>madrugadas.</em></h2>
       <div class="admins-grid">
         <article class="profile-card">
-          <div class="portrait">
-            <div class="portrait-placeholder">
-              <span class="moon-icon">☾</span>
-              <span>Foto Admin 1</span>
-            </div>
           </div>
           <div class="details">
           <img src="phconfraria.jpeg" alt="Foto do Admin 1" width="120" height="120">
