@@ -906,7 +906,7 @@
     <section class="page-view" id="page-atividades">
       <p class="eyebrow">Nossa Semana</p>
       <h2 class="section-title activities-title">Atividades Semanais da <span>Confraria</span></h2>
-      <p class="activities-intro">Dinâmicas e boas conversas - confira o que movimenta a Confraria durante a semana:</p>
+      <p class="activities-intro">Dinâmicas e boas conversas - confira o que movimenta a Confraria.</p>
       <!-- Para editar: troque "Atividade a definir" pelo nome e "Descrição da atividade." pela explicação de cada atividade. -->
       <div class="activities-grid">
         <article class="activity-card">
