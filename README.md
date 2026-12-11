@@ -493,6 +493,7 @@
 
     .activities-title { color: #fff; }
     .activities-title span { color: var(--gold); }
+    .activities-intro { color: #c5ccd6; font: 16px/1.7 var(--serif); max-width: 720px; margin: -6px 0 24px; }
 
     .activities-grid {
       display: grid;
@@ -906,6 +907,7 @@
     <section class="page-view" id="page-atividades">
       <p class="eyebrow">Nossa Semana</p>
       <h2 class="section-title activities-title">Atividades Semanais da <span>Confraria</span></h2>
+      <p class="activities-intro">Dinâmicas e boas conversas: confira o que movimenta a Confraria a cada dia da semana.</p>
       <!-- Para editar: troque "Atividade a definir" pelo nome e "Descrição da atividade." pela explicação de cada dia. -->
       <div class="activities-grid">
         <article class="activity-card">
