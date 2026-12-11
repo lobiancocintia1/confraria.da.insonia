@@ -491,67 +491,25 @@
     .name { font: 400 20px var(--serif); margin: 6px 0 8px; }
     .caption { font: 13px/1.6 var(--serif); color: var(--muted); margin: 0; }
 
-    .members-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+    .activities-title { color: #fff; }
+    .activities-title span { color: var(--gold); }
 
-    .search-box {
-      padding: 12px 15px;
-      border-radius: 6px;
-      border: 1px solid #d7b56d66;
-      background: #0d1f38;
-      color: var(--cream);
-      font-size: 14px;
-      width: min(320px, 100%);
-      outline: none;
-    }
-
-    .search-box:focus { border-color: var(--gold); }
-
-    .members-grid {
+    .activities-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 14px;
-      max-height: 62vh;
-      overflow-y: auto;
-      padding-right: 4px;
-      -webkit-overflow-scrolling: touch;
     }
 
-    .member-card {
+    .activity-card {
       border: 1px solid #ffffff1f;
       background: #ffffff06;
       border-radius: 8px;
-      padding: 10px;
+      padding: 18px;
     }
 
-    .member-photo {
-      height: 135px;
-      border-radius: 5px;
-      background: radial-gradient(circle at 50% 35%, #1d3c61, #0c1c33);
-      display: grid;
-      place-items: center;
-      text-align: center;
-      color: #d7b56dcc;
-      font-size: 11px;
-      overflow: hidden;
-    }
-
-    .member-photo img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .member-info { padding-top: 10px; }
-    .member-num { color: var(--gold); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; }
-    .member-name { font: 600 15px var(--serif); margin: 4px 0; color: var(--cream); }
-    .member-caption { font: 12px/1.5 var(--serif); color: var(--muted); margin: 0; }
+    .activity-day { color: var(--gold); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+    .activity-name { font: 600 17px var(--serif); margin: 6px 0; color: var(--cream); }
+    .activity-caption { font: 13px/1.55 var(--serif); color: var(--muted); margin: 0; }
 
     .contato-stage {
       position: relative;
@@ -654,7 +612,6 @@
       .coruja-container { width: min(300px, 66%); max-height: 75%; left: 2%; bottom: 16px; }
       .coruja-svg { max-height: 295px; }
       .contato-coruja-solta { width: clamp(96px, 14vw, 150px); }
-      .members-grid { grid-template-columns: repeat(3, 1fr); }
     }
 
     @media (max-width: 760px) {
@@ -684,7 +641,6 @@
       .profile-card { flex-direction: column; align-items: stretch; gap: 0; padding: 12px; }
       .profile-card .details { padding: 14px 6px 6px; }
       .portrait { flex: none; width: 100%; height: 380px; }
-      .members-grid { grid-template-columns: repeat(2, 1fr); max-height: none; overflow-y: visible; }
       .whatsapp-box { padding: 32px 20px; }
       .foot { flex-direction: column; align-items: flex-start; }
       .contato-coruja-dir { display: none; }
@@ -711,10 +667,6 @@
       .intro-copy p { font-size: 15px; line-height: 1.7; }
       .card { padding: 20px; }
       .portrait { height: 340px; }
-      .search-box { width: 100%; font-size: 16px; }
-      .members-grid { gap: 10px; }
-      .member-photo { height: 110px; }
-      .member-name { font-size: 14px; }
       .join-box { padding: 28px 16px; }
       .join-box h2 { font-size: clamp(28px, 9vw, 36px); }
       .join-box p { font-size: 15px; line-height: 1.6; }
@@ -800,7 +752,7 @@
         <button type="button" class="box-btn" data-target="historia">Nossa História</button>
         <button type="button" class="box-btn" data-target="essencia">Nossa Essência</button>
         <button type="button" class="box-btn" data-target="administradores">Administradores</button>
-        <button type="button" class="box-btn" data-target="membros">Membros (50)</button>
+        <button type="button" class="box-btn" data-target="atividades">Atividades Semanais</button>
         <button type="button" class="box-btn" data-target="contato">Fale com a gente</button>
       </div>
       <div class="nav-extra-row">
@@ -818,7 +770,7 @@
           <p>Uma turma que começou numa conversa de WhatsApp e descobriu que algumas amizades deixam qualquer madrugada mais leve.</p>
           <div class="actions">
             <button type="button" class="button" data-target="historia">Conheça a Confraria →</button>
-            <button type="button" class="button-outline" data-target="membros">Ver os 50 Membros</button>
+            <button type="button" class="button-outline" data-target="atividades">Ver Atividades Semanais</button>
           </div>
         </div>
 
@@ -951,15 +903,47 @@
       </div>
     </section>
 
-    <section class="page-view" id="page-membros">
-      <div class="members-header">
-        <div>
-          <p class="eyebrow">Nossa Turma</p>
-          <h2 class="section-title" style="margin-bottom:0">Membros da <em>Confraria</em> (50)</h2>
-        </div>
-        <input class="search-box" type="text" id="buscaMembro" placeholder="Buscar membro por número ou nome...">
+    <section class="page-view" id="page-atividades">
+      <p class="eyebrow">Nossa Semana</p>
+      <h2 class="section-title activities-title">Atividades Semanais da <span>Confraria</span></h2>
+      <!-- Para editar: troque "Atividade a definir" pelo nome e "Descrição da atividade." pela explicação de cada dia. -->
+      <div class="activities-grid">
+        <article class="activity-card">
+          <div class="activity-day">Segunda-feira</div>
+          <h3 class="activity-name">Atividade a definir</h3>
+          <p class="activity-caption">Descrição da atividade.</p>
+        </article>
+        <article class="activity-card">
+          <div class="activity-day">Terça-feira</div>
+          <h3 class="activity-name">Atividade a definir</h3>
+          <p class="activity-caption">Descrição da atividade.</p>
+        </article>
+        <article class="activity-card">
+          <div class="activity-day">Quarta-feira</div>
+          <h3 class="activity-name">Atividade a definir</h3>
+          <p class="activity-caption">Descrição da atividade.</p>
+        </article>
+        <article class="activity-card">
+          <div class="activity-day">Quinta-feira</div>
+          <h3 class="activity-name">Atividade a definir</h3>
+          <p class="activity-caption">Descrição da atividade.</p>
+        </article>
+        <article class="activity-card">
+          <div class="activity-day">Sexta-feira</div>
+          <h3 class="activity-name">Atividade a definir</h3>
+          <p class="activity-caption">Descrição da atividade.</p>
+        </article>
+        <article class="activity-card">
+          <div class="activity-day">Sábado</div>
+          <h3 class="activity-name">Atividade a definir</h3>
+          <p class="activity-caption">Descrição da atividade.</p>
+        </article>
+        <article class="activity-card">
+          <div class="activity-day">Domingo</div>
+          <h3 class="activity-name">Atividade a definir</h3>
+          <p class="activity-caption">Descrição da atividade.</p>
+        </article>
       </div>
-      <div class="members-grid" id="listaMembros"></div>
     </section>
 
     <section class="page-view" id="page-contato">
@@ -1006,51 +990,6 @@
 
   <script>
     (function () {
-      const membros = Array.from({ length: 50 }, function (_, i) {
-        const num = String(i + 1).padStart(2, '0');
-        return {
-          numero: num,
-          nome: 'Membro ' + num,
-          legenda: 'Legenda do membro ' + num + ' da Confraria.',
-          foto: ''
-        };
-      });
-
-      function renderizarMembros(lista) {
-        const container = document.getElementById('listaMembros');
-        if (!container) return;
-
-        container.innerHTML = lista.map(function (m) {
-          const fotoHtml = m.foto
-            ? '<img src="' + m.foto + '" alt="Foto de ' + m.nome + '">'
-            : '<div>☾<br>Foto Membro ' + m.numero + '</div>';
-
-          return (
-            '<article class="member-card">' +
-              '<div class="member-photo">' + fotoHtml + '</div>' +
-              '<div class="member-info">' +
-                '<div class="member-num">Membro #' + m.numero + '</div>' +
-                '<h3 class="member-name">' + m.nome + '</h3>' +
-                '<p class="member-caption">' + m.legenda + '</p>' +
-              '</div>' +
-            '</article>'
-          );
-        }).join('');
-      }
-
-      function filtrarMembros() {
-        const input = document.getElementById('buscaMembro');
-        const termo = input ? input.value.toLowerCase().trim() : '';
-        const filtrados = membros.filter(function (m) {
-          return (
-            m.nome.toLowerCase().indexOf(termo) !== -1 ||
-            m.numero.indexOf(termo) !== -1 ||
-            m.legenda.toLowerCase().indexOf(termo) !== -1
-          );
-        });
-        renderizarMembros(filtrados);
-      }
-
       function abrirPagina(nomePagina) {
         if (!nomePagina) return;
 
@@ -1078,12 +1017,6 @@
         });
       });
 
-      const buscaInput = document.getElementById('buscaMembro');
-      if (buscaInput) {
-        buscaInput.addEventListener('input', filtrarMembros);
-      }
-
-      renderizarMembros(membros);
     })();
   </script>
 </body>
