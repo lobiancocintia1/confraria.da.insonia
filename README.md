@@ -357,8 +357,8 @@
 
     .intro-box {
       display: grid;
-      grid-template-columns: 0.78fr 1.22fr;
-      gap: 32px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 40px;
       align-items: center;
       background: #ffffff05;
       border: 1px solid #ffffff1a;
@@ -375,8 +375,8 @@
 
     .history-owl-box {
       width: 100%;
-      max-width: 310px;
-      padding: 16px 14px 12px;
+      max-width: 440px;
+      padding: 20px 18px 16px;
       border-radius: 12px;
       border: 1px solid #d7b56d3d;
       background: radial-gradient(circle at 50% 25%, #19375c 0%, #0d2039 68%, #081629 100%);
@@ -395,7 +395,7 @@
       margin: 12px 0 18px;
     }
 
-    .history-signature { color: var(--gold); font-style: italic; margin-top: -6px; }
+    .intro-copy .history-signature { color: var(--gold); font-style: italic; margin-top: -6px; }
 
     .section-title span, .section-title em {
       color: var(--gold);
@@ -675,7 +675,7 @@
       .orbit { width: 156px; height: 52px; right: 0; top: 7.5%; }
       .art-note { right: 12px; bottom: 8px; font-size: 11px; }
       .intro-box { grid-template-columns: 1fr; padding: 22px; gap: 18px; }
-      .history-owl-box { max-width: 240px; }
+      .history-owl-box { max-width: min(340px, 100%); }
       .contato-stage { flex-direction: column; align-items: center; gap: 16px; }
       .join-box { order: -1; width: 100%; padding: 32px 18px; }
       .contato-coruja-solta { width: 135px; }
@@ -855,7 +855,7 @@
           <h2 class="section-title" style="color:#fff">UMA IDEIA QUE SE TORNOU <span>UMA CONFRARIA.</span></h2>
           <p>A Confraria da Insônia nasceu de uma iniciativa que Paulo Henrique, mais conhecido como PH, compartilhou no Threads: criar um espaço para reunir pessoas que vivem a madrugada de um jeito diferente.</p>
           <p>O que começou com uma publicação e uma ideia ganhou vida no WhatsApp. Pessoas que talvez nunca se conhecessem passaram a compartilhar histórias, risadas, conversas e momentos especiais.</p>
-          <p>“Hoje, somos mais do que um grupo. Somos uma comunidade construída com participação, amizade e pertencimento. Porque grandes histórias também começam com uma simples ideia.<br>A madrugada é nossa!” 🦉</p>
+          <p>“Hoje, somos mais do que um grupo. Somos uma comunidade construída com participação, amizade e pertencimento. Porque grandes histórias também começam com uma simples ideia. A madrugada é nossa!” 🦉</p>
           <p class="history-signature">— Paulo Henrique Nunes</p>
           <div class="actions">
             <button type="button" class="button" data-target="essencia">Próxima: Nossa Essência →</button>
