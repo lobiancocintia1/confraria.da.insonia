@@ -918,7 +918,7 @@
           <div class="details">
             <span class="role">Administrador(a) 03</span>
             <h3 class="name">Matheo Giovanni “Theo”</h3>
-            <p class="caption">É de São Bernardo do Campo/SP, tem 27 anos, é visível o seu espírito acolhedor, aconselhador, é responsável pelas dinâmicas do grupo. Gosta de colecionar coisas e é fã do Harry Potter.</p>
+            <p class="caption">Tem 27 anos e é de São Bernardo do Campo/SP. Acolhedor e sempre pronto a dar um bom conselho, é o responsável pelas dinâmicas do grupo. Gosta de colecionar coisas e é um apaixonado por futebol!</p>
           </div>
         </article>
 
@@ -941,7 +941,7 @@
           <div class="details">
             <span class="role">Administrador(a) 05</span>
             <h3 class="name">Cíntia Lo Bianco “Cindy”</h3>
-            <p class="caption">É a desenvolvedora web - ainda em formação - do grupo. Carioca, tem 47 anos, mas parece que tem 30, rsrs. Tem a alma e o coração jovens, cursa Gestão da Tecnologia da Informação - ela gosta de criar algumas coisas rs, apesar de sempre se considerar da área de Humanas e se aproximar da área social. Gosta muito de escrever, já participou de concurso literário e possui duas crônicas publicadas em uma antologia chamada Cronicidades. Sensível e sempre pronta a ajudar, é incorrigivelmente romântica, mas aprendeu a ser prática — afinal, o tempo passa rápido.</p>
+            <p class="caption">É a desenvolvedora web - ainda em formação - do grupo. Carioca, tem 47 anos, mas parece que tem 30, rsrs. Tem a alma e o coração jovens, curte rock, cursa Gestão da Tecnologia da Informação - ela gosta de criar algumas coisas rs, apesar de sempre se considerar da área de Humanas e se aproximar da área social. Gosta muito de escrever, já participou de concurso literário e possui duas crônicas publicadas em uma antologia chamada Cronicidades. Sensível e sempre pronta a ajudar, é incorrigivelmente romântica, mas aprendeu a ser prática — afinal, o tempo passa rápido.</p>
           </div>
         </article>
       </div>
