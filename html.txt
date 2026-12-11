@@ -395,6 +395,8 @@
       margin: 12px 0 18px;
     }
 
+    .history-signature { color: var(--gold); font-style: italic; margin-top: -6px; }
+
     .section-title span, .section-title em {
       color: var(--gold);
       font-style: italic;
@@ -850,9 +852,11 @@
           </div>
         </div>
         <div class="intro-copy">
-          <h2 class="section-title">Uma mensagem virou grupo.<br><span>O grupo virou amizade.</span></h2>
-          <p>A Confraria da Insônia nasceu entre amigos no WhatsApp: papo que atravessa a noite, piadas que só a gente entende e aquela presença que faz diferença mesmo à distância.</p>
-          <p>Criamos este espaço para dar mais visibilidade à nossa turma e compartilhar um pouco do que nos conecta. Porque amizade boa merece ser celebrada — de dia, de noite e em qualquer lugar.</p>
+          <h2 class="section-title" style="color:#fff">UMA IDEIA QUE SE TORNOU <span>UMA CONFRARIA.</span></h2>
+          <p>A Confraria da Insônia nasceu de uma iniciativa que Paulo Henrique, mais conhecido como PH, compartilhou no Threads: criar um espaço para reunir pessoas que vivem a madrugada de um jeito diferente.</p>
+          <p>O que começou com uma publicação e uma ideia ganhou vida no WhatsApp. Pessoas que talvez nunca se conhecessem passaram a compartilhar histórias, risadas, conversas e momentos especiais.</p>
+          <p>“Hoje, somos mais do que um grupo. Somos uma comunidade construída com participação, amizade e pertencimento. Porque grandes histórias também começam com uma simples ideia.<br>A madrugada é nossa!” 🦉</p>
+          <p class="history-signature">— Paulo Henrique Nunes</p>
           <div class="actions">
             <button type="button" class="button" data-target="essencia">Próxima: Nossa Essência →</button>
           </div>
