@@ -508,8 +508,7 @@
       padding: 18px;
     }
 
-    .activity-day { color: var(--gold); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
-    .activity-name { font: 600 17px var(--serif); margin: 6px 0; color: var(--cream); }
+    .activity-name { font: 600 17px var(--serif); margin: 0 0 6px; color: var(--cream); }
     .activity-caption { font: 13px/1.55 var(--serif); color: var(--muted); margin: 0; }
 
     .contato-stage {
@@ -907,41 +906,34 @@
     <section class="page-view" id="page-atividades">
       <p class="eyebrow">Nossa Semana</p>
       <h2 class="section-title activities-title">Atividades Semanais da <span>Confraria</span></h2>
-      <p class="activities-intro">Dinâmicas e boas conversas: confira o que movimenta a Confraria a cada dia da semana.</p>
-      <!-- Para editar: troque "Atividade a definir" pelo nome e "Descrição da atividade." pela explicação de cada dia. -->
+      <p class="activities-intro">Dinâmicas e boas conversas - confira o que movimenta a Confraria durante a semana:</p>
+      <!-- Para editar: troque "Atividade a definir" pelo nome e "Descrição da atividade." pela explicação de cada atividade. -->
       <div class="activities-grid">
         <article class="activity-card">
-          <div class="activity-day">Segunda-feira</div>
           <h3 class="activity-name">Atividade a definir</h3>
           <p class="activity-caption">Descrição da atividade.</p>
         </article>
         <article class="activity-card">
-          <div class="activity-day">Terça-feira</div>
           <h3 class="activity-name">Atividade a definir</h3>
           <p class="activity-caption">Descrição da atividade.</p>
         </article>
         <article class="activity-card">
-          <div class="activity-day">Quarta-feira</div>
           <h3 class="activity-name">Atividade a definir</h3>
           <p class="activity-caption">Descrição da atividade.</p>
         </article>
         <article class="activity-card">
-          <div class="activity-day">Quinta-feira</div>
           <h3 class="activity-name">Atividade a definir</h3>
           <p class="activity-caption">Descrição da atividade.</p>
         </article>
         <article class="activity-card">
-          <div class="activity-day">Sexta-feira</div>
           <h3 class="activity-name">Atividade a definir</h3>
           <p class="activity-caption">Descrição da atividade.</p>
         </article>
         <article class="activity-card">
-          <div class="activity-day">Sábado</div>
           <h3 class="activity-name">Atividade a definir</h3>
           <p class="activity-caption">Descrição da atividade.</p>
         </article>
         <article class="activity-card">
-          <div class="activity-day">Domingo</div>
           <h3 class="activity-name">Atividade a definir</h3>
           <p class="activity-caption">Descrição da atividade.</p>
         </article>
