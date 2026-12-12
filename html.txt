@@ -598,6 +598,37 @@
       margin: 0 auto;
     }
 
+    /* Corujinhas da página Grupo WhatsApp */
+    .wa-cena { display: flex; align-items: center; justify-content: center; gap: clamp(20px, 3vw, 48px); }
+    .wa-cena .whatsapp-box { flex: 1 1 760px; min-width: 0; margin: 0; }
+    .coruja { flex: 0 0 auto; width: clamp(80px, 8vw, 112px); pointer-events: none; }
+    .coruja-svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 6px 10px #0006); }
+    .coruja-voo { animation: coruja-flutua 4.6s ease-in-out infinite; }
+    .coruja-dir .coruja-voo { animation-delay: -2.3s; animation-duration: 5.2s; }
+    .coruja-asa { transform-box: fill-box; animation: coruja-asa-e 1.8s ease-in-out infinite; }
+    .coruja-asa-e { transform-origin: 100% 10%; }
+    .coruja-asa-d { transform-origin: 0% 10%; animation-name: coruja-asa-d; }
+    .coruja-dir .coruja-asa { animation-delay: -0.9s; }
+    .coruja-olhos { transform-box: fill-box; transform-origin: center; animation: coruja-pisca 5s infinite; }
+    .coruja-dir .coruja-olhos { animation-delay: -2.5s; }
+    .coruja-celular { display: none; }
+    @keyframes coruja-flutua {
+      0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+      25% { transform: translate(6px, -10px) rotate(2deg); }
+      50% { transform: translate(0, -16px) rotate(3deg); }
+      75% { transform: translate(-6px, -8px) rotate(-2deg); }
+    }
+    @keyframes coruja-asa-e { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(14deg); } }
+    @keyframes coruja-asa-d { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-14deg); } }
+    @keyframes coruja-pisca { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @media (max-width: 900px) {
+      .coruja-esq, .coruja-dir { display: none; }
+      .coruja-celular { display: block; width: 92px; margin: 28px auto 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .coruja-voo, .coruja-asa, .coruja-olhos { animation: none; }
+    }
+
     .whatsapp-box h2 {
       font: 400 clamp(30px, 4.8vw, 50px)/1.12 var(--serif);
       margin: 14px 0 16px;
@@ -1140,12 +1171,50 @@
     </section>
 
     <section class="page-view" id="page-whatsapp">
+      <div class="wa-cena">
+      <div class="coruja coruja-esq" aria-hidden="true"><div class="coruja-voo"><svg viewBox="0 0 120 140" class="coruja-svg">
+          <g class="coruja-asa coruja-asa-e"><path d="M30 62 C8 72 8 104 26 118 C30 100 34 84 38 70 Z" fill="#8a6430"/><path d="M26 82 C18 92 18 104 24 112" stroke="#d7b56d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+          <g class="coruja-asa coruja-asa-d"><path d="M90 62 C112 72 112 104 94 118 C90 100 86 84 82 70 Z" fill="#8a6430"/><path d="M94 82 C102 92 102 104 96 112" stroke="#d7b56d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+          <path d="M36 44 L30 12 L56 32 Z M84 44 L90 12 L64 32 Z" fill="#9c7432"/>
+          <ellipse cx="60" cy="78" rx="34" ry="50" fill="#b38a45"/>
+          <ellipse cx="60" cy="92" rx="22" ry="30" fill="#f3e3b8"/>
+          <path d="M50 86 q4 4 8 0 M62 86 q4 4 8 0 M45 98 q4 4 8 0 M56 98 q4 4 8 0 M67 98 q4 4 8 0" stroke="#c9a35a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="45" cy="50" r="15" fill="#f8efd7"/><circle cx="75" cy="50" r="15" fill="#f8efd7"/>
+          <g class="coruja-olhos"><circle cx="46" cy="51" r="8" fill="#14243d"/><circle cx="74" cy="51" r="8" fill="#14243d"/><circle cx="49" cy="48" r="2.6" fill="#fff"/><circle cx="77" cy="48" r="2.6" fill="#fff"/></g>
+          <path d="M55 60 L65 60 L60 70 Z" fill="#e0a43a"/>
+          <path d="M48 126 l-4 8 M52 127 v8 M56 126 l4 8 M64 126 l-4 8 M68 127 v8 M72 126 l4 8" stroke="#e0a43a" stroke-width="3" stroke-linecap="round"/>
+        </svg></div></div>
       <div class="whatsapp-box">
         <p class="eyebrow">Comunidade no WhatsApp</p>
         <h2>Grupo <em>Confraria da Insônia</em></h2>
         <p>O grupo Confraria da Insônia no WhatsApp é o nosso ponto de encontro para boas conversas, risadas na madrugada e amizades que não têm hora. Convidamos pessoas de todo o Brasil — e até de fora do Brasil — que curtem essa vibe a virem fazer parte da nossa turma!</p>
         <a class="button" href="https://chat.whatsapp.com/BuctCVbQfQw43AZLnlgg28?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Entrar no Grupo Confraria da Insônia ↗</a>
       </div>
+      <div class="coruja coruja-dir" aria-hidden="true"><div class="coruja-voo"><svg viewBox="0 0 120 140" class="coruja-svg">
+          <g class="coruja-asa coruja-asa-e"><path d="M30 62 C8 72 8 104 26 118 C30 100 34 84 38 70 Z" fill="#8a6430"/><path d="M26 82 C18 92 18 104 24 112" stroke="#d7b56d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+          <g class="coruja-asa coruja-asa-d"><path d="M90 62 C112 72 112 104 94 118 C90 100 86 84 82 70 Z" fill="#8a6430"/><path d="M94 82 C102 92 102 104 96 112" stroke="#d7b56d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+          <path d="M36 44 L30 12 L56 32 Z M84 44 L90 12 L64 32 Z" fill="#9c7432"/>
+          <ellipse cx="60" cy="78" rx="34" ry="50" fill="#b38a45"/>
+          <ellipse cx="60" cy="92" rx="22" ry="30" fill="#f3e3b8"/>
+          <path d="M50 86 q4 4 8 0 M62 86 q4 4 8 0 M45 98 q4 4 8 0 M56 98 q4 4 8 0 M67 98 q4 4 8 0" stroke="#c9a35a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="45" cy="50" r="15" fill="#f8efd7"/><circle cx="75" cy="50" r="15" fill="#f8efd7"/>
+          <g class="coruja-olhos"><circle cx="46" cy="51" r="8" fill="#14243d"/><circle cx="74" cy="51" r="8" fill="#14243d"/><circle cx="49" cy="48" r="2.6" fill="#fff"/><circle cx="77" cy="48" r="2.6" fill="#fff"/></g>
+          <path d="M55 60 L65 60 L60 70 Z" fill="#e0a43a"/>
+          <path d="M48 126 l-4 8 M52 127 v8 M56 126 l4 8 M64 126 l-4 8 M68 127 v8 M72 126 l4 8" stroke="#e0a43a" stroke-width="3" stroke-linecap="round"/>
+        </svg></div></div>
+      </div>
+      <div class="coruja coruja-celular" aria-hidden="true"><div class="coruja-voo"><svg viewBox="0 0 120 140" class="coruja-svg">
+          <g class="coruja-asa coruja-asa-e"><path d="M30 62 C8 72 8 104 26 118 C30 100 34 84 38 70 Z" fill="#8a6430"/><path d="M26 82 C18 92 18 104 24 112" stroke="#d7b56d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+          <g class="coruja-asa coruja-asa-d"><path d="M90 62 C112 72 112 104 94 118 C90 100 86 84 82 70 Z" fill="#8a6430"/><path d="M94 82 C102 92 102 104 96 112" stroke="#d7b56d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
+          <path d="M36 44 L30 12 L56 32 Z M84 44 L90 12 L64 32 Z" fill="#9c7432"/>
+          <ellipse cx="60" cy="78" rx="34" ry="50" fill="#b38a45"/>
+          <ellipse cx="60" cy="92" rx="22" ry="30" fill="#f3e3b8"/>
+          <path d="M50 86 q4 4 8 0 M62 86 q4 4 8 0 M45 98 q4 4 8 0 M56 98 q4 4 8 0 M67 98 q4 4 8 0" stroke="#c9a35a" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="45" cy="50" r="15" fill="#f8efd7"/><circle cx="75" cy="50" r="15" fill="#f8efd7"/>
+          <g class="coruja-olhos"><circle cx="46" cy="51" r="8" fill="#14243d"/><circle cx="74" cy="51" r="8" fill="#14243d"/><circle cx="49" cy="48" r="2.6" fill="#fff"/><circle cx="77" cy="48" r="2.6" fill="#fff"/></g>
+          <path d="M55 60 L65 60 L60 70 Z" fill="#e0a43a"/>
+          <path d="M48 126 l-4 8 M52 127 v8 M56 126 l4 8 M64 126 l-4 8 M68 127 v8 M72 126 l4 8" stroke="#e0a43a" stroke-width="3" stroke-linecap="round"/>
+        </svg></div></div>
     </section>
   </main>
 
