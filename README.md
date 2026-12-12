@@ -1005,6 +1005,13 @@
             <p class="activity-caption">A Confraria traz uma atividade que esquenta os motores nas noites do grupo! São as Mensagens Anônimas! Sabe aquele elogio que você morre de vergonha de mandar, aquela zoeira de sempre ou um recado para alguém específico? Nesta atividade o seu disfarce está garantido! Regra do jogo: Cite ou marque a pessoa específica ou fale para todos (nada de mensagem solta sem destino!). Soltem o verbo e mandem suas mensagens!</p>
           </div>
         </article>
+        <article class="activity-card">
+          <img class="activity-img" src="arte4confraria.jpeg" alt="Arte da atividade Adivinhação por Emojis da Confraria da Insônia" width="400" height="418" loading="lazy">
+          <div class="activity-text">
+            <h3 class="activity-name">Adivinhação por Emojis</h3>
+            <p class="activity-caption">Hora de colocar a cabeça para funcionar! Na Adivinhação por Emojis, uma fileira de carinhas esconde uma música ou um filme, e cabe à galera desvendar o mistério. 🤔🎬🎵 Os temas são Músicas ou Filmes e a brincadeira começa às 8 e meia da noite. Regras do jogo: 1- Um participante por vez coloca os emojis para o resto adivinhar. 2- Os demais têm que descobrir qual é a música ou o filme! 3- Quem acertar ganha um ponto! Prepare-se para testar seu conhecimento e se divertir muito!</p>
+          </div>
+        </article>
       </div>
     </section>
 
