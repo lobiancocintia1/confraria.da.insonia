@@ -758,7 +758,53 @@
       .whatsapp-box .button { display: block; width: 100%; padding: 14px 16px; font-size: 13px; text-align: center; }
       .foot { align-items: center; text-align: center; }
     }
+
+    /* Tema claro: ativado pelo botão "Fundo claro / Fundo escuro" no menu. As ilustrações noturnas continuam escuras. */
+    .tema-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .nav-extra-row { gap: 7px; flex-wrap: wrap; }
+    html.tema-claro {
+      --night: #f5efe2;
+      --cream: #14243d;
+      --muted: #566070;
+      --gold: #9c7430;
+    }
+    html.tema-claro .topbar { border-bottom-color: #14243d22; }
+    html.tema-claro .box-btn { background: #ffffff; border-color: #9c743099; color: #14243d; }
+    html.tema-claro .box-btn:hover { background: #efe6d2; color: #7a5a22; border-color: #9c7430; }
+    html.tema-claro .box-btn.active { background: #9c7430; color: #ffffff; border-color: #9c7430; }
+    html.tema-claro .sigil { border-color: #9c7430; color: #9c7430; }
+    html.tema-claro .button { color: #ffffff; }
+    html.tema-claro .join-box { color: #ffffff; }
+    html.tema-claro .join-box .button { background: #ffffff; color: #14243d; }
+    html.tema-claro .hero-copy > p:not(.eyebrow),
+    html.tema-claro .intro-copy p,
+    html.tema-claro .activities-intro,
+    html.tema-claro .activity-caption,
+    html.tema-claro .sugestoes-intro,
+    html.tema-claro .tipo-opcoes label,
+    html.tema-claro .whatsapp-box p { color: #3d4757; }
+    html.tema-claro .intro-copy .history-signature { color: #9c7430; }
+    html.tema-claro .activities-title,
+    html.tema-claro .section-title[style*="color:#fff"] { color: #14243d !important; }
+    html.tema-claro .intro-box,
+    html.tema-claro .card,
+    html.tema-claro .profile-card,
+    html.tema-claro .activity-card,
+    html.tema-claro .whatsapp-box { background: #ffffffb3; border-color: #14243d1f; }
+    html.tema-claro .sugestoes-form { background: #ffffff; border-color: #9c743055; }
+    html.tema-claro .campo input,
+    html.tema-claro .campo select,
+    html.tema-claro .campo textarea { background: #fbf8f1; border-color: #14243d33; color: #14243d; }
+    html.tema-claro .sugestoes-erro { color: #b3261e; }
+    html.tema-claro .sugestoes-ok { color: #1e7a35; }
+    html.tema-claro footer { border-top-color: #14243d1f; color: #566070; }
+    html.tema-claro .btn-atualizar { border-color: #14243d33; color: #566070; }
+    html.tema-claro .btn-atualizar:focus-visible { color: #14243d; border-color: #14243d66; }
   </style>
+  <script>
+    // Aplica o fundo escolhido antes de a página aparecer, para não piscar.
+    try { if (localStorage.getItem('confraria-tema') === 'claro') document.documentElement.classList.add('tema-claro'); } catch (e) {}
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute;visibility:hidden" aria-hidden="true">
@@ -838,6 +884,7 @@
       </div>
       <div class="nav-extra-row">
         <button type="button" class="box-btn" data-target="whatsapp">Grupo WhatsApp</button>
+        <button type="button" class="box-btn tema-btn" id="btn-tema" aria-pressed="false">☀ Fundo claro</button>
       </div>
     </nav>
   </header>
@@ -1166,6 +1213,26 @@
               if (tipoEl) { var t = formSug.querySelector('input[name="tipo"][value="' + tipo + '"]'); if (t) t.checked = true; }
               erroSug.textContent = 'Não foi possível enviar agora. Confira sua internet e tente de novo.';
             });
+        });
+      }
+
+      // Botão de fundo: troca entre claro e escuro e guarda a escolha no aparelho da pessoa.
+      var btnTema = document.getElementById('btn-tema');
+      var metaTema = document.querySelector('meta[name="theme-color"]');
+      function aplicarTema(claro) {
+        document.documentElement.classList.toggle('tema-claro', claro);
+        if (btnTema) {
+          btnTema.textContent = claro ? '☾ Fundo escuro' : '☀ Fundo claro';
+          btnTema.setAttribute('aria-pressed', claro ? 'true' : 'false');
+        }
+        if (metaTema) metaTema.setAttribute('content', claro ? '#f5efe2' : '#071426');
+      }
+      aplicarTema(document.documentElement.classList.contains('tema-claro'));
+      if (btnTema) {
+        btnTema.addEventListener('click', function () {
+          var claro = !document.documentElement.classList.contains('tema-claro');
+          aplicarTema(claro);
+          try { localStorage.setItem('confraria-tema', claro ? 'claro' : 'escuro'); } catch (e) {}
         });
       }
 
