@@ -536,6 +536,26 @@
       .activity-caption { text-align: center; }
     }
 
+
+    .regulamento { margin-top: 22px; padding-top: 18px; border-top: 1px solid #c9a24d55; font: 16px/1.7 var(--serif); color: #c5ccd6; text-align: left; }
+    .regulamento h4 { font: 600 19px var(--serif); color: var(--gold); margin: 0 0 14px; letter-spacing: .02em; text-transform: uppercase; }
+    .regulamento h4 span { display: block; font-size: 14px; color: var(--cream); letter-spacing: .06em; margin-top: 2px; }
+    .regulamento h5 { font: 600 15px var(--sans); color: var(--gold); text-transform: uppercase; letter-spacing: .06em; margin: 18px 0 6px; }
+    .regulamento p { margin: 0 0 8px; }
+    .regulamento strong { color: var(--cream); }
+    .regulamento ul, .regulamento ol { margin: 0 0 8px; padding-left: 22px; }
+    .regulamento li { margin-bottom: 3px; }
+    .regulamento li::marker { color: var(--gold); }
+    .regulamento-final { margin-top: 16px !important; font-weight: 700; color: var(--gold); letter-spacing: .05em; }
+    html.tema-claro .regulamento { color: #3d4757; border-top-color: #9c743055; }
+    html.tema-claro .regulamento h4, html.tema-claro .regulamento h5, html.tema-claro .regulamento-final { color: #9c7430; }
+    html.tema-claro .regulamento h4 span, html.tema-claro .regulamento strong { color: #14243d; }
+    @media (max-width: 520px) {
+      .regulamento { font-size: 15px; }
+      .regulamento h4 { text-align: center; }
+      .regulamento-final { text-align: center; }
+    }
+
     .contato-stage {
       position: relative;
       display: flex;
@@ -1166,10 +1186,40 @@
           </div>
         </article>
         <article class="activity-card">
-          <img class="activity-img" src="arte6confraria.jpeg" alt="Arte da atividade Karaokê da Confraria da Insônia" width="400" height="417" loading="lazy">
+          <img class="activity-img" src="arte7confraria.jpeg" alt="Arte da Noite do Karaokê da Confraria da Insônia" width="400" height="437" loading="lazy">
           <div class="activity-text">
             <h3 class="activity-name">Karaokê</h3>
             <p class="activity-caption">Microfone ligado e as corujas já estão afinando a voz! 🎤 No Karaokê da Confraria, não importa se você canta como uma estrela ou como um galo desafinado às 3 da manhã: o que vale é a diversão! Escolha aquela música que é a sua cara, grave o seu áudio e mostre para a galera o seu talento (ou a sua coragem). Solte a voz e venha cantar com a gente!</p>
+            <div class="regulamento">
+              <h4>🦉 Regulamento Oficial<span>Noite do Karaokê — Confraria da Insônia</span></h4>
+              <h5>1. Objetivo</h5>
+              <p>A Noite do Karaokê tem como objetivo promover integração, diversão, descontração e participação entre os integrantes da Confraria da Insônia, por meio de apresentações musicais, brincadeiras e desafios.</p>
+              <p>O evento será realizado em formato de festival, valorizando tanto o talento quanto a criatividade, a espontaneidade e o espírito de participação.</p>
+              <h5>2. Participação</h5>
+              <ul><li>Todos os integrantes poderão participar.</li><li>A participação é voluntária.</li><li>Não é obrigatório cantar para participar do evento.</li><li>Os participantes poderão enviar áudios, vídeos ou links de apresentações musicais.</li><li>Também será possível participar como jurado, votante, desafiante ou torcedor.</li><li>Cada participante poderá escolher músicas de qualquer gênero musical, respeitando as regras de convivência do grupo.</li></ul>
+              <h5>3. Modalidades de apresentação</h5>
+              <p><strong>A) Karaokê em áudio</strong><br>O participante grava sua interpretação e envia no grupo.</p>
+              <p><strong>B) Karaokê em vídeo</strong><br>O participante grava sua performance e compartilha com os integrantes.</p>
+              <p><strong>C) Karaokê por link</strong><br>O participante utiliza uma plataforma de karaokê e compartilha sua apresentação ou gravação.</p>
+              <h5>4. Etapas do festival</h5>
+              <p>O evento será dividido em cinco etapas:</p>
+              <ol><li>Abertura oficial e inscrições.</li><li>Solta a Voz — apresentações livres.</li><li>Desafios musicais e brincadeiras.</li><li>Duelos musicais e votação.</li><li>Resultado oficial e cerimônia de premiação.</li></ol>
+              <h5>5. Regras gerais</h5>
+              <ul><li>Respeitar todas as apresentações.</li><li>Não serão permitidas ofensas, humilhações ou comentários constrangedores.</li><li>Não será permitido ridicularizar participantes por sua voz, timidez ou desempenho.</li><li>Não será permitido publicar apresentações fora do contexto do evento sem autorização.</li><li>Não serão aceitas tentativas de manipular votos.</li><li>É proibido pressionar integrantes a cantar.</li><li>Os administradores poderão intervir em situações que prejudiquem a boa convivência.</li></ul>
+              <h5>6. Votação</h5>
+              <p>A votação será realizada em categorias específicas, com participação dos integrantes e avaliação da organização.</p>
+              <p>Cada participante poderá votar uma vez por categoria, respeitando as instruções divulgadas pela administração.</p>
+              <p>É proibido votar em si mesmo.</p>
+              <h5>7. Premiação</h5>
+              <p>Os destaques receberão reconhecimento por meio de:</p>
+              <ul><li>Títulos honorários.</li><li>Medalhas virtuais.</li><li>Troféus personalizados.</li><li>Cargos simbólicos temporários no grupo.</li></ul>
+              <p>Os cargos serão honoríficos e não concederão poderes administrativos.</p>
+              <h5>8. Disposições finais</h5>
+              <p>A administração será responsável pela organização, fiscalização das regras, apuração dos votos e divulgação dos resultados.</p>
+              <p>O objetivo principal não é descobrir quem canta melhor, mas proporcionar uma experiência divertida e memorável para todos.</p>
+              <p>Na Confraria da Insônia, ninguém precisa ter voz de artista. Basta ter coragem de soltar a voz!</p>
+              <p class="regulamento-final">🦉 A MADRUGADA É NOSSA!</p>
+            </div>
           </div>
         </article>
       </div>
