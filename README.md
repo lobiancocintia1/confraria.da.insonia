@@ -1016,7 +1016,7 @@
           <img class="activity-img" src="arte5confraria.jpeg" alt="Arte da atividade 2 Verdades e 1 Mentira da Confraria da Insônia" width="400" height="533" loading="lazy">
           <div class="activity-text">
             <h3 class="activity-name">2 Verdades e 1 Mentira</h3>
-            <p class="activity-caption">Será que você conhece mesmo a galera da madrugada? Na 2 Verdades e 1 Mentira, cara de paisagem é tudo! 🎭 Regra do jogo: cada participante deve falar duas verdades e uma mentira sobre si, e o grupo precisa adivinhar qual é a mentira! Vale fato inusitado, história improvável e aquela mentira tão bem contada que ninguém desconfia. Participe e teste sua criatividade!</p>
+            <p class="activity-caption">Será que você conhece mesmo a galera da madrugada? Na 2 Verdades e 1 Mentira, o desafio é enganar a galera só na conversa! 🎭 Regra do jogo: cada participante deve falar duas verdades e uma mentira sobre si, e o grupo precisa adivinhar qual é a mentira! Vale fato inusitado, história improvável e aquela mentira tão bem contada que ninguém desconfia. Participe e teste sua criatividade!</p>
           </div>
         </article>
       </div>
