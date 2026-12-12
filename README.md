@@ -844,7 +844,7 @@
     }
 
     /* Tema claro: ativado pelo botão "Fundo claro / Fundo escuro" no menu. As ilustrações noturnas continuam escuras. */
-    .tema-btn { display: inline-flex; align-items: center; gap: 6px; }
+    .tema-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
     .nav-extra-row { gap: 7px; flex-wrap: wrap; }
     html.tema-claro {
       --night: #f5efe2;
@@ -998,6 +998,8 @@
       <div class="nav-extra-row">
         <button type="button" class="box-btn" data-target="whatsapp">Grupo WhatsApp</button>
         <button type="button" class="box-btn tema-btn" id="btn-tema" aria-pressed="false">☀ Fundo claro</button>
+        <button type="button" class="box-btn tema-btn" id="btn-musica" aria-pressed="false">♪ Ligar música</button>
+        <audio id="musica-fundo" src="musica-confraria.mp3" loop preload="auto"></audio>
       </div>
     </nav>
   </header>
@@ -1455,6 +1457,57 @@
           aplicarTema(claro);
           try { localStorage.setItem('confraria-tema', claro ? 'claro' : 'escuro'); } catch (e) {}
         });
+      }
+
+      // Música de fundo: tenta tocar ao entrar. Se o navegador bloquear o som automático,
+      // começa no primeiro toque ou clique da pessoa. A escolha de desligar fica guardada no aparelho.
+      var musica = document.getElementById('musica-fundo');
+      var btnMusica = document.getElementById('btn-musica');
+      if (musica && btnMusica) {
+        musica.volume = 0.5;
+        var musicaDesligada = false;
+        try { musicaDesligada = localStorage.getItem('confraria-musica') === 'desligada'; } catch (e) {}
+        function atualizarBtnMusica() {
+          var tocando = !musica.paused;
+          btnMusica.textContent = tocando ? '🔇 Desligar música' : '♪ Ligar música';
+          btnMusica.setAttribute('aria-pressed', tocando ? 'true' : 'false');
+        }
+        musica.addEventListener('play', atualizarBtnMusica);
+        musica.addEventListener('pause', atualizarBtnMusica);
+        function tentarTocar() {
+          var p = musica.play();
+          if (p && p.catch) p.catch(function () {});
+          return p;
+        }
+        function iniciarNoPrimeiroToque(ev) {
+          if (ev && ev.target && ev.target.closest && ev.target.closest('#btn-musica')) return;
+          removerEsperaToque();
+          if (!musicaDesligada && musica.paused) tentarTocar();
+        }
+        var eventosToque = ['pointerdown', 'touchend', 'keydown'];
+        function removerEsperaToque() {
+          eventosToque.forEach(function (t) { document.removeEventListener(t, iniciarNoPrimeiroToque, true); });
+        }
+        if (!musicaDesligada) {
+          var tentativa = musica.play();
+          if (tentativa && tentativa.then) {
+            tentativa.then(removerEsperaToque).catch(function () {});
+          }
+          eventosToque.forEach(function (t) { document.addEventListener(t, iniciarNoPrimeiroToque, true); });
+        }
+        btnMusica.addEventListener('click', function () {
+          removerEsperaToque();
+          if (musica.paused) {
+            musicaDesligada = false;
+            tentarTocar();
+            try { localStorage.setItem('confraria-musica', 'ligada'); } catch (e) {}
+          } else {
+            musicaDesligada = true;
+            musica.pause();
+            try { localStorage.setItem('confraria-musica', 'desligada'); } catch (e) {}
+          }
+        });
+        atualizarBtnMusica();
       }
 
       // Botão "Atualizar site": recarrega a página com um parâmetro novo na URL (?v=...), para o celular não usar a versão guardada em cache.
