@@ -828,7 +828,6 @@
         <button type="button" class="box-btn" data-target="essencia">Nossa Essência</button>
         <button type="button" class="box-btn" data-target="administradores">Administradores</button>
         <button type="button" class="box-btn" data-target="atividades">Atividades Semanais</button>
-        <button type="button" class="box-btn" data-target="contato">Fale com a gente</button>
         <button type="button" class="box-btn" data-target="sugestoes">Sugestões</button>
       </div>
       <div class="nav-extra-row">
@@ -1006,30 +1005,6 @@
             <p class="activity-caption">A Confraria tem o seu dia de paquera! É na Paquera Insônia que os membros enviam mensagens anônimas aos seus crushes da madrugada, sem precisar revelar a identidade! Vale elogio, cantada ou declaração secreta, desde que marque o nome de quem vai receber!</p>
           </div>
         </article>
-      </div>
-    </section>
-
-    <section class="page-view" id="page-contato">
-      <div class="contato-stage">
-        <div class="contato-coruja-solta contato-coruja-esq" aria-hidden="true">
-          <svg class="contato-coruja-svg" viewBox="0 0 680 560" role="img" aria-label="Coruja da Confraria da Insônia à esquerda">
-            <use href="#corujaBrasaoAnimada"/>
-          </svg>
-        </div>
-
-        <div class="join-box">
-          <p class="eyebrow" style="color:#4d3c16">Seja bem-vindo(a)!</p>
-          <h2>Gostou da nossa vibe?</h2>
-          <p>Este site é a nossa janela para o mundo. Quer falar com o grupo?<br>
-            Clique no botão abaixo.</p>
-          <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=confrariadainsonia@gmail.com&amp;su=Oi%2C%20Confraria%20da%20Ins%C3%B4nia" target="_blank" rel="noopener noreferrer">Escreva para a Confraria ↗</a>
-        </div>
-
-        <div class="contato-coruja-solta contato-coruja-dir coruja-mobile-ocultar" aria-hidden="true">
-          <svg class="contato-coruja-svg" viewBox="0 0 680 560" role="img" aria-label="Coruja da Confraria da Insônia à direita">
-            <use href="#corujaBrasaoAnimada"/>
-          </svg>
-        </div>
       </div>
     </section>
 
