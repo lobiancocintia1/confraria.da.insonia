@@ -650,6 +650,10 @@
     .sugestoes-aviso a { color: var(--gold); }
     .sugestoes-erro { color: #f0a3a3; font: 13px var(--sans); margin: 0; }
     .sugestoes-erro:empty { display: none; }
+    .sugestoes-ok { color: #9fd8a8; font: 14px/1.6 var(--sans); margin: 0; }
+    .sugestoes-ok:empty { display: none; }
+    .sugestoes-form .button:disabled { opacity: 0.6; cursor: wait; }
+    .sug-honey { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
     @media (max-width: 760px) {
       .sugestoes-form { padding: 18px 16px; }
       .sugestoes-form .button { align-self: stretch; text-align: center; }
@@ -1049,9 +1053,11 @@
           <label for="sug-msg">Sua mensagem</label>
           <textarea id="sug-msg" name="mensagem" maxlength="1500" required></textarea>
         </div>
+        <div class="sug-honey" aria-hidden="true"><input type="text" id="sug-honey" name="_honey" tabindex="-1" autocomplete="off"></div>
         <p class="sugestoes-erro" id="sug-erro" role="alert"></p>
-        <button type="submit" class="button">Enviar pelo Gmail ↗</button>
-        <p class="sugestoes-aviso">O Gmail vai abrir com a sua mensagem pronta para confrariadainsonia@gmail.com. É só tocar em enviar. Não abriu? <a href="#" id="sug-mailto">Use o seu app de e-mail</a>.</p>
+        <p class="sugestoes-ok" id="sug-ok" role="status"></p>
+        <button type="submit" class="button" id="sug-enviar">Enviar mensagem</button>
+        <p class="sugestoes-aviso">Sua mensagem é enviada direto daqui do site para os administradores da Confraria.</p>
       </form>
     </section>
 
@@ -1103,42 +1109,54 @@
         });
       });
 
-      // Aba Sugestões: monta a mensagem e abre o Gmail já preenchido para confrariadainsonia@gmail.com.
+      // Aba Sugestões: envia a mensagem direto do site para confrariadainsonia@gmail.com pelo serviço gratuito FormSubmit (formsubmit.co), sem abrir nenhum app de e-mail.
       var formSug = document.getElementById('form-sugestoes');
       if (formSug) {
-        var emailConfraria = 'confrariadainsonia@gmail.com';
-        function dadosSugestao() {
+        var enderecoEnvio = 'https://formsubmit.co/ajax/confrariadainsonia@gmail.com';
+        var btnEnviar = document.getElementById('sug-enviar');
+        var erroSug = document.getElementById('sug-erro');
+        var okSug = document.getElementById('sug-ok');
+        formSug.addEventListener('submit', function (e) {
+          e.preventDefault();
           var nome = document.getElementById('sug-nome').value.trim();
           var msg = document.getElementById('sug-msg').value.trim();
           var tipoEl = formSug.querySelector('input[name="tipo"]:checked');
           var tipo = tipoEl ? tipoEl.value : 'Comentário';
-          return {
-            nome: nome,
-            msg: msg,
-            assunto: tipo + ' para a Confraria — ' + nome,
-            corpo: 'Nome: ' + nome + '\nTipo: ' + tipo + '\n\n' + msg
-          };
-        }
-        function validarSugestao(d) {
-          var erro = document.getElementById('sug-erro');
-          if (!d.nome) { erro.textContent = 'Escreva o seu nome.'; document.getElementById('sug-nome').focus(); return false; }
-          if (!d.msg) { erro.textContent = 'Escreva a sua mensagem.'; document.getElementById('sug-msg').focus(); return false; }
-          erro.textContent = '';
-          return true;
-        }
-        formSug.addEventListener('submit', function (e) {
-          e.preventDefault();
-          var d = dadosSugestao();
-          if (!validarSugestao(d)) return;
-          var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(emailConfraria) +
-            '&su=' + encodeURIComponent(d.assunto) + '&body=' + encodeURIComponent(d.corpo);
-          window.open(url, '_blank', 'noopener');
-        });
-        document.getElementById('sug-mailto').addEventListener('click', function (e) {
-          e.preventDefault();
-          var d = dadosSugestao();
-          if (!validarSugestao(d)) return;
-          window.location.href = 'mailto:' + emailConfraria + '?subject=' + encodeURIComponent(d.assunto) + '&body=' + encodeURIComponent(d.corpo);
+          okSug.textContent = '';
+          if (!nome) { erroSug.textContent = 'Escreva o seu nome.'; document.getElementById('sug-nome').focus(); return; }
+          if (!msg) { erroSug.textContent = 'Escreva a sua mensagem.'; document.getElementById('sug-msg').focus(); return; }
+          erroSug.textContent = '';
+          if (document.getElementById('sug-honey').value) return;
+          btnEnviar.disabled = true;
+          btnEnviar.textContent = 'Enviando...';
+          fetch(enderecoEnvio, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              Nome: nome,
+              Tipo: tipo,
+              Mensagem: msg,
+              _subject: tipo + ' para a Confraria — ' + nome,
+              _template: 'table',
+              _captcha: 'false'
+            })
+          })
+            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
+            .then(function (res) {
+              if (res.ok && (res.j.success === true || res.j.success === 'true')) {
+                formSug.reset();
+                okSug.textContent = 'Mensagem enviada! Obrigado por falar com a Confraria. 🦉';
+              } else {
+                throw new Error('falha');
+              }
+            })
+            .catch(function () {
+              erroSug.textContent = 'Não foi possível enviar agora. Confira sua internet e tente de novo.';
+            })
+            .then(function () {
+              btnEnviar.disabled = false;
+              btnEnviar.textContent = 'Enviar mensagem';
+            });
         });
       }
 
