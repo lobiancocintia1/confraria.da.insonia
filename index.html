@@ -1116,7 +1116,7 @@
       var formSug = document.getElementById('form-sugestoes');
       if (formSug) {
         var enderecoEnvio = 'https://api.web3forms.com/submit';
-        var chaveWeb3Forms = '5b2eda0b-a499-4017-a6b8-bd92e768d9b5';
+        var chaveWeb3Forms = '9207c6c4-0ce7-45ba-bff2-47001e3b3f91';
         var btnEnviar = document.getElementById('sug-enviar');
         var erroSug = document.getElementById('sug-erro');
         var okSug = document.getElementById('sug-ok');
