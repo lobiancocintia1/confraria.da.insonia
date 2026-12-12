@@ -796,6 +796,35 @@
     html.tema-claro .campo select,
     html.tema-claro .campo textarea { background: #fbf8f1; border-color: #14243d33; color: #14243d; }
     html.tema-claro .sugestoes-erro { color: #b3261e; }
+    /* Campos "Seu nome" e "Sua mensagem" em dourado claro no fundo azul-marinho */
+    html:not(.tema-claro) #sug-nome,
+    html:not(.tema-claro) #sug-msg {
+      -webkit-appearance: none;
+      appearance: none;
+      background-color: #f3e3b8;
+      border: 1px solid #d7b56d;
+      color: #14243d;
+      -webkit-text-fill-color: #14243d;
+      caret-color: #14243d;
+      font-size: 16px;
+      border-radius: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html:not(.tema-claro) #sug-nome:focus,
+    html:not(.tema-claro) #sug-msg:focus {
+      background-color: #f7ebc9;
+      border-color: #b98f3e;
+      box-shadow: 0 0 0 3px #d7b56d55;
+    }
+    html:not(.tema-claro) #sug-nome::placeholder,
+    html:not(.tema-claro) #sug-msg::placeholder { color: #14243d99; }
+    html:not(.tema-claro) #sug-nome:-webkit-autofill,
+    html:not(.tema-claro) #sug-nome:-webkit-autofill:hover,
+    html:not(.tema-claro) #sug-nome:-webkit-autofill:focus {
+      -webkit-box-shadow: 0 0 0 1000px #f3e3b8 inset;
+      -webkit-text-fill-color: #14243d;
+      transition: background-color 9999s ease-out 0s;
+    }
     html.tema-claro .sugestoes-ok { color: #1e7a35; }
     html.tema-claro footer { border-top-color: #14243d1f; color: #566070; }
     html.tema-claro .btn-atualizar { border-color: #14243d33; color: #566070; }
