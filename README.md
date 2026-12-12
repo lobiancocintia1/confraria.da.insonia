@@ -615,6 +615,18 @@
       font-size: 12px;
     }
 
+    .btn-atualizar {
+      background: none;
+      border: 1px solid #ffffff26;
+      border-radius: 999px;
+      color: #929ba7;
+      font: inherit;
+      padding: 4px 12px;
+      cursor: pointer;
+    }
+    .btn-atualizar:hover,
+    .btn-atualizar:focus-visible { color: var(--cream); border-color: #ffffff55; }
+
     .foot {
       display: flex;
       align-items: center;
@@ -995,6 +1007,7 @@
       <span>☾ CONFRARIA DA INSÔNIA</span>
       <span>Projeto criado por Cíntia Lo Bianco</span>
       <span>© 2026 Confraria da Insônia</span>
+      <button type="button" class="btn-atualizar" id="btn-atualizar" title="Carregar a versão mais recente do site">↻ Atualizar site</button>
     </div>
   </footer>
 
@@ -1026,6 +1039,16 @@
           abrirPagina(el.getAttribute('data-target'));
         });
       });
+
+      // Botão "Atualizar site": recarrega a página com um parâmetro novo na URL (?v=...), para o celular não usar a versão guardada em cache.
+      var btnAtualizar = document.getElementById('btn-atualizar');
+      if (btnAtualizar) {
+        btnAtualizar.addEventListener('click', function () {
+          var url = new URL(window.location.href);
+          url.searchParams.set('v', Date.now());
+          window.location.replace(url.toString());
+        });
+      }
 
     })();
   </script>
