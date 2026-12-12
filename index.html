@@ -1002,7 +1002,7 @@
           <img class="activity-img" src="arte3confraria.jpeg.jpeg" alt="Arte da atividade Mensagens Anônimas da Confraria da Insônia" width="400" height="487" loading="lazy">
           <div class="activity-text">
             <h3 class="activity-name">Mensagens Anônimas</h3>
-            <p class="activity-caption">A Confraria traz uma atividade que esquenta os motores nas noites do grupo! São as Mensagens Anônimas! Sabe aquele elogio que você morre de vergonha de mandar, aquela zoeira de sempre ou um recado para alguém específico? Nesta atividade o seu disfarce está garantido! Regra do jogo: 1- Cite ou marque a pessoa específica ou fale para todos (nada de mensagem solta sem destino!). Soltem o verbo e mandem suas mensagens!</p>
+            <p class="activity-caption">A Confraria traz uma atividade que esquenta os motores nas noites do grupo! São as Mensagens Anônimas! Sabe aquele elogio que você morre de vergonha de mandar, aquela zoeira de sempre ou um recado para alguém específico? Nesta atividade o seu disfarce está garantido! Regra do jogo: Cite ou marque a pessoa específica ou fale para todos (nada de mensagem solta sem destino!). Soltem o verbo e mandem suas mensagens!</p>
           </div>
         </article>
       </div>
