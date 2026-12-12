@@ -1012,6 +1012,13 @@
             <p class="activity-caption">Hora de colocar a cabeça para funcionar! Na Adivinhação por Emojis, uma fileira de carinhas esconde uma música ou um filme, e cabe à galera desvendar o mistério. 🤔🎬🎵 Os temas são Músicas ou Filmes e a brincadeira começa às 8 e meia da noite. Regras do jogo: 1- Um participante por vez coloca os emojis para o resto adivinhar. 2- Os demais têm que descobrir qual é a música ou o filme! 3- Quem acertar ganha um ponto! Prepare-se para testar seu conhecimento e se divertir muito!</p>
           </div>
         </article>
+        <article class="activity-card">
+          <img class="activity-img" src="arte5confraria.jpeg" alt="Arte da atividade 2 Verdades e 1 Mentira da Confraria da Insônia" width="400" height="533" loading="lazy">
+          <div class="activity-text">
+            <h3 class="activity-name">2 Verdades e 1 Mentira</h3>
+            <p class="activity-caption">Será que você conhece mesmo a galera da madrugada? Na 2 Verdades e 1 Mentira, cara de paisagem é tudo! 🎭 Regra do jogo: cada participante deve falar duas verdades e uma mentira sobre si, e o grupo precisa adivinhar qual é a mentira! Vale fato inusitado, história improvável e aquela mentira tão bem contada que ninguém desconfia. Participe e teste sua criatividade!</p>
+          </div>
+        </article>
       </div>
     </section>
 
