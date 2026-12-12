@@ -6,6 +6,8 @@
   <meta name="theme-color" content="#071426">
   <meta name="author" content="Cíntia Lo Bianco">
   <meta name="description" content="Confraria da Insônia: amizades que atravessam a noite e seguem juntas durante o dia.">
+  <link rel="preconnect" href="https://api.web3forms.com" crossorigin>
+  <link rel="dns-prefetch" href="https://api.web3forms.com">
   <title>Confraria da Insônia — A noite é nossa</title>
   <style>
     :root {
@@ -1109,53 +1111,60 @@
         });
       });
 
-      // Aba Sugestões: envia a mensagem direto do site para confrariadainsonia@gmail.com pelo serviço gratuito FormSubmit (formsubmit.co), sem abrir nenhum app de e-mail.
+      // Aba Sugestões: envia a mensagem direto do site para a caixa de entrada da Confraria pelo Web3Forms (api.web3forms.com), sem abrir nenhuma tela de Gmail.
+      // Modo turbo: a confirmação aparece na hora; se o envio falhar, a mensagem volta para a caixa de texto e um aviso aparece.
       var formSug = document.getElementById('form-sugestoes');
       if (formSug) {
-        var enderecoEnvio = 'https://formsubmit.co/ajax/confrariadainsonia@gmail.com';
+        var enderecoEnvio = 'https://api.web3forms.com/submit';
+        var chaveWeb3Forms = '5b2eda0b-a499-4017-a6b8-bd92e768d9b5';
         var btnEnviar = document.getElementById('sug-enviar');
         var erroSug = document.getElementById('sug-erro');
         var okSug = document.getElementById('sug-ok');
+        var campoNome = document.getElementById('sug-nome');
+        var campoMsg = document.getElementById('sug-msg');
         formSug.addEventListener('submit', function (e) {
           e.preventDefault();
-          var nome = document.getElementById('sug-nome').value.trim();
-          var msg = document.getElementById('sug-msg').value.trim();
+          var nome = campoNome.value.trim();
+          var msg = campoMsg.value.trim();
           var tipoEl = formSug.querySelector('input[name="tipo"]:checked');
           var tipo = tipoEl ? tipoEl.value : 'Comentário';
           okSug.textContent = '';
-          if (!nome) { erroSug.textContent = 'Escreva o seu nome.'; document.getElementById('sug-nome').focus(); return; }
-          if (!msg) { erroSug.textContent = 'Escreva a sua mensagem.'; document.getElementById('sug-msg').focus(); return; }
+          if (!nome) { erroSug.textContent = 'Escreva o seu nome.'; campoNome.focus(); return; }
+          if (!msg) { erroSug.textContent = 'Escreva a sua mensagem.'; campoMsg.focus(); return; }
           erroSug.textContent = '';
           if (document.getElementById('sug-honey').value) return;
+
+          // Confirmação instantânea
+          formSug.reset();
+          okSug.textContent = 'Mensagem enviada! Obrigado por falar com a Confraria. 🦉';
           btnEnviar.disabled = true;
-          btnEnviar.textContent = 'Enviando...';
+          setTimeout(function () { btnEnviar.disabled = false; }, 1500);
+
           fetch(enderecoEnvio, {
             method: 'POST',
+            keepalive: true,
             headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
             body: JSON.stringify({
+              access_key: chaveWeb3Forms,
+              subject: tipo + ' para a Confraria — ' + nome,
+              from_name: 'Site Confraria da Insônia',
               Nome: nome,
               Tipo: tipo,
               Mensagem: msg,
-              _subject: tipo + ' para a Confraria — ' + nome,
-              _template: 'table',
-              _captcha: 'false'
+              botcheck: ''
             })
           })
-            .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
-            .then(function (res) {
-              if (res.ok && (res.j.success === true || res.j.success === 'true')) {
-                formSug.reset();
-                okSug.textContent = 'Mensagem enviada! Obrigado por falar com a Confraria. 🦉';
-              } else {
-                throw new Error('falha');
-              }
+            .then(function (r) { return r.json(); })
+            .then(function (j) {
+              if (!j || j.success !== true) throw new Error('falha');
             })
             .catch(function () {
+              // Devolve o que a pessoa escreveu para ela não perder a mensagem
+              okSug.textContent = '';
+              campoNome.value = nome;
+              campoMsg.value = msg;
+              if (tipoEl) { var t = formSug.querySelector('input[name="tipo"][value="' + tipo + '"]'); if (t) t.checked = true; }
               erroSug.textContent = 'Não foi possível enviar agora. Confira sua internet e tente de novo.';
-            })
-            .then(function () {
-              btnEnviar.disabled = false;
-              btnEnviar.textContent = 'Enviar mensagem';
             });
         });
       }
