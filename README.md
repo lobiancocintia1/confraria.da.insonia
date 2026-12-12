@@ -1186,7 +1186,7 @@
           </div>
         </article>
         <article class="activity-card">
-          <img class="activity-img" src="arte7confraria.jpeg" alt="Arte da Noite do Karaokê da Confraria da Insônia" width="400" height="437" loading="lazy">
+          <img class="activity-img" src="arte6confraria.jpeg" alt="Arte da atividade Karaokê da Confraria da Insônia" width="400" height="417" loading="lazy">
           <div class="activity-text">
             <h3 class="activity-name">Karaokê</h3>
             <p class="activity-caption">Microfone ligado e as corujas já estão afinando a voz! 🎤 No Karaokê da Confraria, não importa se você canta como uma estrela ou como um galo desafinado às 3 da manhã: o que vale é a diversão! Escolha aquela música que é a sua cara, grave o seu áudio e mostre para a galera o seu talento (ou a sua coragem). Solte a voz e venha cantar com a gente!</p>
