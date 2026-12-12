@@ -615,6 +615,46 @@
       font-size: 12px;
     }
 
+
+    /* Aba Sugestões */
+    .sugestoes-intro { color: #c5ccd6; font: 16px/1.7 var(--serif); max-width: 640px; margin: -6px 0 24px; }
+    .sugestoes-form {
+      max-width: 640px;
+      background: #0c1d35;
+      border: 1px solid #d7b56d40;
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .campo { display: flex; flex-direction: column; gap: 6px; }
+    .campo label { color: var(--cream); font: 700 12px var(--sans); letter-spacing: 0.04em; }
+    .campo input, .campo select, .campo textarea {
+      width: 100%;
+      box-sizing: border-box;
+      background: #071426;
+      border: 1px solid #ffffff2e;
+      border-radius: 8px;
+      color: var(--cream);
+      font: 16px/1.5 var(--serif);
+      padding: 11px 12px;
+    }
+    .campo textarea { min-height: 150px; resize: vertical; }
+    .campo input:focus, .campo select:focus, .campo textarea:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 2px #d7b56d33; }
+    .tipo-opcoes { display: flex; gap: 10px; flex-wrap: wrap; }
+    .tipo-opcoes label { display: flex; align-items: center; gap: 6px; color: #c5ccd6; font: 15px var(--serif); cursor: pointer; letter-spacing: 0; }
+    .tipo-opcoes input { accent-color: var(--gold); width: auto; }
+    .sugestoes-form .button { align-self: flex-start; font-size: 13px; padding: 13px 20px; }
+    .sugestoes-aviso { color: var(--muted); font: 13px/1.6 var(--sans); margin: 0; }
+    .sugestoes-aviso a { color: var(--gold); }
+    .sugestoes-erro { color: #f0a3a3; font: 13px var(--sans); margin: 0; }
+    .sugestoes-erro:empty { display: none; }
+    @media (max-width: 760px) {
+      .sugestoes-form { padding: 18px 16px; }
+      .sugestoes-form .button { align-self: stretch; text-align: center; }
+    }
+
     .btn-atualizar {
       background: none;
       border: 1px solid #ffffff26;
@@ -789,6 +829,7 @@
         <button type="button" class="box-btn" data-target="administradores">Administradores</button>
         <button type="button" class="box-btn" data-target="atividades">Atividades Semanais</button>
         <button type="button" class="box-btn" data-target="contato">Fale com a gente</button>
+        <button type="button" class="box-btn" data-target="sugestoes">Sugestões</button>
       </div>
       <div class="nav-extra-row">
         <button type="button" class="box-btn" data-target="whatsapp">Grupo WhatsApp</button>
@@ -992,6 +1033,32 @@
       </div>
     </section>
 
+    <section class="page-view" id="page-sugestoes">
+      <p class="eyebrow">Sua voz na Confraria</p>
+      <h2 class="section-title activities-title">Comentários e <span>Sugestões</span></h2>
+      <p class="sugestoes-intro">Conte o que você acha do grupo ou dê uma ideia para deixar a Confraria ainda melhor. Sua mensagem vai direto para os administradores.</p>
+      <form class="sugestoes-form" id="form-sugestoes" novalidate>
+        <div class="campo">
+          <label for="sug-nome">Seu nome</label>
+          <input type="text" id="sug-nome" name="nome" autocomplete="name" maxlength="80" required>
+        </div>
+        <div class="campo">
+          <span class="campo-titulo" style="color:var(--cream);font:700 12px var(--sans);letter-spacing:0.04em">Tipo de mensagem</span>
+          <div class="tipo-opcoes">
+            <label><input type="radio" name="tipo" value="Comentário" checked> Comentário</label>
+            <label><input type="radio" name="tipo" value="Sugestão"> Sugestão</label>
+          </div>
+        </div>
+        <div class="campo">
+          <label for="sug-msg">Sua mensagem</label>
+          <textarea id="sug-msg" name="mensagem" maxlength="1500" required></textarea>
+        </div>
+        <p class="sugestoes-erro" id="sug-erro" role="alert"></p>
+        <button type="submit" class="button">Enviar pelo Gmail ↗</button>
+        <p class="sugestoes-aviso">O Gmail vai abrir com a sua mensagem pronta para confrariadainsonia@gmail.com. É só tocar em enviar. Não abriu? <a href="#" id="sug-mailto">Use o seu app de e-mail</a>.</p>
+      </form>
+    </section>
+
     <section class="page-view" id="page-whatsapp">
       <div class="whatsapp-box">
         <p class="eyebrow">Comunidade no WhatsApp</p>
@@ -1039,6 +1106,45 @@
           abrirPagina(el.getAttribute('data-target'));
         });
       });
+
+      // Aba Sugestões: monta a mensagem e abre o Gmail já preenchido para confrariadainsonia@gmail.com.
+      var formSug = document.getElementById('form-sugestoes');
+      if (formSug) {
+        var emailConfraria = 'confrariadainsonia@gmail.com';
+        function dadosSugestao() {
+          var nome = document.getElementById('sug-nome').value.trim();
+          var msg = document.getElementById('sug-msg').value.trim();
+          var tipoEl = formSug.querySelector('input[name="tipo"]:checked');
+          var tipo = tipoEl ? tipoEl.value : 'Comentário';
+          return {
+            nome: nome,
+            msg: msg,
+            assunto: tipo + ' para a Confraria — ' + nome,
+            corpo: 'Nome: ' + nome + '\nTipo: ' + tipo + '\n\n' + msg
+          };
+        }
+        function validarSugestao(d) {
+          var erro = document.getElementById('sug-erro');
+          if (!d.nome) { erro.textContent = 'Escreva o seu nome.'; document.getElementById('sug-nome').focus(); return false; }
+          if (!d.msg) { erro.textContent = 'Escreva a sua mensagem.'; document.getElementById('sug-msg').focus(); return false; }
+          erro.textContent = '';
+          return true;
+        }
+        formSug.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var d = dadosSugestao();
+          if (!validarSugestao(d)) return;
+          var url = 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(emailConfraria) +
+            '&su=' + encodeURIComponent(d.assunto) + '&body=' + encodeURIComponent(d.corpo);
+          window.open(url, '_blank', 'noopener');
+        });
+        document.getElementById('sug-mailto').addEventListener('click', function (e) {
+          e.preventDefault();
+          var d = dadosSugestao();
+          if (!validarSugestao(d)) return;
+          window.location.href = 'mailto:' + emailConfraria + '?subject=' + encodeURIComponent(d.assunto) + '&body=' + encodeURIComponent(d.corpo);
+        });
+      }
 
       // Botão "Atualizar site": recarrega a página com um parâmetro novo na URL (?v=...), para o celular não usar a versão guardada em cache.
       var btnAtualizar = document.getElementById('btn-atualizar');
