@@ -913,6 +913,12 @@
     html.tema-claro footer { border-top-color: #14243d1f; color: #566070; }
     html.tema-claro .btn-atualizar { border-color: #14243d33; color: #566070; }
     html.tema-claro .btn-atualizar:focus-visible { color: #14243d; border-color: #14243d66; }
+    /* Celular: Grupo WhatsApp à esquerda, Fundo claro à direita e botão de música centralizado embaixo */
+    @media (max-width: 760px) {
+      .nav-extra-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
+      .nav-extra-row .box-btn { width: 100%; margin: 0; }
+      .nav-extra-row #btn-musica { grid-column: 1 / -1; justify-self: center; width: min(260px, 100%); }
+    }
   </style>
   <script>
     // Aplica o fundo escolhido antes de a página aparecer, para não piscar.
