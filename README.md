@@ -913,12 +913,14 @@
     html.tema-claro footer { border-top-color: #14243d1f; color: #566070; }
     html.tema-claro .btn-atualizar { border-color: #14243d33; color: #566070; }
     html.tema-claro .btn-atualizar:focus-visible { color: #14243d; border-color: #14243d66; }
-    /* Celular: Grupo WhatsApp à esquerda, Fundo claro à direita e botão de música centralizado embaixo */
+    /* Celular: Grupo WhatsApp à esquerda e Fundo claro à direita */
     @media (max-width: 760px) {
       .nav-extra-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; width: 100%; }
       .nav-extra-row .box-btn { width: 100%; margin: 0; }
-      .nav-extra-row #btn-musica { grid-column: 1 / -1; justify-self: center; width: min(260px, 100%); }
     }
+    .quem-sou-eu p { margin: 0 0 10px; }
+    .quem-sou-eu strong { color: var(--cream); }
+    html.tema-claro .quem-sou-eu strong { color: #14243d; }
   </style>
   <script>
     // Aplica o fundo escolhido antes de a página aparecer, para não piscar.
@@ -1004,8 +1006,6 @@
       <div class="nav-extra-row">
         <button type="button" class="box-btn" data-target="whatsapp">Grupo WhatsApp</button>
         <button type="button" class="box-btn tema-btn" id="btn-tema" aria-pressed="false">☀ Fundo claro</button>
-        <button type="button" class="box-btn tema-btn" id="btn-musica" aria-pressed="false">♪ Ligar música</button>
-        <audio id="musica-fundo" src="musica-confraria.mp3" loop preload="auto"></audio>
       </div>
     </nav>
   </header>
@@ -1227,6 +1227,30 @@
               <p>O objetivo principal não é descobrir quem canta melhor, mas proporcionar uma experiência divertida e memorável para todos.</p>
               <p>Na Confraria da Insônia, ninguém precisa ter voz de artista. Basta ter coragem de soltar a voz!</p>
               <p class="regulamento-final">🦉 A MADRUGADA É NOSSA!</p>
+            </div>
+          </div>
+        </article>
+        <article class="activity-card">
+          <img class="activity-img" src="atividadeconfraria.jpeg" alt="Arte da atividade Quem Sou Eu? da Confraria da Insônia: um jogo de mistério, pistas e muita diversão" width="400" height="480" loading="lazy">
+          <div class="activity-text">
+            <h3 class="activity-name">Quem Sou Eu?</h3>
+            <div class="activity-caption quem-sou-eu">
+              <p><strong>🌙🦉 ATENÇÃO, CONFRARIA! TEMOS UM MISTÉRIO PARA RESOLVER!</strong></p>
+              <p>Hoje a brincadeira é: <strong>QUEM SOU EU?</strong></p>
+              <p>Cada integrante deverá escolher secretamente um personagem fictício que tenha a ver com sua personalidade. Pode ser de filme, série, desenho, anime ou livro.</p>
+              <p>Mas existe um detalhe: ninguém poderá revelar quem escolheu!</p>
+              <p>A missão será dar pistas para que os outros integrantes descubram qual é o personagem.</p>
+              <p>🔎 As pistas serão liberadas uma de cada vez.<br>🕵️ Os demais deverão tentar adivinhar.<br>🏆 Quem acertar primeiro marca ponto!</p>
+              <p>Preparem a criatividade, a observação e a capacidade de investigação.</p>
+              <p>Aqui na Confraria, até os mistérios acontecem de madrugada!</p>
+              <p>Vamos descobrir quem conhece melhor quem? 😂🌙🦉</p>
+            </div>
+            <div class="regulamento">
+              <h5>Como funciona?</h5>
+              <ol><li>Cada participante escolhe um personagem de filme, série, desenho, anime ou livro.</li><li>O participante prepara 3 a 5 pistas sobre o personagem.</li><li>As pistas são reveladas uma de cada vez no grupo.</li><li>Os demais tentam adivinhar qual é o personagem.</li><li>Quem acertar primeiro ganha um ponto.</li><li>No final, o participante revela o personagem e explica por que o escolheu.</li></ol>
+              <h5>Exemplo de pistas</h5>
+              <p><strong>Personagem secreto:</strong> Wandinha Addams</p>
+              <ul><li><strong>Pista 1:</strong> Não sou exatamente conhecida pela minha alegria.</li><li><strong>Pista 2:</strong> Tenho um estilo bastante peculiar.</li><li><strong>Pista 3:</strong> Gosto de mistérios e coisas sombrias.</li><li><strong>Pista 4:</strong> Minha família é bastante diferente.</li></ul>
             </div>
           </div>
         </article>
@@ -1463,57 +1487,6 @@
           aplicarTema(claro);
           try { localStorage.setItem('confraria-tema', claro ? 'claro' : 'escuro'); } catch (e) {}
         });
-      }
-
-      // Música de fundo: tenta tocar ao entrar. Se o navegador bloquear o som automático,
-      // começa no primeiro toque ou clique da pessoa. A escolha de desligar fica guardada no aparelho.
-      var musica = document.getElementById('musica-fundo');
-      var btnMusica = document.getElementById('btn-musica');
-      if (musica && btnMusica) {
-        musica.volume = 0.5;
-        var musicaDesligada = false;
-        try { musicaDesligada = localStorage.getItem('confraria-musica') === 'desligada'; } catch (e) {}
-        function atualizarBtnMusica() {
-          var tocando = !musica.paused;
-          btnMusica.textContent = tocando ? '🔇 Desligar música' : '♪ Ligar música';
-          btnMusica.setAttribute('aria-pressed', tocando ? 'true' : 'false');
-        }
-        musica.addEventListener('play', atualizarBtnMusica);
-        musica.addEventListener('pause', atualizarBtnMusica);
-        function tentarTocar() {
-          var p = musica.play();
-          if (p && p.catch) p.catch(function () {});
-          return p;
-        }
-        function iniciarNoPrimeiroToque(ev) {
-          if (ev && ev.target && ev.target.closest && ev.target.closest('#btn-musica')) return;
-          removerEsperaToque();
-          if (!musicaDesligada && musica.paused) tentarTocar();
-        }
-        var eventosToque = ['pointerdown', 'touchend', 'keydown'];
-        function removerEsperaToque() {
-          eventosToque.forEach(function (t) { document.removeEventListener(t, iniciarNoPrimeiroToque, true); });
-        }
-        if (!musicaDesligada) {
-          var tentativa = musica.play();
-          if (tentativa && tentativa.then) {
-            tentativa.then(removerEsperaToque).catch(function () {});
-          }
-          eventosToque.forEach(function (t) { document.addEventListener(t, iniciarNoPrimeiroToque, true); });
-        }
-        btnMusica.addEventListener('click', function () {
-          removerEsperaToque();
-          if (musica.paused) {
-            musicaDesligada = false;
-            tentarTocar();
-            try { localStorage.setItem('confraria-musica', 'ligada'); } catch (e) {}
-          } else {
-            musicaDesligada = true;
-            musica.pause();
-            try { localStorage.setItem('confraria-musica', 'desligada'); } catch (e) {}
-          }
-        });
-        atualizarBtnMusica();
       }
 
       // Botão "Atualizar site": recarrega a página com um parâmetro novo na URL (?v=...), para o celular não usar a versão guardada em cache.
