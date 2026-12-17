@@ -1135,7 +1135,7 @@
           <div class="details">
             <span class="role">Administradora 04</span>
             <h3 class="name">Cíntia Lo Bianco “Cindy”</h3>
-            <p class="caption">Desenvolvedora web do grupo, porém ainda em formação. Carioca de 47 anos, mas com carinha de 30, rsrs. Tem a alma e o coração jovens, curte rock, cursa Gestão da Tecnologia da Informação e gosta de criar algumas coisas, rs. Apesar da área tech, se considera de Humanas e tem afinidade com o social. Ama Literatura Brasileira, lê romances e escreve poesias. Empática, gentil, gosta de recepcionar pessoas e está sempre pronta a ajudar. Valoriza conexões profundas e acredita que tudo começa com uma amizade verdadeira.</p>
+            <p class="caption">Desenvolvedora web do grupo, porém ainda em formação. Carioca de 47 anos, mas com carinha de 30, rsrs. Tem a alma e o coração jovens, curte rock, cursa Gestão da Tecnologia da Informação e gosta de criar algumas coisas, rs. Apesar da área tech, se considera de Humanas e tem afinidade com o social. Ama Literatura Brasileira, lê romances e escreve poesias. Empática, gentil, ama a justiça, gosta de recepcionar pessoas e está sempre pronta a ajudar. Valoriza conexões profundas e acredita que tudo começa com uma amizade verdadeira.</p>
           </div>
         </article>
       </div>
