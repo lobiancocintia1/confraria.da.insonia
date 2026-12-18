@@ -1186,26 +1186,31 @@
           <img class="activity-img" src="artekaraoke.jpeg" alt="Arte da Dinâmica de Karaokê da Confraria da Insônia" width="400" height="420" loading="lazy">
           <div class="activity-text">
             <h3 class="activity-name">Karaokê</h3>
-            <p class="activity-caption">Microfone ligado e as corujas já estão afinando a voz! 🎤 No Karaokê da Confraria, não importa se você canta como uma estrela ou como um galo desafinado às 3 da manhã: o que vale é a diversão! Escolha aquela música que é a sua cara, grave o seu áudio e mostre para a galera o seu talento (ou a sua coragem). Solte a voz e venha cantar com a gente!</p>
+            <div class="activity-caption quem-sou-eu">
+              <p>Microfone ligado e as corujas já estão afinando a voz! 🎤</p>
+              <p>No Karaokê da Confraria, não importa se você canta como uma estrela ou como um galo desafinado às 3 da manhã: o que vale é a diversão!</p>
+              <p>Escolha aquela música que é a sua cara, grave o seu áudio e mostre para a galera o seu talento (ou a sua coragem).</p>
+              <p>Solte a voz e venha cantar com a gente!</p>
+            </div>
             <div class="regulamento">
               <h4>🦉 Regulamento Oficial<span>Noite do Karaokê — Confraria da Insônia</span></h4>
               <h5>1. Objetivo</h5>
-              <p>A Noite do Karaokê tem como objetivo promover integração, diversão, descontração e participação entre os integrantes da Confraria da Insônia, por meio de apresentações musicais, brincadeiras e desafios.</p>
-              <p>O evento será realizado em formato de festival, valorizando tanto o talento quanto a criatividade, a espontaneidade e o espírito de participação.</p>
+              <p>A Noite do Karaokê tem como objetivo promover integração, diversão, descontração e participação entre os integrantes da Confraria da Insônia, por meio de apresentações musicais.</p>
+              <p>O evento valoriza tanto o talento quanto a criatividade, a espontaneidade e o espírito de participação.</p>
               <h5>2. Participação</h5>
-              <ul><li>Todos os integrantes poderão participar.</li><li>A participação é voluntária.</li><li>Não é obrigatório cantar para participar do evento.</li><li>Os participantes poderão enviar áudios, vídeos ou links de apresentações musicais.</li><li>Também será possível participar como jurado, votante, desafiante ou torcedor.</li><li>Cada participante poderá escolher músicas de qualquer gênero musical, respeitando as regras de convivência do grupo.</li></ul>
-              <h5>3. Modalidades de apresentação</h5>
-              <p><strong>A) Karaokê em áudio</strong><br>O participante grava sua interpretação e envia no grupo.</p>
-              <p><strong>B) Karaokê em vídeo</strong><br>O participante grava sua performance e compartilha com os integrantes.</p>
-              <p><strong>C) Karaokê por link</strong><br>O participante utiliza uma plataforma de karaokê e compartilha sua apresentação ou gravação.</p>
+              <ul><li>Todos os integrantes poderão participar.</li><li>A participação é voluntária.</li><li>Não é obrigatório cantar para participar do evento.</li><li>Os participantes poderão enviar áudios de apresentações musicais.</li><li>Também será possível participar como votante ou torcedor.</li></ul>
+              <p>Cada participante poderá escolher músicas de qualquer gênero musical, respeitando as regras de convivência do grupo.</p>
+              <h5>3. Modalidade de apresentação</h5>
+              <p><strong>Karaokê em áudio</strong><br>O participante grava sua interpretação e envia no grupo.</p>
               <h5>4. Etapas do festival</h5>
-              <p>O evento será dividido em cinco etapas:</p>
-              <ol><li>Abertura oficial e inscrições.</li><li>Solta a Voz — apresentações livres.</li><li>Desafios musicais e brincadeiras.</li><li>Duelos musicais e votação.</li><li>Resultado oficial e cerimônia de premiação.</li></ol>
+              <p>O evento será dividido em duas etapas:</p>
+              <ol><li>Abertura oficial e inscrições.</li><li>Solta a Voz — apresentações livres.</li></ol>
+              <p>Resultado oficial e cerimônia de premiação.</p>
               <h5>5. Regras gerais</h5>
               <ul><li>Respeitar todas as apresentações.</li><li>Não serão permitidas ofensas, humilhações ou comentários constrangedores.</li><li>Não será permitido ridicularizar participantes por sua voz, timidez ou desempenho.</li><li>Não será permitido publicar apresentações fora do contexto do evento sem autorização.</li><li>Não serão aceitas tentativas de manipular votos.</li><li>É proibido pressionar integrantes a cantar.</li><li>Os administradores poderão intervir em situações que prejudiquem a boa convivência.</li></ul>
               <h5>6. Votação</h5>
-              <p>A votação será realizada em categorias específicas, com participação dos integrantes e avaliação da organização.</p>
-              <p>Cada participante poderá votar uma vez por categoria, respeitando as instruções divulgadas pela administração.</p>
+              <p>A votação será realizada com participação dos integrantes e avaliação da organização.</p>
+              <p>Cada participante poderá votar uma vez, respeitando as instruções divulgadas pela administração.</p>
               <p>É proibido votar em si mesmo.</p>
               <h5>7. Premiação</h5>
               <p>Os destaques receberão reconhecimento por meio de:</p>
