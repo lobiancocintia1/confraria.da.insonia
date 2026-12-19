@@ -1337,7 +1337,7 @@
         <p class="eyebrow">Comunidade no WhatsApp</p>
         <h2>Grupo <em>Confraria da Insônia</em></h2>
         <p>O grupo Confraria da Insônia no WhatsApp é o nosso ponto de encontro para boas conversas, risadas na madrugada e amizades que não têm hora. Convidamos pessoas de todo o Brasil — e até de fora do Brasil — que curtem essa vibe a virem fazer parte da nossa turma!</p>
-        <a class="button" href="https://chat.whatsapp.com/FUu5oxQoFadIxY0FkjQj91?s=cl&amp;p=a&amp;iam=2" target="_blank" rel="noopener noreferrer">Entrar no Grupo Confraria da Insônia ↗</a>
+        <a class="button" href="https://chat.whatsapp.com/Jauzn5RRNqxGJVILe9UVOa" target="_blank" rel="noopener noreferrer">Entrar no Grupo Confraria da Insônia ↗</a>
       </div>
       <div class="coruja coruja-dir" aria-hidden="true"><div class="coruja-voo"><svg viewBox="0 0 120 140" class="coruja-svg">
           <g class="coruja-asa coruja-asa-e"><path d="M30 62 C8 72 8 104 26 118 C30 100 34 84 38 70 Z" fill="#8a6430"/><path d="M26 82 C18 92 18 104 24 112" stroke="#d7b56d" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/></g>
