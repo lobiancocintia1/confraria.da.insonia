@@ -1151,9 +1151,9 @@
         </div>
         <div class="intro-copy">
           <h2 class="section-title" style="color:#fff">UMA IDEIA QUE SE TORNOU <span>UMA CONFRARIA.</span></h2>
-          <p>A Confraria das Águias nasceu de uma iniciativa que Paulo Henrique, mais conhecido como PH, compartilhou no Threads: criar um espaço para reunir pessoas que vivem a madrugada de um jeito diferente.</p>
-          <p>O que começou com uma publicação e uma ideia ganhou vida no WhatsApp. Pessoas que talvez nunca se conhecessem passaram a compartilhar histórias, risadas, conversas e momentos especiais.</p>
-          <p>“Hoje, somos mais do que um grupo. Somos uma comunidade construída com participação, amizade e pertencimento. Porque grandes histórias também começam com uma simples ideia. A madrugada é nossa!” 🦉</p>
+          <p>A Confraria das Águias nasceu de uma iniciativa que Paulo Henrique, mais conhecido como PH, compartilhou no Threads: criar um espaço acolhedor, onde as pessoas cuidam da mente e do bem-estar e ajudam umas às outras.</p>
+          <p>O que começou com uma publicação e uma ideia ganhou vida no WhatsApp. Pessoas que talvez nunca se conhecessem passaram a compartilhar histórias, risadas, apoio e momentos especiais, porque ninguém precisa enfrentar os dias sozinho.</p>
+          <p>“Hoje, somos mais do que um grupo. Somos uma comunidade construída com participação, amizade e pertencimento. Aqui, a amizade é remédio para a alma: conversa boa, escuta e respeito fazem bem à saúde mental. Juntos, voamos mais alto!” 🦅</p>
           <p class="history-signature">— Paulo Henrique Nunes</p>
           <div class="actions">
             <button type="button" class="button" data-target="essencia">Próxima: Nossa Essência →</button>
