@@ -359,8 +359,8 @@
 
     .intro-box {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
-      gap: 40px;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
       align-items: center;
       background: #ffffff05;
       border: 1px solid #ffffff1a;
@@ -377,8 +377,8 @@
 
     .history-owl-box {
       width: 100%;
-      max-width: 440px;
-      padding: 20px 18px 16px;
+      max-width: 580px;
+      padding: 14px 12px 10px;
       border-radius: 12px;
       border: 1px solid #d7b56d3d;
       background: radial-gradient(circle at 50% 25%, #19375c 0%, #0d2039 68%, #081629 100%);
@@ -797,7 +797,7 @@
       .orbit { width: 156px; height: 52px; right: 0; top: 7.5%; }
       .art-note { right: 12px; bottom: 8px; font-size: 11px; }
       .intro-box { grid-template-columns: 1fr; padding: 22px; gap: 18px; }
-      .history-owl-box { max-width: min(340px, 100%); }
+      .history-owl-box { max-width: 100%; padding: 10px 8px 6px; }
       .contato-stage { flex-direction: column; align-items: center; gap: 16px; }
       .join-box { order: -1; width: 100%; padding: 32px 18px; }
       .contato-coruja-solta { width: 135px; }
